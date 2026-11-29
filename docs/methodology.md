@@ -93,18 +93,48 @@ and `cycles`.
 
 ### Common raw counters (LA464 and LA664)
 
-These configs have the same meaning on both microarchitectures:
+These configs have the same meaning on both microarchitectures. The mapping is
+**official**: it is the one the Linux kernel's LoongArch PMU driver publishes in
+[`arch/loongarch/kernel/perf_event.c`](https://github.com/torvalds/linux/blob/master/arch/loongarch/kernel/perf_event.c)
+(`loongson_event_map` for the general events and `loongson_cache_map` for the
+cache events, which share the same raw configs):
 
-| Config | Meaning |
-| --- | --- |
-| `0x01` | Retired uops (`PERF_COUNT_HW_INSTRUCTIONS`) |
-| `0xa8` | Load operations (not uops) |
-| `0xb0` | Store operations (not uops) |
+| Config | Meaning | Kernel event |
+| --- | --- | --- |
+| `0x00` | CPU cycles | `PERF_COUNT_HW_CPU_CYCLES` |
+| `0x01` | Retired uops | `PERF_COUNT_HW_INSTRUCTIONS` |
+| `0x02` | Branches executed | `PERF_COUNT_HW_BRANCH_INSTRUCTIONS`, BPU access |
+| `0x03` | Branch mispredicts | `PERF_COUNT_HW_BRANCH_MISSES`, BPU miss |
+| `0x04` | DTLB accesses (read and write combined) | DTLB access |
+| `0x06` | L1I read accesses | L1I access |
+| `0x07` | L1I read misses | L1I miss |
+| `0x08` | L1D accesses (read and write combined) | `PERF_COUNT_HW_CACHE_REFERENCES` |
+| `0x09` | L1D misses (read and write combined) | `PERF_COUNT_HW_CACHE_MISSES` |
+| `0x0c` | Last-level cache accesses (read and write combined) | LL access |
+| `0x0d` | Last-level cache misses | LL miss |
+| `0x3b` | ITLB read misses | ITLB miss |
+| `0x3c` | DTLB read/write misses | DTLB miss |
+| `0xa9` | L1D prefetch misses | L1D prefetch miss |
+| `0xaa` | L1D prefetch accesses | L1D prefetch access |
 
 `0x01` is a uop count, not an architectural instruction count. On LA664, for
 example, `vpickve2gr.w` retires as two uops and shows up as `2.00`. To obtain
 architectural instruction counts, count the assembly instructions statically
 and compare them with `0x01`.
+
+The cache counters combine reads and writes, exactly as the kernel comments say:
+one L1D access counter serves both loads and stores. The `0x06`/`0x07` pair is
+useful for checking the L1I footprint, but keep the larger slope body inside
+64 KiB: if it overflows L1I, the counter describes the overflow rather than the
+intended body.
+
+Two configs outside that map are **reverse-engineered**, not official. Both
+have been measured on LA464 and LA664:
+
+| Config | Meaning | Provenance |
+| --- | --- | --- |
+| `0xa8` | Load operations (not uops) | Reverse-engineered, verified on LA464 and LA664 |
+| `0xb0` | Store operations (not uops) | Reverse-engineered, verified on LA464 and LA664 |
 
 `0xa8` and `0xb0` are memory-operation counters, not uop counters. On LA664,
 atomics make the distinction clear: `amadd.w` retires as two uops, but
