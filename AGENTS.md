@@ -260,7 +260,7 @@ Extra raw counters are available with `--counter`:
 | --- | --- |
 | `0x01` | retired uops |
 | `0xa8` / `0xb0` | load / store operations (per instruction, not per uop) |
-| `0xfb` / `0xfa` / `0xfc` | LSX / LASX / scalar-FP uops (LA664 only) |
+| `0xfb` / `0xfa` / `0xfc` | LSX / LASX uops and scalar-FP instructions (LA664 only) |
 
 LA464 uses a different map for the vector counters: `0x25` counts vector
 instructions, `0x31` vector uops and `0x30` scalar-FP uops; `0x01`, `0xa8` and

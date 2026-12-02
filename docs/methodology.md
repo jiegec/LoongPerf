@@ -147,14 +147,25 @@ The following vendor events are specific to LA664 (Loongson-3C6000):
 
 | Config | Meaning |
 | --- | --- |
+| `0x30` | Scalar FP uops |
+| `0x31` | Vector uops (LSX and LASX combined) |
+| `0x32` | Load operations (same as `0xa8`) |
+| `0x33` | Store operations (same as `0xb0`) |
 | `0x34` | ALU/branch operations |
 | `0x5d` | Scalar load/store operations |
 | `0xfb` | LSX vector uops |
 | `0xfa` | LASX vector uops |
-| `0xfc` | Scalar floating-point uops |
+| `0xfc` | Scalar FP instructions |
 
 These are outside the public Linux event map. The meanings are inferred from
-controlled instruction-mix experiments. `0x34` counts retired ALU and branch
+controlled instruction-mix experiments. `0x30` counts scalar FP uops (for
+example `movgr2frh.w` retires two), while `0x31` counts vector uops (LSX and
+LASX combined, for example `vfcvt.h.s` retires two). `0xfc` counts scalar FP
+instructions: the two agree for single-uop FP operations, but `movgr2frh.w`
+gives `0x30=2` and `0xfc=1`, while `movgr2fr.w`/`movgr2fr.d` give `0x30=1`
+and `0xfc=0`. `0x32`/`0x33` are aliases
+of the load/store counters `0xa8`/`0xb0` and include vector memory operations.
+`0x34` counts retired ALU and branch
 operations, including `nop` and LBT integer operations; it does not count
 loads/stores, FP, or vector instructions. `0x5d` counts scalar load/store
 operations: a load or store is one, an atomic is two (one load plus one store),
@@ -251,7 +262,7 @@ extra counters in `result.counters`:
 - the same LASX conversions: `0xfa` (two LASX uops);
 - `vpickve2gr.*`: `0xfb` (two LSX uops); `xvpickve2gr.w/d`: `0xfa` (two LASX uops);
 - `vreplgr2vr.b/h`: `0xfb` (one LSX uop);
-- `movgr2frh.w`: `0xfc` (one scalar floating-point uop).
+- `movgr2frh.w`: `0xfc` (one scalar FP instruction; `0x30` reports its two uops).
 
 The extra counter values are normalised per instruction (the measured
 per-sequence values divided by the eight lanes). They are shown in the

@@ -49,13 +49,17 @@ CUSTOM_COUNTER_LABELS = {
         "0xb0": "Store operations",
     },
     "la664": {
+        "0x30": "Scalar FP uops",
+        "0x31": "Vector uops",
+        "0x32": "Load operations",
+        "0x33": "Store operations",
         "0x34": "ALU/branch operations",
         "0x5d": "Scalar load/store operations",
         "0xa8": "Load operations",
         "0xb0": "Store operations",
         "0xfa": "LASX vector uops",
         "0xfb": "LSX vector uops",
-        "0xfc": "Scalar floating-point uops",
+        "0xfc": "Scalar FP instructions",
     },
 }
 

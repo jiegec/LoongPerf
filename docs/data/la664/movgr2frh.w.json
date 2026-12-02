@@ -77,12 +77,13 @@
         "0114ad46  movgr2frh.w \t$fa6, $a6",
         "0114ad67  movgr2frh.w \t$fa7, $a7"
       ],
-      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --counter 0xfc --init 'li.d $r4, 1; li.d $r5, 2; li.d $r6, 3; li.d $r7, 4; li.d $r8, 5; li.d $r9, 6; li.d $r10, 7; li.d $r11, 8' --asm 'movgr2frh.w $f0, $r4; movgr2frh.w $f1, $r5; movgr2frh.w $f2, $r6; movgr2frh.w $f3, $r7; movgr2frh.w $f4, $r8; movgr2frh.w $f5, $r9; movgr2frh.w $f6, $r10; movgr2frh.w $f7, $r11'",
+      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --counter 0xfc --counter 0x30 --init 'li.d $r4, 1; li.d $r5, 2; li.d $r6, 3; li.d $r7, 4; li.d $r8, 5; li.d $r9, 6; li.d $r10, 7; li.d $r11, 8' --asm 'movgr2frh.w $f0, $r4; movgr2frh.w $f1, $r5; movgr2frh.w $f2, $r6; movgr2frh.w $f3, $r7; movgr2frh.w $f4, $r8; movgr2frh.w $f5, $r9; movgr2frh.w $f6, $r10; movgr2frh.w $f7, $r11'",
       "result": {
         "uops_retired": 16,
         "core_cycles": 8,
         "counters": {
-          "0xfc": 1
+          "0xfc": 1,
+          "0x30": 2
         }
       },
       "throughput": {
@@ -90,7 +91,7 @@
         "cpi": 1,
         "ipc": 1
       },
-      "notes": "8 independent instructions take 8.00 cycles. Extra counters per instruction (normalized by 8 lanes): 0xfc=1.00."
+      "notes": "8 independent instructions take 8.00 cycles. Extra counters per instruction (normalized by 8 lanes): 0xfc=1.00, 0x30=2.00."
     }
   ],
   "notes": "High-half GPR->FPR move. Retires as 2 uops; write latency is 2 cycles versus 1 cycle for movgr2fr.d/w. Round trip with movfrh2gr.s is 5 cycles. Throughput is 1 CPI."

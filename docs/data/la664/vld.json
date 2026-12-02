@@ -73,17 +73,20 @@
       "name": "8 independent lanes",
       "asm": "vld $vr0, $r20, 0; vld $vr1, $r20, 16; vld $vr2, $r20, 32; vld $vr3, $r20, 48; vld $vr4, $r20, 64; vld $vr5, $r20, 80; vld $vr6, $r20, 96; vld $vr7, $r20, 112",
       "init": "addi.d $r20, $sp, -1024; li.d $r4, -64; and $r20, $r20, $r4",
-      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --init 'addi.d $r20, $sp, -1024; li.d $r4, -64; and $r20, $r20, $r4' --asm 'vld $vr0, $r20, 0; vld $vr1, $r20, 16; vld $vr2, $r20, 32; vld $vr3, $r20, 48; vld $vr4, $r20, 64; vld $vr5, $r20, 80; vld $vr6, $r20, 96; vld $vr7, $r20, 112'",
+      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --counter 0x32 --init 'addi.d $r20, $sp, -1024; li.d $r4, -64; and $r20, $r20, $r4' --asm 'vld $vr0, $r20, 0; vld $vr1, $r20, 16; vld $vr2, $r20, 32; vld $vr3, $r20, 48; vld $vr4, $r20, 64; vld $vr5, $r20, 80; vld $vr6, $r20, 96; vld $vr7, $r20, 112'",
       "result": {
         "uops_retired": 8,
-        "core_cycles": 4
+        "core_cycles": 4,
+        "counters": {
+          "0x32": 1
+        }
       },
       "throughput": {
         "lanes": 8,
         "cpi": 0.5,
         "ipc": 2
       },
-      "notes": "8 independent memory operations take 4.00 cycles. Buffer is 64-byte aligned; unaligned LASX loads/stores are substantially slower.",
+      "notes": "8 independent memory operations take 4.00 cycles. Buffer is 64-byte aligned; unaligned LASX loads/stores are substantially slower. Extra counters per instruction (normalized by 8 lanes): 0x32=1.00.",
       "machine_code": [
         "02f00074  addi.d      \t$t8, $sp, -1024",
         "02bf0004  li.w        \t$a0, -64",
