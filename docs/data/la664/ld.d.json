@@ -160,12 +160,13 @@
         "28c0c292  ld.d        \t$t6, $t8, 48",
         "28c0e293  ld.d        \t$t7, $t8, 56"
       ],
-      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --counter 0xa8 --init 'addi.d $r20, $sp, -1024' --asm 'ld.d $r12, $r20, 0; ld.d $r13, $r20, 8; ld.d $r14, $r20, 16; ld.d $r15, $r20, 24; ld.d $r16, $r20, 32; ld.d $r17, $r20, 40; ld.d $r18, $r20, 48; ld.d $r19, $r20, 56'",
+      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --counter 0xa8 --counter 0x5d --init 'addi.d $r20, $sp, -1024' --asm 'ld.d $r12, $r20, 0; ld.d $r13, $r20, 8; ld.d $r14, $r20, 16; ld.d $r15, $r20, 24; ld.d $r16, $r20, 32; ld.d $r17, $r20, 40; ld.d $r18, $r20, 48; ld.d $r19, $r20, 56'",
       "result": {
         "uops_retired": 8,
         "core_cycles": 4,
         "counters": {
-          "0xa8": 1
+          "0xa8": 1,
+          "0x5d": 1
         }
       },
       "throughput": {
@@ -173,7 +174,7 @@
         "cpi": 0.5,
         "ipc": 2
       },
-      "notes": "8 independent memory operations take 4.00 cycles. Buffer is at $sp-1024. Extra counters per instruction (normalized by 8 lanes): 0xa8=1.00."
+      "notes": "8 independent memory operations take 4.00 cycles. Buffer is at $sp-1024. Extra counters per instruction (normalized by 8 lanes): 0xa8=1.00, 0x5d=1.00."
     }
   ],
   "notes": "L1D-hit load-to-ALU latency 4 cycles. A bare pointer chase measures 3 cycles because it only exercises the load-to-AGU address bypass. Throughput is 0.5 CPI."

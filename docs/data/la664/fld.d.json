@@ -93,17 +93,20 @@
         "2b80c286  fld.d       \t$fa6, $t8, 48",
         "2b80e287  fld.d       \t$fa7, $t8, 56"
       ],
-      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'addi.d $r20, $sp, -1024' --asm 'fld.d $f0, $r20, 0; fld.d $f1, $r20, 8; fld.d $f2, $r20, 16; fld.d $f3, $r20, 24; fld.d $f4, $r20, 32; fld.d $f5, $r20, 40; fld.d $f6, $r20, 48; fld.d $f7, $r20, 56'",
+      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --counter 0x5d --init 'addi.d $r20, $sp, -1024' --asm 'fld.d $f0, $r20, 0; fld.d $f1, $r20, 8; fld.d $f2, $r20, 16; fld.d $f3, $r20, 24; fld.d $f4, $r20, 32; fld.d $f5, $r20, 40; fld.d $f6, $r20, 48; fld.d $f7, $r20, 56'",
       "result": {
         "uops_retired": 8,
-        "core_cycles": 4
+        "core_cycles": 4,
+        "counters": {
+          "0x5d": 1
+        }
       },
       "throughput": {
         "lanes": 8,
         "cpi": 0.5,
         "ipc": 2
       },
-      "notes": "8 independent memory operations take 4.00 cycles. Buffer is at $sp-1024."
+      "notes": "8 independent memory operations take 4.00 cycles. Buffer is at $sp-1024. Extra counters per instruction (normalized by 8 lanes): 0x5d=1.00."
     }
   ],
   "notes": "L1D-hit latency 4 cycles, measured by pointer chase with unroll=100000. Throughput is 0.5 CPI."

@@ -148,6 +148,7 @@ The following vendor events are specific to LA664 (Loongson-3C6000):
 | Config | Meaning |
 | --- | --- |
 | `0x34` | ALU/branch operations |
+| `0x5d` | Scalar load/store operations |
 | `0xfb` | LSX vector uops |
 | `0xfa` | LASX vector uops |
 | `0xfc` | Scalar floating-point uops |
@@ -155,7 +156,9 @@ The following vendor events are specific to LA664 (Loongson-3C6000):
 These are outside the public Linux event map. The meanings are inferred from
 controlled instruction-mix experiments. `0x34` counts retired ALU and branch
 operations, including `nop` and LBT integer operations; it does not count
-loads/stores, FP, or vector instructions.
+loads/stores, FP, or vector instructions. `0x5d` counts scalar load/store
+operations: a load or store is one, an atomic is two (one load plus one store),
+and `ll`/`sc` are one each; vector loads/stores and `preld` are not counted.
 
 ### LA464-specific raw counters
 
