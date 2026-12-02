@@ -119,17 +119,20 @@
       "name": "8 independent lanes",
       "asm": "x86add.w $r12, $r4; x86add.w $r13, $r5; x86add.w $r14, $r6; x86add.w $r15, $r7; x86add.w $r16, $r8; x86add.w $r17, $r9; x86add.w $r18, $r10; x86add.w $r19, $r11",
       "init": "addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; x86mtflag $r0, 1",
-      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 10 --init 'addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; x86mtflag $r0, 1' --asm 'x86add.w $r12, $r4; x86add.w $r13, $r5; x86add.w $r14, $r6; x86add.w $r15, $r7; x86add.w $r16, $r8; x86add.w $r17, $r9; x86add.w $r18, $r10; x86add.w $r19, $r11'",
+      "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 10 --counter 0x34 --init 'addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; x86mtflag $r0, 1' --asm 'x86add.w $r12, $r4; x86add.w $r13, $r5; x86add.w $r14, $r6; x86add.w $r15, $r7; x86add.w $r16, $r8; x86add.w $r17, $r9; x86add.w $r18, $r10; x86add.w $r19, $r11'",
       "result": {
         "uops_retired": 8,
-        "core_cycles": 16
+        "core_cycles": 16,
+        "counters": {
+          "0x34": 1
+        }
       },
       "throughput": {
         "lanes": 8,
         "cpi": 2,
         "ipc": 0.5
       },
-      "notes": "The instruction writes no general-purpose register, so the 8 lanes differ in their source registers and each one retires an EFLAGS write; 16.00 cycles for 8 instructions is the flag-write throughput, 2 CPI (0.5 IPC).",
+      "notes": "The instruction writes no general-purpose register, so the 8 lanes differ in their source registers and each one retires an EFLAGS write; 16.00 cycles for 8 instructions is the flag-write throughput, 2 CPI (0.5 IPC). Extra counters per instruction (normalized by 8 lanes): 0x34=1.00.",
       "machine_code": [
         "02c00404  li.d        \t$a0, 1",
         "02c00805  li.d        \t$a1, 2",

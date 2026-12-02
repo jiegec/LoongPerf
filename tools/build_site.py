@@ -49,6 +49,7 @@ CUSTOM_COUNTER_LABELS = {
         "0xb0": "Store operations",
     },
     "la664": {
+        "0x34": "ALU/branch operations",
         "0xa8": "Load operations",
         "0xb0": "Store operations",
         "0xfa": "LASX vector uops",
