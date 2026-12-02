@@ -197,7 +197,7 @@
     <span class="sub">LoongPerf measurements</span>
     <a class="home-link" href="./" title="LoongPerf home">← LoongPerf home</a>
   </header>
-  <p class="sub">One row per instruction. Select one or more microarchitectures to show Latency / Throughput CPI / Throughput IPC columns for each of them. Click the instruction name or a row for details. SIGILL marks an instruction that is not supported on the selected microarchitecture; “not measured yet” marks an instruction that has no measurement for it.</p>
+  <p class="sub">One row per instruction. Select one or more microarchitectures to show Latency / Throughput CPI / Throughput IPC columns for each of them. Click a row for details, or a latency/throughput value for the full measurement page. SIGILL marks an instruction that is not supported on the selected microarchitecture; “not measured yet” marks an instruction that has no measurement for it.</p>
   <p class="data-meta" id="data-meta" hidden></p>
 
   <div class="controls">
@@ -1115,15 +1115,9 @@
   }
 
   function rowHtml(group, selected, index, columns) {
-    const first = selected.map((uarch) => group.variants.get(uarch)).find(Boolean) ||
-      [...group.variants.values()][0];
-    const firstSelected = first && selected.includes(first.uarch);
-    const linkTitle = firstSelected ? "" :
-      ' title="Full measurement page for ' + esc(first.uarch.toUpperCase()) + '"';
     const detailsId = "details-" + index;
     let cells = "<td>" + esc(group.extension) + "</td>" +
-      '<td><a class="instr-link" href="' + esc(first.page) + '"' + linkTitle +
-      '><code>' + esc(group.name) + "</code></a></td>" +
+      "<td><code>" + esc(group.name) + "</code></td>" +
       "<td><code>" + esc(group.form) + "</code></td>";
     for (const uarch of selected) {
       const row = group.variants.get(uarch);
@@ -1137,9 +1131,11 @@
           esc(row.notes) + '">SIGILL</td>';
         continue;
       }
-      cells += '<td class="num uarch-cell">' + latencyCell(row) + "</td>";
-      cells += '<td class="num">' + cpiCell(row) + "</td>";
-      cells += '<td class="num">' + ipcCell(row) + "</td>";
+      const link = '<a class="metric-link" href="' + esc(row.page) +
+        '" title="Full measurement page for ' + esc(uarch.toUpperCase()) + '">';
+      cells += '<td class="num uarch-cell">' + link + latencyCell(row) + "</a></td>";
+      cells += '<td class="num">' + link + cpiCell(row) + "</a></td>";
+      cells += '<td class="num">' + link + ipcCell(row) + "</a></td>";
     }
     return '<tr class="instr" data-index="' + index + '" tabindex="0" aria-expanded="false" aria-controls="' +
       detailsId + '">' + cells + "</tr>" +
