@@ -152,6 +152,8 @@ The following vendor events are specific to LA664 (Loongson-3C6000):
 | `0x32` | Load operations (same as `0xa8`) |
 | `0x33` | Store operations (same as `0xb0`) |
 | `0x34` | ALU/branch operations |
+| `0x35` | SC attempts |
+| `0x36` | SC failures |
 | `0x5d` | Scalar load/store operations |
 | `0xfa` | LASX vector uops |
 | `0xfb` | LSX vector uops |
@@ -167,7 +169,10 @@ two uops; `0x30` still reports both uops. `0x32`/`0x33` are aliases
 of the load/store counters `0xa8`/`0xb0` and include vector memory operations.
 `0x34` counts retired ALU and branch
 operations, including `nop` and LBT integer operations; it does not count
-loads/stores, FP, or vector instructions. `0x5d` counts scalar load/store
+loads/stores, FP, or vector instructions. `0x35` counts store-conditional
+attempts and `0x36` counts failed SCs. The same pattern holds for `sc.w` and
+`sc.q`: a successful SC gives 1/0, while a failed SC (no reservation or a
+different cache line) gives 1/1. `0x5d` counts scalar load/store
 operations: a load or store is one, an atomic is two (one load plus one store),
 and `ll`/`sc` are one each; vector loads/stores and `preld` are not counted.
 

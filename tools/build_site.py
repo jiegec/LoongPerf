@@ -54,6 +54,8 @@ CUSTOM_COUNTER_LABELS = {
         "0x32": "Load operations",
         "0x33": "Store operations",
         "0x34": "ALU/branch operations",
+        "0x35": "SC attempts",
+        "0x36": "SC failures",
         "0x5d": "Scalar load/store operations",
         "0xa8": "Load operations",
         "0xb0": "Store operations",
