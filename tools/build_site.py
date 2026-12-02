@@ -38,6 +38,39 @@ def config_value(key: str) -> str:
 SITE_URL = config_value("site_url").rstrip("/")
 REPO_URL = config_value("repo_url")
 
+# Human-readable names for the raw PMU configs shown on instruction pages.
+COUNTER_LABELS = {
+    "0x00": "CPU cycles",
+    "0x01": "Retired uops",
+    "0x02": "Branches executed",
+    "0x03": "Branch mispredicts",
+    "0x04": "DTLB accesses (read and write combined)",
+    "0x06": "L1I read accesses",
+    "0x07": "L1I read misses",
+    "0x08": "L1D accesses (read and write combined)",
+    "0x09": "L1D misses (read and write combined)",
+    "0x0c": "Last-level cache accesses (read and write combined)",
+    "0x0d": "Last-level cache misses",
+    "0x25": "Vector ALU/conversion instructions",
+    "0x30": "Scalar FP arithmetic/conversion uops",
+    "0x31": "Vector ALU/conversion uops",
+    "0x3b": "ITLB read misses",
+    "0x3c": "DTLB read/write misses",
+    "0xa8": "Load operations",
+    "0xa9": "L1D prefetch misses",
+    "0xaa": "L1D prefetch accesses",
+    "0xb0": "Store operations",
+    "0xfa": "LASX vector uops",
+    "0xfb": "LSX vector uops",
+    "0xfc": "Scalar floating-point uops",
+}
+
+
+def counter_label(key: str) -> str:
+    """Render a raw counter config as ``Name (0xNN)``."""
+    label = COUNTER_LABELS.get(key.lower())
+    return f"{label} ({key})" if label else key
+
 
 # ---------------------------------------------------------------------------
 # Aggregate index for table.html
@@ -265,7 +298,7 @@ def render_experiment(exp: dict, level: str = "h3") -> list[str]:
     if "reference_cycles" in result:
         rows.append(["Reference cycles", esc(fmt(result["reference_cycles"]))])
     for key, value in result.get("counters", {}).items():
-        rows.append([esc(key), esc(fmt(value))])
+        rows.append([esc(counter_label(key)), esc(fmt(value))])
     out += ["<p><strong>Result:</strong></p>", table_html(["Counter", "Value"], rows)]
     if exp.get("notes"):
         out += [para(exp["notes"])]
@@ -320,7 +353,7 @@ def render_instruction(uarch: str, data: dict) -> str:
         for item in data["throughput"]:
             t = item.get("throughput", {})
             r = item.get("result", {})
-            extra = ", ".join(f"{k}={fmt(v)}" for k, v in r.get("counters", {}).items())
+            extra = ", ".join(f"{counter_label(k)}={fmt(v)}" for k, v in r.get("counters", {}).items())
             rows.append([
                 esc(item.get("name", "")),
                 esc(fmt(t.get("lanes"))),
