@@ -10,7 +10,7 @@
       "index": 1,
       "name": "vd",
       "kind": "vector",
-      "access": "write",
+      "access": "read-write",
       "bits": 128,
       "description": "result"
     },

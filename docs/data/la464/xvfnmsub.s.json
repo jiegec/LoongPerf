@@ -12,7 +12,7 @@
       "kind": "vector",
       "access": "read-write",
       "bits": 256,
-      "description": "accumulator/destination"
+      "description": "result"
     },
     {
       "index": 2,

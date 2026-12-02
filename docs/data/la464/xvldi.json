@@ -3,7 +3,7 @@
     "name": "xvldi",
     "extension": "LASX",
     "form": "xvldi xd, si13",
-    "description": "Load a 256-bit vector register with a sign-extended immediate."
+    "description": "Load an immediate into all vector elements."
   },
   "operands": [
     {
@@ -11,13 +11,15 @@
       "name": "xd",
       "kind": "vector",
       "access": "write",
-      "bits": 256
+      "bits": 256,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "si13",
       "kind": "immediate",
-      "access": "read"
+      "access": "read",
+      "description": "immediate"
     }
   ],
   "measurement": {

@@ -3,7 +3,7 @@
     "name": "xvsrani.d.q",
     "extension": "LASX",
     "form": "xvsrani.d.q vd, vj, uimm",
-    "description": "Arithmetic right shift narrowing q to d by an immediate."
+    "description": "Arithmetic right shift the signed 128-bit elements in `a` and `b` by `imm`, write the 64-bit results into `dst`."
   },
   "operands": [
     {
@@ -11,20 +11,23 @@
       "name": "vd",
       "kind": "vector",
       "access": "write",
-      "bits": 128
+      "bits": 256,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "vj",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 256,
+      "description": "source"
     },
     {
       "index": 3,
       "name": "uimm",
       "kind": "immediate",
-      "access": "read"
+      "access": "read",
+      "description": "immediate"
     }
   ],
   "measurement": {

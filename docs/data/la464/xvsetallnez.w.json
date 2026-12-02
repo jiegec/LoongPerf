@@ -3,21 +3,23 @@
     "name": "xvsetallnez.w",
     "extension": "LASX",
     "form": "xvsetallnez.w fcc, vj",
-    "description": "Set the condition code if all w element is non-zero/equal to zero."
+    "description": "Set FCC based on vector elements."
   },
   "operands": [
     {
       "index": 1,
       "name": "fcc",
       "kind": "other",
-      "access": "write"
+      "access": "write",
+      "description": "condition code"
     },
     {
       "index": 2,
       "name": "vj",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 256,
+      "description": "source"
     }
   ],
   "measurement": {

@@ -3,7 +3,7 @@
     "name": "sbc.d",
     "extension": "LBT",
     "form": "sbc.d rd, rj, rk",
-    "description": "x86 add/subtract with carry"
+    "description": "x86-style subtract with borrow on 64-bit values."
   },
   "operands": [
     {
@@ -12,7 +12,7 @@
       "kind": "gpr",
       "access": "write",
       "bits": 64,
-      "description": ""
+      "description": "result"
     },
     {
       "index": 2,
@@ -20,7 +20,7 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": ""
+      "description": "first source"
     },
     {
       "index": 3,
@@ -28,7 +28,7 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": ""
+      "description": "second source"
     },
     {
       "index": 4,
@@ -36,7 +36,7 @@
       "kind": "flags",
       "access": "read",
       "bits": 1,
-      "description": "",
+      "description": "x86 carry flag",
       "implicit": true
     }
   ],

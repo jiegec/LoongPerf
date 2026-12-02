@@ -3,7 +3,7 @@
     "name": "vmod.w",
     "extension": "LSX",
     "form": "vmod.w vd, vj, vk",
-    "description": "Vector modulo of w elements."
+    "description": "Compute the remainder of each signed 32-bit element in `a` divided by the corresponding element in `b`."
   },
   "operands": [
     {
@@ -11,21 +11,24 @@
       "name": "vd",
       "kind": "vector",
       "access": "write",
-      "bits": 128
+      "bits": 128,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "vj",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 128,
+      "description": "dividend"
     },
     {
       "index": 3,
       "name": "vk",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 128,
+      "description": "divisor"
     }
   ],
   "measurement": {

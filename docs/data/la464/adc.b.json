@@ -2,7 +2,7 @@
   "instruction": {
     "name": "adc.b",
     "form": "adc.b rd, rj, rk",
-    "description": "Add the low 8 bits of rj and rk plus the x86 carry flag (CF), sign-extend the result to 64 bits, and write it to rd. EFLAGS is not updated.",
+    "description": "x86-style add with carry on 8-bit values.",
     "extension": "LBT"
   },
   "operands": [
@@ -12,7 +12,7 @@
       "kind": "gpr",
       "access": "write",
       "bits": 64,
-      "description": "8-bit result, sign-extended to 64 bits"
+      "description": "result"
     },
     {
       "index": 2,
@@ -20,7 +20,7 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": "first 8-bit addend"
+      "description": "first source"
     },
     {
       "index": 3,
@@ -28,17 +28,16 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": "second 8-bit addend"
+      "description": "second source"
     },
     {
       "index": 4,
       "name": "CF",
       "kind": "flags",
       "access": "read",
-      "implicit": true,
-      "suppressed": true,
       "bits": 1,
-      "description": "x86 carry flag"
+      "description": "x86 carry flag",
+      "implicit": true
     }
   ],
   "measurement": {

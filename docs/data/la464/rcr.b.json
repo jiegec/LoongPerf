@@ -3,7 +3,7 @@
     "name": "rcr.b",
     "extension": "LBT",
     "form": "rcr.b rd, rj, rk",
-    "description": "x86 rotate right"
+    "description": "x86-style rotate right through carry on 8-bit values."
   },
   "operands": [
     {
@@ -12,7 +12,7 @@
       "kind": "gpr",
       "access": "write",
       "bits": 64,
-      "description": ""
+      "description": "result"
     },
     {
       "index": 2,
@@ -20,7 +20,7 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": ""
+      "description": "first source"
     },
     {
       "index": 3,
@@ -28,7 +28,7 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": ""
+      "description": "second source"
     }
   ],
   "measurement": {

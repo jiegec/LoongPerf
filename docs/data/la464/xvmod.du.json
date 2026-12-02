@@ -3,7 +3,7 @@
     "name": "xvmod.du",
     "extension": "LASX",
     "form": "xvmod.du xd, xj, xk",
-    "description": "Vector modulo of du elements."
+    "description": "Compute the remainder of each unsigned 64-bit element in `a` divided by the corresponding element in `b`."
   },
   "operands": [
     {
@@ -11,21 +11,24 @@
       "name": "xd",
       "kind": "vector",
       "access": "write",
-      "bits": 256
+      "bits": 256,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "xj",
       "kind": "vector",
       "access": "read",
-      "bits": 256
+      "bits": 256,
+      "description": "dividend"
     },
     {
       "index": 3,
       "name": "xk",
       "kind": "vector",
       "access": "read",
-      "bits": 256
+      "bits": 256,
+      "description": "divisor"
     }
   ],
   "measurement": {

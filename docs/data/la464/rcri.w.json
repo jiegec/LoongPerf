@@ -3,7 +3,7 @@
     "name": "rcri.w",
     "extension": "LBT",
     "form": "rcri.w rd, rj, imm",
-    "description": "x86 rotate right by immediate"
+    "description": "x86-style rotate right through carry by immediate on 32-bit values."
   },
   "operands": [
     {
@@ -12,7 +12,7 @@
       "kind": "gpr",
       "access": "write",
       "bits": 64,
-      "description": ""
+      "description": "result"
     },
     {
       "index": 2,
@@ -20,14 +20,14 @@
       "kind": "gpr",
       "access": "read",
       "bits": 64,
-      "description": ""
+      "description": "source"
     },
     {
       "index": 3,
       "name": "imm",
       "kind": "immediate",
       "access": "read",
-      "description": ""
+      "description": "immediate"
     }
   ],
   "measurement": {

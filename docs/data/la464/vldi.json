@@ -3,7 +3,7 @@
     "name": "vldi",
     "extension": "LSX",
     "form": "vldi vd, si13",
-    "description": "Load a 128-bit vector register with a sign-extended immediate."
+    "description": "Load an immediate into all vector elements."
   },
   "operands": [
     {
@@ -11,13 +11,15 @@
       "name": "vd",
       "kind": "vector",
       "access": "write",
-      "bits": 128
+      "bits": 128,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "si13",
       "kind": "immediate",
-      "access": "read"
+      "access": "read",
+      "description": "immediate"
     }
   ],
   "measurement": {

@@ -3,7 +3,7 @@
     "name": "vsran.h.w",
     "extension": "LSX",
     "form": "vsran.h.w vd, vj, vk",
-    "description": "Arithmetic right shift narrowing w to h."
+    "description": "Arithmetic right shift each signed 32-bit element in `a` by the corresponding element of `b` modulo 32, write the lower 16 bits of the shifted result into the lower half of each 128-bit lane of `dst`, and zero the upper half."
   },
   "operands": [
     {
@@ -11,21 +11,24 @@
       "name": "vd",
       "kind": "vector",
       "access": "write",
-      "bits": 128
+      "bits": 128,
+      "description": "destination"
     },
     {
       "index": 2,
       "name": "vj",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 128,
+      "description": "source"
     },
     {
       "index": 3,
       "name": "vk",
       "kind": "vector",
       "access": "read",
-      "bits": 128
+      "bits": 128,
+      "description": "second source"
     }
   ],
   "measurement": {
