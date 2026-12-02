@@ -153,8 +153,8 @@ The following vendor events are specific to LA664 (Loongson-3C6000):
 | `0x33` | Store operations (same as `0xb0`) |
 | `0x34` | ALU/branch operations |
 | `0x5d` | Scalar load/store operations |
-| `0xfb` | LSX vector uops |
 | `0xfa` | LASX vector uops |
+| `0xfb` | LSX vector uops |
 | `0xfc` | Scalar FP execute uops |
 
 These are outside the public Linux event map. The meanings are inferred from
@@ -179,8 +179,8 @@ mappings instead:
 
 | Config | Meaning |
 | --- | --- |
-| `0x30` | Scalar FP arithmetic/conversion uops |
 | `0x25` | Vector ALU/conversion instructions (LSX and LASX combined) |
+| `0x30` | Scalar FP arithmetic/conversion uops |
 | `0x31` | Vector ALU/conversion uops (LSX and LASX combined) |
 
 On LA464, `0x25` counts each LSX/LASX ALU or conversion instruction once,
