@@ -59,7 +59,7 @@ CUSTOM_COUNTER_LABELS = {
         "0xb0": "Store operations",
         "0xfa": "LASX vector uops",
         "0xfb": "LSX vector uops",
-        "0xfc": "Scalar FP instructions",
+        "0xfc": "Scalar FP execute uops",
     },
 }
 
