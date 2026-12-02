@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "stl.w",
+    "extension": "LBT",
+    "form": "stl.w rd, rj, imm",
+    "description": "store left part of a value to an unaligned 32-bit address"
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "value to store"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "base address"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "byte offset"
+    }
+  ]
+}

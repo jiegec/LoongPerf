@@ -1,44 +1,4 @@
 {
-  "instruction": {
-    "name": "vshuf.b",
-    "extension": "LSX",
-    "form": "vshuf.b vd, vj, vk, va",
-    "description": "For each 128-bit lane, shuffle bytes from `a` and `b` using the low 5 bits of the indices from the corresponding lane of `c`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    },
-    {
-      "index": 4,
-      "name": "va",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "third source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

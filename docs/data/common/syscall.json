@@ -1,0 +1,17 @@
+{
+  "instruction": {
+    "name": "syscall",
+    "extension": "Base",
+    "form": "syscall code",
+    "description": "System call exception."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "code",
+      "kind": "immediate",
+      "access": "read",
+      "description": "exception code"
+    }
+  ]
+}

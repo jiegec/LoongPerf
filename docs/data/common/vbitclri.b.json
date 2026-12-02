@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vbitclri.b",
+    "extension": "LSX",
+    "form": "vbitclri.b vd, vj, imm",
+    "description": "For each 8-bit element, clear the bit indexed by `imm`, save the result in `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

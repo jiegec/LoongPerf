@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "movfrh2gr.s",
-    "extension": "Base",
-    "form": "movfrh2gr.s rd, fj",
-    "description": "Extract the high 32 bits of fj into rd."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "rd"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "fj"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

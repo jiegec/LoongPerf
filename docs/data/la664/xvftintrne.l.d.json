@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvftintrne.l.d",
-    "extension": "LASX",
-    "form": "xvftintrne.l.d xd, xj",
-    "description": "Convert double-precision floating point elements in `a` to signed 64-bit integer, rounding towards nearest even."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

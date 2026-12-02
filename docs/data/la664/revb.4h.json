@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "revb.4h",
-    "extension": "Base",
-    "form": "revb.4h rd, rj",
-    "description": "Reverse the bytes within each of the four 16-bit halfwords."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

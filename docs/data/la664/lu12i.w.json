@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "lu12i.w",
-    "extension": "Base",
-    "form": "lu12i.w rd, imm",
-    "description": "Load a 20-bit immediate shifted left by 12 into rd."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

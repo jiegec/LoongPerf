@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vmsub.d",
-    "extension": "LSX",
-    "form": "vmsub.d vd, vj, vk",
-    "description": "Multiply 64-bit elements in `b` and `c`, subtract the low 64 bits of the product from elements in `a`, save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "read-write",
-      "bits": 128,
-      "description": "accumulator/destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first multiplier"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second multiplier"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

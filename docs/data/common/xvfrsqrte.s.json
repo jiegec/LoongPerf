@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "xvfrsqrte.s",
+    "extension": "LASX",
+    "form": "xvfrsqrte.s xd, xj",
+    "description": "Compute estimated reciprocal of square root of single precision floating point elements in `a`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "source"
+    }
+  ]
+}

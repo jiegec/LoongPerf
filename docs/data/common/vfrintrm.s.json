@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vfrintrm.s",
+    "extension": "LSX",
+    "form": "vfrintrm.s vd, vj",
+    "description": "Round single-precision floating point elements in `a` to integers, rounding towards negative infinity, and store as floating point numbers."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

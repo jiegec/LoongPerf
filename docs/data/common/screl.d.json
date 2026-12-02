@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "screl.d",
+    "extension": "Base",
+    "form": "screl.d rd, rj",
+    "description": "screl.d release store-conditional."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read-write",
+      "bits": 64,
+      "description": "stored value and success flag"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "address"
+    }
+  ]
+}

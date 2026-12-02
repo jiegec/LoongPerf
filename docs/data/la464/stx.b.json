@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "stx.b",
-    "extension": "Base",
-    "form": "stx.b rd, rj, rk",
-    "description": "stx.b indexed store to rj + rk."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "stored value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "rk",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "index"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

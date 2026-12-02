@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "xvexth.du.wu",
+    "extension": "LASX",
+    "form": "xvexth.du.wu xd, xj",
+    "description": "Zero-extend 32-bit elements in the higher half of every 128-bit vector of `a` to 64-bit."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "source"
+    }
+  ]
+}

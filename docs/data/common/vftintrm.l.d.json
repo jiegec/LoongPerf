@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vftintrm.l.d",
+    "extension": "LSX",
+    "form": "vftintrm.l.d vd, vj",
+    "description": "Convert double-precision floating point elements in `a` to signed 64-bit integer, rounding towards negative infinity."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

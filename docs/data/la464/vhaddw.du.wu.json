@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vhaddw.du.wu",
-    "extension": "LSX",
-    "form": "vhaddw.du.wu vd, vj, vk",
-    "description": "Add odd-positioned unsigned 32-bit elements in `a` to even-positioned unsigned 32-bit elements in `b`, zero-extending both to 64-bit, to get the 64-bit result."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

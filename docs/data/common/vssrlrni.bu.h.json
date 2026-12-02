@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vssrlrni.bu.h",
+    "extension": "LSX",
+    "form": "vssrlrni.bu.h vd, vj, imm",
+    "description": "Logical right shift with rounding the unsigned 16-bit elements in `a` and `b` by `imm`, saturate the result to unsigned 8-bit, write the 8-bit result into the lower half of each 128-bit lane of `dst`, and zero the upper half."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

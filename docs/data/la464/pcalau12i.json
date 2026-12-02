@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "pcalau12i",
-    "extension": "Base",
-    "form": "pcalau12i rd, imm",
-    "description": "Compute PC plus a sign-extended 20-bit immediate shifted left by 12, with the low 12 bits cleared."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

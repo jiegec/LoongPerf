@@ -1,44 +1,4 @@
 {
-  "instruction": {
-    "name": "vbitsel.v",
-    "extension": "LSX",
-    "form": "vbitsel.v vd, vj, vk, va",
-    "description": "Compute bitwise selection: for each bit position, if the bit in `c` equals to one, copy the bit from `b` to `dst`, otherwise copy from `a`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    },
-    {
-      "index": 4,
-      "name": "va",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "third source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

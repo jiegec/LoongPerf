@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vfcvth.d.s",
-    "extension": "LSX",
-    "form": "vfcvth.d.s vd, vj",
-    "description": "Convert single precision floating point elements in higher half of every 128-bit vector of `a` to double precision."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

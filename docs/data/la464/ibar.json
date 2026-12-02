@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "ibar",
-    "extension": "Base",
-    "form": "ibar hint",
-    "description": "Instruction barrier."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "hint",
-      "kind": "immediate",
-      "access": "read",
-      "description": "barrier hint"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

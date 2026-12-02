@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vaddwod.d.w",
-    "extension": "LSX",
-    "form": "vaddwod.d.w vd, vj, vk",
-    "description": "Add the odd-positioned signed 32-bit elements in `a` and the corresponding signed 32-bit elements in `b`, extending both to 64-bit, and save the 64-bit result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

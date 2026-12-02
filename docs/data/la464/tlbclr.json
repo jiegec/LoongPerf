@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "tlbclr",
-    "extension": "Base",
-    "form": "tlbclr",
-    "description": "Clear TLB entries."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

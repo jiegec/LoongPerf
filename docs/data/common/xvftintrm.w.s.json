@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "xvftintrm.w.s",
+    "extension": "LASX",
+    "form": "xvftintrm.w.s xd, xj",
+    "description": "Convert single-precision floating point elements in `a` to signed 32-bit integer, rounding towards negative infinity."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "source"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "instruction": {
+    "name": "xvbitsel.v",
+    "extension": "LASX",
+    "form": "xvbitsel.v xd, xj, xk, xa",
+    "description": "Compute bitwise selection: for each bit position, if the bit in `c` equals to one, copy the bit from `b` to `dst`, otherwise copy from `a`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "xk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "second source"
+    },
+    {
+      "index": 4,
+      "name": "xa",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "third source"
+    }
+  ]
+}

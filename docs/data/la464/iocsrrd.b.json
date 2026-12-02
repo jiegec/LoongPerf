@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "iocsrrd.b",
-    "extension": "Base",
-    "form": "iocsrrd.b rd, rj",
-    "description": "IOCSR read (B)."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": ""
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": ""
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

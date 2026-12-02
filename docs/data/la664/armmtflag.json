@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "armmtflag",
-    "form": "armmtflag rd, mask",
-    "description": "Write selected ARM flags in ARMFLAGS from the corresponding bit positions in rd, as determined by mask. Only ARMFLAGS is modified.",
-    "extension": "LBT"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source bits for the selected flags"
-    },
-    {
-      "index": 2,
-      "name": "mask",
-      "kind": "immediate",
-      "access": "read",
-      "description": "flag-selection mask (0xf selects N, Z, C, V)"
-    },
-    {
-      "index": 3,
-      "name": "ARMFLAGS",
-      "kind": "flags",
-      "access": "write",
-      "implicit": true,
-      "suppressed": true,
-      "description": "ARM flags"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 10000,

@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "xvmsub.d",
-    "extension": "LASX",
-    "form": "xvmsub.d xd, xj, xk",
-    "description": "Multiply 64-bit elements in `b` and `c`, subtract the low 64 bits of the product from elements in `a`, save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "read-write",
-      "bits": 256,
-      "description": "accumulator/destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first multiplier"
-    },
-    {
-      "index": 3,
-      "name": "xk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "second multiplier"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,0 +1,42 @@
+{
+  "instruction": {
+    "name": "vfnmadd.d",
+    "extension": "LSX",
+    "form": "vfnmadd.d vd, vj, vk, va",
+    "description": "Compute packed double precision floating point FMA(Fused Multiply-Add): multiply elements in `a` and `b`, accumulate to elements in `c` and store the negated result in `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "read-write",
+      "bits": 128,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "multiplicand"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "multiplier"
+    },
+    {
+      "index": 4,
+      "name": "va",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "addend"
+    }
+  ]
+}

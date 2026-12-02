@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "x86rcri.w",
+    "extension": "LBT",
+    "form": "x86rcri.w rj, imm",
+    "description": "x86-style rotate right through carry by immediate on 32-bit values."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "first source"
+    },
+    {
+      "index": 2,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    },
+    {
+      "index": 3,
+      "name": "EFLAGS",
+      "kind": "flags",
+      "access": "read-write",
+      "bits": 1,
+      "description": "x86 flags",
+      "implicit": true
+    }
+  ]
+}

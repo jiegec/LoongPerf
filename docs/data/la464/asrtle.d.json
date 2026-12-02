@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "asrtle.d",
-    "extension": "Base",
-    "form": "asrtle.d rj, rk",
-    "description": "Check that signed rj <= signed rk; raise BCE otherwise."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first compared value"
-    },
-    {
-      "index": 2,
-      "name": "rk",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "second compared value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

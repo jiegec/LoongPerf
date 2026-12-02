@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "fclass.d",
-    "extension": "Base",
-    "form": "fclass.d fd, fj",
-    "description": "fclass.d floating-point classify."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

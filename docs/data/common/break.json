@@ -1,0 +1,17 @@
+{
+  "instruction": {
+    "name": "break",
+    "extension": "Base",
+    "form": "break code",
+    "description": "Breakpoint exception."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "code",
+      "kind": "immediate",
+      "access": "read",
+      "description": "exception code"
+    }
+  ]
+}

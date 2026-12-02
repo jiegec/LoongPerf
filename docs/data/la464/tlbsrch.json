@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "tlbsrch",
-    "extension": "Base",
-    "form": "tlbsrch",
-    "description": "Search TLB."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

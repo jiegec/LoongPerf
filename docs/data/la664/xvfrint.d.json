@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvfrint.d",
-    "extension": "LASX",
-    "form": "xvfrint.d xd, xj",
-    "description": "Round double-precision floating point elements in `a` to integers, using current rounding mode specified in `fscr`, and store as floating point numbers."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

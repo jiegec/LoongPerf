@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "movgr2frh.w",
+    "extension": "Base",
+    "form": "movgr2frh.w fd, rj",
+    "description": "Move the low 32 bits of rj into the high 32 bits of fd."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "read-write",
+      "bits": 64,
+      "description": "fd"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "rj"
+    }
+  ]
+}

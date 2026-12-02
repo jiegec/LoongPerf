@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "fmov.s",
+    "extension": "Base",
+    "form": "fmov.s fd, fj",
+    "description": "Floating-point register move."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "write",
+      "bits": 64,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source"
+    }
+  ]
+}

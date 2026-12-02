@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "ftintrne.w.d",
+    "extension": "Base",
+    "form": "ftintrne.w.d fd, fj",
+    "description": "Floating-point to integer conversion."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source"
+    }
+  ]
+}

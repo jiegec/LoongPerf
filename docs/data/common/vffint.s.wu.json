@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vffint.s.wu",
+    "extension": "LSX",
+    "form": "vffint.s.wu vd, vj",
+    "description": "Convert unsigned 32-bit integer elements in `a` to single-precision floating point numbers."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

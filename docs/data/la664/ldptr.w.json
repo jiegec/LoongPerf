@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "ldptr.w",
-    "extension": "Base",
-    "form": "ldptr.w rd, rj, si14",
-    "description": "ldptr.w pointer load."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "loaded value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "si14",
-      "kind": "immediate",
-      "access": "read",
-      "description": "scaled offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

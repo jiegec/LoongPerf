@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "dbcl",
-    "extension": "Base",
-    "form": "dbcl code",
-    "description": "Debug breakpoint."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "code",
-      "kind": "immediate",
-      "access": "read",
-      "description": "exception code"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

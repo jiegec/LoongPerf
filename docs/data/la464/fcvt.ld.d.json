@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "fcvt.ld.d",
-    "extension": "LBT",
-    "form": "fcvt.ld.d fd, fj",
-    "description": "Convert double in fj to the low 64 bits of x87 80-bit extended format."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source double"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 100000,

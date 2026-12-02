@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vsrli.h",
+    "extension": "LSX",
+    "form": "vsrli.h vd, vj, imm",
+    "description": "Logical right shift the unsigned 16-bit elements in `a` by `imm`, store the result to `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

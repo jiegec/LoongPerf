@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "screl.w",
-    "extension": "Base",
-    "form": "screl.w rd, rj",
-    "description": "screl.w release store-conditional."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read-write",
-      "bits": 64,
-      "description": "stored value and success flag"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "address"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

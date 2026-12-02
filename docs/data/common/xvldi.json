@@ -1,0 +1,25 @@
+{
+  "instruction": {
+    "name": "xvldi",
+    "extension": "LASX",
+    "form": "xvldi xd, si13",
+    "description": "Load an immediate into all vector elements."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "si13",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

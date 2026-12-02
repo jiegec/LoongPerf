@@ -7,18 +7,23 @@ have already cost us time. Read it before touching `docs/data/`.
 
 ```text
 bench.cpp, Makefile        the measurement harness (`make` builds ./bench)
-schema/instruction.schema.json   JSON schema for one instruction on one uarch
-docs/data/<uarch>/<insn>.json    one file per instruction per microarchitecture
+schema/instruction.schema.json   JSON schema for the merged instruction object
+docs/data/common/<insn>.json     shared instruction metadata and operands
+docs/data/<uarch>/<insn>.json    per-uarch measurement fragment
 docs/methodology.md              how to measure, and the traps
 docs/analysis.md                 the resulting latency models
+tools/data_model.py              merges common metadata with a uarch fragment
 tools/validate_data.py           schema + semantic validator (must pass)
 tools/build_site.py              generates the per-instruction pages from the JSON
-mkdocs.yml, main.py              Zensical configuration and hooks
+mkdocs.yml                       Zensical configuration
 ```
 
-Data lives under `docs/data/la664` (Loongson-3C6000, LA664) and
-`docs/data/la464` (Loongson-3C5000, LA464). The microarchitecture is encoded in
-the path, never in the JSON body.
+Instruction metadata (`instruction` and `operands`) lives in
+`docs/data/common/<insn>.json`. The measurement fragments live under
+`docs/data/la664` (Loongson-3C6000, LA664) and `docs/data/la464`
+(Loongson-3C5000, LA464), and contain only `measurement`, `latencies`,
+`throughput`, and `notes`. The microarchitecture is encoded in the path, never
+in the JSON body. Tools merge the two layers before validation and rendering.
 
 ## Environment checks before measuring
 
@@ -299,11 +304,11 @@ counters per core).
 
 ```sh
 uv run python tools/validate_data.py        # must print OK, exit status 0
-rm -rf __pycache__ .cache site && .venv/bin/zensical build --clean --strict
+rm -rf __pycache__ .cache site && .venv/bin/python tools/build_site.py
 ```
 
 The validator also checks operand/form consistency, implicit flag operands,
-cross-uarch `form` equality and the retired-instruction multipliers. If it
+common/fragment pairing, and the retired-instruction multipliers. If it
 fails, fix the data — never relax the check.
 
 **Do not pipe the validator through `tail`/`head` when the exit status matters**
@@ -311,9 +316,9 @@ fails, fix the data — never relax the check.
 data because `uv run ... | tail -2` returned the pipeline's status instead of the
 validator's.
 
-When a merge conflicts on `docs/data/**`, resolve per instruction and re-run the
-validator; a conflict marker inside JSON only shows up as a `JSONDecodeError`
-from the cross-uarch check, far away from the real problem.
+When a merge conflicts on `docs/data/**`, resolve the shared metadata and each
+measurement fragment per instruction and re-run the validator; a conflict
+marker inside JSON shows up as a `JSONDecodeError`.
 
 ## Instructions that cannot be measured
 
@@ -327,8 +332,9 @@ without a timeout.
 ## Quick checklist for a new instruction
 
 1. Check the vendor list / the intrinsics guide for the exact form and operands.
-2. Preserve the existing JSON structure; only touch `latencies`, `throughput`,
-   `notes`, and the experiment fields.
+2. Put `instruction` and `operands` in `docs/data/common/<insn>.json`; the
+   per-uarch files contain only `measurement`, `latencies`, `throughput`, and
+   `notes`. Only touch measurement fields when re-measuring.
 3. Latency: for a variable-latency instruction pick a fixed-point, oscillation
    or calibrated reset chain (see `docs/methodology.md`) and split the result
    into `cases` (see `docs/analysis.md` for the models). Otherwise one chain per

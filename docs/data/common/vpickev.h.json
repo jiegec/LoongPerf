@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "vpickev.h",
+    "extension": "LSX",
+    "form": "vpickev.h vd, vj, vk",
+    "description": "For each 128-bit lane, place even-positioned 16-bit elements of `b` into its lower half and even-positioned 16-bit elements of `a` into its upper half."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "second source"
+    }
+  ]
+}

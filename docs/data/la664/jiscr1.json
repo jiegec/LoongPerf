@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "jiscr1",
-    "extension": "LBT",
-    "form": "jiscr1 imm",
-    "description": "Jump through scratch register 1, saving the current PC to SCR[0] first."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 2000,

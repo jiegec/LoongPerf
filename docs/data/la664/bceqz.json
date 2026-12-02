@@ -1,26 +1,4 @@
 {
-  "instruction": {
-    "name": "bceqz",
-    "extension": "Base",
-    "form": "bceqz cj, offs",
-    "description": "Branch if condition code is zero (measured not taken)."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "cj",
-      "kind": "other",
-      "access": "read",
-      "description": "condition code"
-    },
-    {
-      "index": 2,
-      "name": "offs",
-      "kind": "immediate",
-      "access": "read",
-      "description": "branch offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

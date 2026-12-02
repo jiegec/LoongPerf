@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vmod.h",
-    "extension": "LSX",
-    "form": "vmod.h vd, vj, vk",
-    "description": "Compute the remainder of each signed 16-bit element in `a` divided by the corresponding element in `b`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "dividend"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "divisor"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

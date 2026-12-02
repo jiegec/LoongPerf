@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "fsqrt.s",
-    "extension": "Base",
-    "form": "fsqrt.s fd, fj",
-    "description": "fsqrt.s floating-point square root."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

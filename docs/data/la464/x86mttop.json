@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "x86mttop",
-    "extension": "LBT",
-    "form": "x86mttop imm",
-    "description": "Set the x87 TOP pointer to imm."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "new TOP value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

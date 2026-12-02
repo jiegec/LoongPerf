@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "xvmaddwev.q.du.d",
-    "extension": "LASX",
-    "form": "xvmaddwev.q.du.d xd, xj, xk",
-    "description": "Multiply the even-positioned unsigned 64-bit elements in `b` and the corresponding signed 64-bit elements in `c`, extending both to 128-bit, and add the product to the 128-bit elements in `a`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "read-write",
-      "bits": 256,
-      "description": "accumulator/destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first multiplier"
-    },
-    {
-      "index": 3,
-      "name": "xk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "second multiplier"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

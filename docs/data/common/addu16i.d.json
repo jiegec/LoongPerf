@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "addu16i.d",
+    "extension": "Base",
+    "form": "addu16i.d rd, rj, imm",
+    "description": "Add a sign-extended 16-bit immediate shifted left by 16."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvftint.wu.s",
-    "extension": "LASX",
-    "form": "xvftint.wu.s xd, xj",
-    "description": "Convert single-precision floating point elements in `a` to unsigned 32-bit integer, using current rounding mode specified in `fscr`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

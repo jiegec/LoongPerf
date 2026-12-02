@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vfmina.d",
-    "extension": "LSX",
-    "form": "vfmina.d vd, vj, vk",
-    "description": "Compute the minimum (minNumMag) of double precision floating point elements in `a` and `b`, selecting the element with the smaller absolute value."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

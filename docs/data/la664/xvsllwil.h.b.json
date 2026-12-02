@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "xvsllwil.h.b",
-    "extension": "LASX",
-    "form": "xvsllwil.h.b xd, xj, imm",
-    "description": "For each 128-bit lane, sign-extend and shift the 8-bit elements in the lower part of that lane by `imm` to 16-bit result."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

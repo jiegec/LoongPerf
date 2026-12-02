@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "jiscr0",
-    "extension": "LBT",
-    "form": "jiscr0 imm",
-    "description": "Jump through scratch register 0: add `imm` to SCR[0] and jump there."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 2000,

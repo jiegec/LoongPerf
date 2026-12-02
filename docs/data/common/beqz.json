@@ -1,0 +1,25 @@
+{
+  "instruction": {
+    "name": "beqz",
+    "extension": "Base",
+    "form": "beqz rj, offs",
+    "description": "Branch if rj is zero (measured not taken)."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "condition"
+    },
+    {
+      "index": 2,
+      "name": "offs",
+      "kind": "immediate",
+      "access": "read",
+      "description": "branch offset"
+    }
+  ]
+}

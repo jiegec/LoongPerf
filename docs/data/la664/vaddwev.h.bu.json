@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vaddwev.h.bu",
-    "extension": "LSX",
-    "form": "vaddwev.h.bu vd, vj, vk",
-    "description": "Add the even-positioned unsigned 8-bit elements in `a` and the corresponding unsigned 8-bit elements in `b`, extending both to 16-bit, and save the 16-bit result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "ld.wu",
-    "extension": "Base",
-    "form": "ld.wu rd, rj, si12",
-    "description": "ld.wu load from rj + offset."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "loaded value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "si12",
-      "kind": "immediate",
-      "access": "read",
-      "description": "byte offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

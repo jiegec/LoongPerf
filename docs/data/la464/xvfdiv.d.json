@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "xvfdiv.d",
-    "extension": "LASX",
-    "form": "xvfdiv.d xd, xj, xk",
-    "description": "Vector floating-point division."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "xk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 4000,

@@ -1,43 +1,4 @@
 {
-  "instruction": {
-    "name": "fsel",
-    "extension": "Base",
-    "form": "fsel fd, fj, fk, ca",
-    "description": "Floating-point select based on a condition code."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "selected when ca is true"
-    },
-    {
-      "index": 3,
-      "name": "fk",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "selected when ca is false"
-    },
-    {
-      "index": 4,
-      "name": "ca",
-      "kind": "other",
-      "access": "read",
-      "description": "condition code register"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

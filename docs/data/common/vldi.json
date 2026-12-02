@@ -1,0 +1,25 @@
+{
+  "instruction": {
+    "name": "vldi",
+    "extension": "LSX",
+    "form": "vldi vd, si13",
+    "description": "Load an immediate into all vector elements."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "si13",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

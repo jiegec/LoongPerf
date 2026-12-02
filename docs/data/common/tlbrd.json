@@ -1,0 +1,9 @@
+{
+  "instruction": {
+    "name": "tlbrd",
+    "extension": "Base",
+    "form": "tlbrd",
+    "description": "Read TLB entry."
+  },
+  "operands": []
+}

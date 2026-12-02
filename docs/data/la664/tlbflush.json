@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "tlbflush",
-    "extension": "Base",
-    "form": "tlbflush",
-    "description": "Flush TLB entries."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

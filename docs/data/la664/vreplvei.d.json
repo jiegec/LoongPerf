@@ -1,43 +1,4 @@
 {
-  "instruction": {
-    "name": "vreplvei.d",
-    "extension": "LSX",
-    "form": "vreplvei.d vd, vj, vk, imm",
-    "description": "Repeat the element in lane `idx` of `a` to fill whole vector."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    },
-    {
-      "index": 4,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

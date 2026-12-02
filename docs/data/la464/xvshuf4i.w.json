@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "xvshuf4i.w",
-    "extension": "LASX",
-    "form": "xvshuf4i.w xd, xj, imm",
-    "description": "For each group of four consecutive 32-bit elements in `a`, permute the group according to the four 2-bit fields of `imm`, save the result to `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

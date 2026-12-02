@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "llacq.w",
+    "extension": "Base",
+    "form": "llacq.w rd, rj",
+    "description": "llacq.w acquire load-linked."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "description": "loaded value"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "address"
+    }
+  ]
+}

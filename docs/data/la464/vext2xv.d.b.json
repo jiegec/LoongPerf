@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vext2xv.d.b",
-    "extension": "LASX",
-    "form": "vext2xv.d.b xd, xj",
-    "description": "Sign-extend the lowest 4 8-bit elements of `a` to 64-bit elements."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "st.d",
-    "extension": "Base",
-    "form": "st.d rd, rj, si12",
-    "description": "st.d store to rj + offset."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "stored value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "si12",
-      "kind": "immediate",
-      "access": "read",
-      "description": "byte offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

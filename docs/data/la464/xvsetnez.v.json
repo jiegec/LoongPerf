@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "xvsetnez.v",
-    "extension": "LASX",
-    "form": "xvsetnez.v fcc, xj",
-    "description": "Set FCC based on vector elements."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fcc",
-      "kind": "other",
-      "access": "write",
-      "description": "condition code"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

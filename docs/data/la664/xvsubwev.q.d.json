@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "xvsubwev.q.d",
-    "extension": "LASX",
-    "form": "xvsubwev.q.d xd, xj, xk",
-    "description": "Subtract the even-positioned signed 64-bit elements in `b` from the corresponding elements in `a`, extending both to 128-bit, and save the 128-bit result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "xk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

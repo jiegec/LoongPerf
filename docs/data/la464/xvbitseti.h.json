@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "xvbitseti.h",
-    "extension": "LASX",
-    "form": "xvbitseti.h xd, xj, imm",
-    "description": "For each 16-bit element, set the bit indexed by `imm`, save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

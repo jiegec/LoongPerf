@@ -1,0 +1,25 @@
+{
+  "instruction": {
+    "name": "vrepli.w",
+    "extension": "LSX",
+    "form": "vrepli.w vd, imm",
+    "description": "Load an immediate into all w elements."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

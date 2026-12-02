@@ -1,29 +1,4 @@
 {
-  "instruction": {
-    "name": "x86dec.d",
-    "extension": "LBT",
-    "form": "x86dec.d rj",
-    "description": "x86-style decrement on 64-bit values."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 2,
-      "name": "EFLAGS",
-      "kind": "flags",
-      "access": "write",
-      "bits": 1,
-      "description": "x86 flags",
-      "implicit": true
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 100000,

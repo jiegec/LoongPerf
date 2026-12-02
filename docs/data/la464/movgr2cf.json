@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "movgr2cf",
-    "extension": "Base",
-    "form": "movgr2cf cd, rj",
-    "description": "Move the low bit of rj into condition code cd."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "cd",
-      "kind": "other",
-      "access": "write",
-      "bits": 64,
-      "description": "cd"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "rj"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

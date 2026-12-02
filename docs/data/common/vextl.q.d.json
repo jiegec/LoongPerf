@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vextl.q.d",
+    "extension": "LSX",
+    "form": "vextl.q.d vd, vj",
+    "description": "Sign-extend 64-bit elements in the lower half of every 128-bit vector of `a` to 128-bit."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

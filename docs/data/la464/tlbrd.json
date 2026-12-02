@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "tlbrd",
-    "extension": "Base",
-    "form": "tlbrd",
-    "description": "Read TLB entry."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "sltui",
+    "extension": "Base",
+    "form": "sltui rd, rj, imm",
+    "description": "Compare rj with a sign-extended immediate as unsigned values."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

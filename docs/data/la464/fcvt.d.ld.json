@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "fcvt.d.ld",
-    "extension": "LBT",
-    "form": "fcvt.d.ld fd, fj, fk",
-    "description": "Convert an x87 80-bit extended value split across fj and fk to a double."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result double"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "upper 16 bits of the extended value"
-    },
-    {
-      "index": 3,
-      "name": "fk",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "lower 64 bits of the extended value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 100000,

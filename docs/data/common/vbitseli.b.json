@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vbitseli.b",
+    "extension": "LSX",
+    "form": "vbitseli.b vd, vj, imm",
+    "description": "Use each bit of `a` as a mask: where the bit is 1, select the corresponding bit of `imm`; where it is 0, select the corresponding bit of `b`. The result is written to `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

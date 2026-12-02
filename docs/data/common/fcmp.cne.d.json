@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "fcmp.cne.d",
+    "extension": "Base",
+    "form": "fcmp.cne.d cc, fj, fk",
+    "description": "Floating-point compare condition cne (d)."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "cc",
+      "kind": "other",
+      "access": "write",
+      "description": "condition code register"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "first operand"
+    },
+    {
+      "index": 3,
+      "name": "fk",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "second operand"
+    }
+  ]
+}

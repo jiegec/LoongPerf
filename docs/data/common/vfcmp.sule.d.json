@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "vfcmp.sule.d",
+    "extension": "LSX",
+    "form": "vfcmp.sule.d vd, vj, vk",
+    "description": "Compare corresponding double precision elements in `a` and `b`, save the comparison result (all ones if ULE(Unordered or Less than or Equal), all zeros otherwise) into `dst`. An exception is raised for QNaN."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "mask result"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "second source"
+    }
+  ]
+}

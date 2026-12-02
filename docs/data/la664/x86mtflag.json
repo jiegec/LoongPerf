@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "x86mtflag",
-    "form": "x86mtflag rd, mask",
-    "description": "Write selected x86 flags in EFLAGS from the corresponding bit positions in rd, as determined by mask. Only EFLAGS is modified.",
-    "extension": "LBT"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source bits for the selected flags"
-    },
-    {
-      "index": 2,
-      "name": "mask",
-      "kind": "immediate",
-      "access": "read",
-      "description": "flag-selection mask (0x3f selects CF, PF, AF, ZF, SF, OF)"
-    },
-    {
-      "index": 3,
-      "name": "EFLAGS",
-      "kind": "flags",
-      "access": "write",
-      "implicit": true,
-      "suppressed": true,
-      "description": "x86 flags"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 10000,

@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "x86inctop",
-    "extension": "LBT",
-    "form": "x86inctop",
-    "description": "Increment the x87 top-of-stack pointer (FINCSTP), wrapping modulo 8."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 50,

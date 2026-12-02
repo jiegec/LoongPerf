@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "revh.2w",
-    "extension": "Base",
-    "form": "revh.2w rd, rj",
-    "description": "Reverse the two 16-bit halfwords within each of the two 32-bit words."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

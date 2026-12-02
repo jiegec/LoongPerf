@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vst",
+    "extension": "LSX",
+    "form": "vst vd, rj, imm",
+    "description": "Write whole vector data in `data` to memory address `addr + offset`. Address misalignment does not raise an exception."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "base address"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "offset"
+    }
+  ]
+}

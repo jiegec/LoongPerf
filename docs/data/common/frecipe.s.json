@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "frecipe.s",
+    "extension": "Base",
+    "form": "frecipe.s fd, fj",
+    "description": "frecipe.s approximate floating-point reciprocal."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source"
+    }
+  ]
+}

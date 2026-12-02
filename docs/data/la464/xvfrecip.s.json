@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvfrecip.s",
-    "extension": "LASX",
-    "form": "xvfrecip.s xd, xj",
-    "description": "Vector floating-point recip."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

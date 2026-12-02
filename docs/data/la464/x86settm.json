@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "x86settm",
-    "extension": "LBT",
-    "form": "x86settm",
-    "description": "Set the x87 translation mode, enabling TOP-based remapping of the FPRs."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 50,

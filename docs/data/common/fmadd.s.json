@@ -1,0 +1,42 @@
+{
+  "instruction": {
+    "name": "fmadd.s",
+    "extension": "Base",
+    "form": "fmadd.s fd, fj, fk, fa",
+    "description": "Single-precision fused multiply-add."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "multiplicand"
+    },
+    {
+      "index": 3,
+      "name": "fk",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "multiplier"
+    },
+    {
+      "index": 4,
+      "name": "fa",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "addend"
+    }
+  ]
+}

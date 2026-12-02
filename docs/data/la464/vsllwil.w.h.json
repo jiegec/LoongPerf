@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "vsllwil.w.h",
-    "extension": "LSX",
-    "form": "vsllwil.w.h vd, vj, imm",
-    "description": "For each 128-bit lane, sign-extend and shift the 16-bit elements in the lower part of that lane by `imm` to 32-bit result."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

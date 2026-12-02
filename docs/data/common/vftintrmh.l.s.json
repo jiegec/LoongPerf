@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vftintrmh.l.s",
+    "extension": "LSX",
+    "form": "vftintrmh.l.s vd, vj",
+    "description": "Convert single-precision floating point elements in higher part of every 128-bit vector of `a` to signed 64-bit integer, rounding towards negative infinity."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

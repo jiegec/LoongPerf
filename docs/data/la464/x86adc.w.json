@@ -1,37 +1,4 @@
 {
-  "instruction": {
-    "name": "x86adc.w",
-    "extension": "LBT",
-    "form": "x86adc.w rj, rk",
-    "description": "x86-style add with carry on 32-bit values."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 2,
-      "name": "rk",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "second source"
-    },
-    {
-      "index": 3,
-      "name": "EFLAGS",
-      "kind": "flags",
-      "access": "read-write",
-      "bits": 1,
-      "description": "x86 flags",
-      "implicit": true
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 100000,

@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "vshuf4i.w",
-    "extension": "LSX",
-    "form": "vshuf4i.w vd, vj, imm",
-    "description": "For each group of four consecutive 32-bit elements in `a`, permute the group according to the four 2-bit fields of `imm`, save the result to `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

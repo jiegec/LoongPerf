@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "x86dectop",
-    "extension": "LBT",
-    "form": "x86dectop",
-    "description": "Decrement the x87 top-of-stack pointer (FDECSTP), wrapping modulo 8."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 2000,

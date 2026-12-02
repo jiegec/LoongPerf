@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "fneg.s",
-    "extension": "Base",
-    "form": "fneg.s fd, fj",
-    "description": "fneg.s floating-point sign operation."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

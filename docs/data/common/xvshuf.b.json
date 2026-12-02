@@ -1,0 +1,42 @@
+{
+  "instruction": {
+    "name": "xvshuf.b",
+    "extension": "LASX",
+    "form": "xvshuf.b xd, xj, xk, xa",
+    "description": "For each 128-bit lane, shuffle bytes from `a` and `b` using the low 5 bits of the indices from the corresponding lane of `c`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "xk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "second source"
+    },
+    {
+      "index": 4,
+      "name": "xa",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "third source"
+    }
+  ]
+}

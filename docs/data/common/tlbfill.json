@@ -1,0 +1,9 @@
+{
+  "instruction": {
+    "name": "tlbfill",
+    "extension": "Base",
+    "form": "tlbfill",
+    "description": "Fill TLB entry."
+  },
+  "operands": []
+}

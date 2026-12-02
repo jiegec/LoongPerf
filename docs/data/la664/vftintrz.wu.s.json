@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vftintrz.wu.s",
-    "extension": "LSX",
-    "form": "vftintrz.wu.s vd, vj",
-    "description": "Convert single-precision floating point elements in `a` to unsigned 32-bit integer, rounding towards zero."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

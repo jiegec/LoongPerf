@@ -1,0 +1,18 @@
+{
+  "instruction": {
+    "name": "x86mftop",
+    "extension": "LBT",
+    "form": "x86mftop rd",
+    "description": "Read the x87 TOP pointer into rd."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    }
+  ]
+}

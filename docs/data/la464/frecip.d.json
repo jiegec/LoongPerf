@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "frecip.d",
-    "extension": "Base",
-    "form": "frecip.d fd, fj",
-    "description": "frecip.d floating-point reciprocal."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

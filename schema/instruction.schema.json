@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "LoongArch instruction measurements",
-  "description": "Measurements for one instruction on one microarchitecture. The latency part follows the structure of a uops.info html-lat measurement page. The microarchitecture and instruction are encoded in the file path, e.g. docs/data/la664/adc.b.json.",
+  "description": "Merged measurements for one instruction on one microarchitecture: shared instruction metadata from docs/data/common/<insn>.json plus the per-uarch measurement fragment from docs/data/<uarch>/<insn>.json. The latency part follows the structure of a uops.info html-lat measurement page.",
   "type": "object",
   "required": [
     "instruction",

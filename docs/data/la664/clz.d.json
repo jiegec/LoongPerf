@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "clz.d",
-    "form": "clz.d rd, rj",
-    "description": "Count leading zeros in the low 64 bits of rj and write the count to rd.",
-    "extension": "Base"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "count result, 0..64"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "64-bit source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

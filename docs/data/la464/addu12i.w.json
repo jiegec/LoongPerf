@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "addu12i.w",
-    "extension": "LBT",
-    "form": "addu12i.w rd, rj, imm",
-    "description": "add unsigned 12-bit immediate"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": ""
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": ""
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": ""
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "xvfmina.d",
+    "extension": "LASX",
+    "form": "xvfmina.d xd, xj, xk",
+    "description": "Compute the minimum (minNumMag) of double precision floating point elements in `a` and `b`, selecting the element with the smaller absolute value."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "xk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "second source"
+    }
+  ]
+}

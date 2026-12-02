@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "vld",
-    "extension": "LSX",
-    "form": "vld vd, rj, imm",
-    "description": "Read whole vector from memory address `addr + offset`, save the data into `dst`. Address misalignment does not raise an exception. Note that you can use this intrinsic to load floating point vectors, even though the return type represents integer vectors."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

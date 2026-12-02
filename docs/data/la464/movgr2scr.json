@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "movgr2scr",
-    "form": "movgr2scr scrd, rj",
-    "description": "Copy the value in rj to the scratch register selected by scrd (0-3).",
-    "extension": "LBT"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "scrd",
-      "kind": "other",
-      "access": "write",
-      "description": "scratch register number (0-3)"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source GPR"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

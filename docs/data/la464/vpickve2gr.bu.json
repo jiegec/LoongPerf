@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "vpickve2gr.bu",
-    "extension": "LSX",
-    "form": "vpickve2gr.bu rd, vj, imm",
-    "description": "Pick the 8-bit element at lane `idx` from `a`, zero-extend it to the GPR width, and store it in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "extracted value"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "lane"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

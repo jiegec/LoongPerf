@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "fcvt.ud.d",
+    "extension": "LBT",
+    "form": "fcvt.ud.d fd, fj",
+    "description": "Convert double in fj to the upper 16 bits of x87 80-bit extended format."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "write",
+      "bits": 64,
+      "description": "result"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "source double"
+    }
+  ]
+}

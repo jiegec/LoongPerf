@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "srl.w",
-    "extension": "Base",
-    "form": "srl.w rd, rj, rk",
-    "description": "Shift the low 32-bit word of rj right logically by the amount in rk, sign-extend the result."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "rk",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

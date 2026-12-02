@@ -53,8 +53,10 @@ followed by chain instructions whose latency is known, and the chain latency
 is subtracted from the measured total. Throughput is measured with independent
 lanes.
 
-Each raw measurement is stored as JSON under `docs/data/<microarchitecture>/`.
-Every experiment records:
+Shared instruction metadata (`instruction` and `operands`) is stored in
+`docs/data/common/<insn>.json`. Each raw measurement is stored as a fragment
+under `docs/data/<microarchitecture>/<insn>.json`; the tools merge the two
+layers. Every experiment records:
 
 - the assembly sequence
 - the init sequence

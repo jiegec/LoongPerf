@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "movgr2fr.d",
-    "extension": "Base",
-    "form": "movgr2fr.d fd, rj",
-    "description": "Move the 64 bits of rj into fd."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "fd"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "rj"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

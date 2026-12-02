@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vmaddwev.d.w",
-    "extension": "LSX",
-    "form": "vmaddwev.d.w vd, vj, vk",
-    "description": "Multiply the even-positioned signed 32-bit elements in `b` and the corresponding signed 32-bit elements in `c`, extending both to 64-bit, and add the product to the 64-bit elements in `a`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "read-write",
-      "bits": 128,
-      "description": "accumulator/destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first multiplier"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second multiplier"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

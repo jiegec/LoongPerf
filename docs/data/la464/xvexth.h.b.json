@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvexth.h.b",
-    "extension": "LASX",
-    "form": "xvexth.h.b xd, xj",
-    "description": "Sign-extend 8-bit elements in the higher half of every 128-bit vector of `a` to 16-bit."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

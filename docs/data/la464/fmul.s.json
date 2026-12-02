@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "fmul.s",
-    "extension": "Base",
-    "form": "fmul.s fd, fj, fk",
-    "description": "Single-precision floating-point multiply."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "fd",
-      "kind": "fpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "fj",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "fk",
-      "kind": "fpr",
-      "access": "read",
-      "bits": 64,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

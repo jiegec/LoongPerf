@@ -1,0 +1,25 @@
+{
+  "instruction": {
+    "name": "csrwr",
+    "extension": "Base",
+    "form": "csrwr rd, csr",
+    "description": "Write rd into a CSR and return the old value in rd."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read-write",
+      "bits": 64,
+      "description": ""
+    },
+    {
+      "index": 2,
+      "name": "csr",
+      "kind": "immediate",
+      "access": "read",
+      "description": "CSR number"
+    }
+  ]
+}

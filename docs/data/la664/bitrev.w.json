@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "bitrev.w",
-    "extension": "Base",
-    "form": "bitrev.w rd, rj",
-    "description": "Reverse all 32 bits of the low word."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

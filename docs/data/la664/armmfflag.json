@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "armmfflag",
-    "form": "armmfflag rd, mask",
-    "description": "Read selected ARM flags from ARMFLAGS, as determined by mask, and pack them into rd.",
-    "extension": "LBT"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "packed flag result"
-    },
-    {
-      "index": 2,
-      "name": "mask",
-      "kind": "immediate",
-      "access": "read",
-      "description": "flag-selection mask (0xf selects N, Z, C, V)"
-    },
-    {
-      "index": 3,
-      "name": "ARMFLAGS",
-      "kind": "flags",
-      "access": "read",
-      "implicit": true,
-      "suppressed": true,
-      "description": "ARM flags"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 10000,

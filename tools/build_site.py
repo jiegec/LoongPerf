@@ -18,6 +18,8 @@ import sys
 import time
 from pathlib import Path
 
+import data_model as dm
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = ROOT / "docs"
 DATA_DIR = DOCS_DIR / "data"
@@ -173,12 +175,11 @@ def data_metadata() -> dict:
 
 def write_aggregate() -> None:
     entries = []
-    for path in sorted(DATA_DIR.glob("*/*.json")):
-        uarch = path.parent.name
+    for uarch, name, path in dm.measurement_paths():
         entries.append(table_entry(
             uarch,
-            f"data/{uarch}/{path.name}",
-            json.loads(path.read_text()),
+            f"data/{uarch}/{name}.json",
+            dm.load_merged(uarch, name),
         ))
     AGGREGATE_PATH.write_text(
         json.dumps(
@@ -411,30 +412,46 @@ def extract_shell() -> tuple[str, str]:
 
 def generate_instruction_pages(prefix: str, suffix: str) -> int:
     count = 0
-    for uarch_dir in sorted(DATA_DIR.iterdir()):
-        if not uarch_dir.is_dir():
-            continue
-        uarch = uarch_dir.name
-        for json_path in sorted(uarch_dir.glob("*.json")):
-            data = json.loads(json_path.read_text())
-            ins = data["instruction"]
-            name = ins["name"]
-            page_prefix = prefix.replace("Instruction template", esc(name))
-            page_prefix = page_prefix.replace(
-                f"{SITE_URL}/la464/_instruction_template/",
-                f"{SITE_URL}/{uarch}/{name}/",
-            )
-            page_prefix = re.sub(
-                r'<meta name="description" content="[^"]*"',
-                f'<meta name="description" content="{esc(ins["description"])}"',
-                page_prefix,
-                count=1,
-            )
-            page = page_prefix + render_instruction(uarch, data) + suffix
-            target = SITE_DIR / uarch / name / "index.html"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(page, encoding="utf-8")
-            count += 1
+    for uarch, name, path in dm.measurement_paths():
+        data = dm.load_merged(uarch, name)
+        ins = data["instruction"]
+        page_prefix = prefix.replace("Instruction template", esc(name))
+        page_prefix = page_prefix.replace(
+            f"{SITE_URL}/la464/_instruction_template/",
+            f"{SITE_URL}/{uarch}/{name}/",
+        )
+        page_prefix = re.sub(
+            r'<meta name="description" content="[^"]*"',
+            f'<meta name="description" content="{esc(ins["description"])}"',
+            page_prefix,
+            count=1,
+        )
+        page = page_prefix + render_instruction(uarch, data) + suffix
+        target = SITE_DIR / uarch / name / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+        count += 1
+    return count
+
+
+def write_merged_site_data() -> int:
+    """Write complete merged JSON for the raw-data links on the site.
+
+    Zensical copies the partial source tree first; replace the per-uarch
+    measurement fragments with merged documents and drop the common directory.
+    """
+    data_dir = SITE_DIR / "data"
+    shutil.rmtree(data_dir / "common", ignore_errors=True)
+    count = 0
+    for uarch, name, path in dm.measurement_paths():
+        merged = dm.load_merged(uarch, name)
+        target = data_dir / uarch / f"{name}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        count += 1
     return count
 
 
@@ -475,6 +492,7 @@ def main() -> int:
     )
     t2 = time.perf_counter()
 
+    raw_count = write_merged_site_data()
     prefix, suffix = extract_shell()
     count = generate_instruction_pages(prefix, suffix)
     clean_generated_shell()
@@ -482,7 +500,7 @@ def main() -> int:
 
     print(
         f"aggregate {t1 - t0:.2f}s, zensical {t2 - t1:.2f}s, "
-        f"instructions {t3 - t2:.2f}s ({count} pages), "
+        f"instructions {t3 - t2:.2f}s ({count} pages, {raw_count} raw JSON), "
         f"total {t3 - t0:.2f}s"
     )
     return 0

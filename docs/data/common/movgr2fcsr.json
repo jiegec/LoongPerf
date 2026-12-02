@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "movgr2fcsr",
+    "extension": "Base",
+    "form": "movgr2fcsr fcsr, rj",
+    "description": "Move rj into the selected FCSR."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fcsr",
+      "kind": "other",
+      "access": "write",
+      "bits": 64,
+      "description": "fcsr"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "rj"
+    }
+  ]
+}

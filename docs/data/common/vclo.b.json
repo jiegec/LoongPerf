@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vclo.b",
+    "extension": "LSX",
+    "form": "vclo.b vd, vj",
+    "description": "Count leading ones of 8-bit elements in `a`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

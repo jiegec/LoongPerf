@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vextl.qu.du",
-    "extension": "LSX",
-    "form": "vextl.qu.du vd, vj",
-    "description": "Zero-extend 64-bit elements in the lower half of every 128-bit vector of `a` to 128-bit."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

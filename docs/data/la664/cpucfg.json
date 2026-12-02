@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "cpucfg",
-    "extension": "Base",
-    "form": "cpucfg rd, rj",
-    "description": "Read the CPUCFG word indexed by rj into rd."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "CPUCFG value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "CPUCFG index"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vexth.wu.hu",
+    "extension": "LSX",
+    "form": "vexth.wu.hu vd, vj",
+    "description": "Zero-extend 16-bit elements in the higher half of every 128-bit vector of `a` to 32-bit."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

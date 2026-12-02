@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "bnez",
-    "extension": "Base",
-    "form": "bnez rj, offs",
-    "description": "Branch if rj is non-zero (measured not taken)."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "condition"
-    },
-    {
-      "index": 2,
-      "name": "offs",
-      "kind": "immediate",
-      "access": "read",
-      "description": "branch offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

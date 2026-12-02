@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvreplve0.q",
-    "extension": "LASX",
-    "form": "xvreplve0.q xd, xj",
-    "description": "Repeat the first 128-bit lane from `a` to all lanes of `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

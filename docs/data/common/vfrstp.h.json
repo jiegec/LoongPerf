@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "vfrstp.h",
+    "extension": "LSX",
+    "form": "vfrstp.h vd, vj, vk",
+    "description": "For each 128-bit lane, find the first negative 16-bit element in `b`. Write its index into the lane of `a` selected by the first element of the corresponding lane of `c` modulo 8, or write the maximum valid index plus one if no such element exists. Other elements of `a` remain unchanged."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "second source"
+    }
+  ]
+}

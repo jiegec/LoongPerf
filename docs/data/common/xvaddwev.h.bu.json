@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "xvaddwev.h.bu",
+    "extension": "LASX",
+    "form": "xvaddwev.h.bu xd, xj, xk",
+    "description": "Add the even-positioned unsigned 8-bit elements in `a` and the corresponding unsigned 8-bit elements in `b`, extending both to 16-bit, and save the 16-bit result in `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 256,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "xk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "second source"
+    }
+  ]
+}

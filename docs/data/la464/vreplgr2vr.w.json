@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vreplgr2vr.w",
-    "extension": "LSX",
-    "form": "vreplgr2vr.w vd, rj",
-    "description": "Broadcast the low 32 bits of `val` to all lanes of `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

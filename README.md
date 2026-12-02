@@ -21,3 +21,11 @@ uv run python tools/build_site.py
 ```
 
 The generated site is written to `site/`.
+
+## Data layout
+
+Instruction metadata (`instruction` and `operands`) is shared in
+`docs/data/common/<insn>.json`. Each microarchitecture directory contains only
+its measurement fragment (`measurement`, `latencies`, `throughput`, `notes`).
+`tools/build_site.py` merges the two layers and writes the complete JSON for
+the site's raw-data links to `site/data/<uarch>/<insn>.json`.

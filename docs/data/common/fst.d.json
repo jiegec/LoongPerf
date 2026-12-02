@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "fst.d",
+    "extension": "Base",
+    "form": "fst.d fd, rj, si12",
+    "description": "fst.d floating-point store."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "fd",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "stored value"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "base address"
+    },
+    {
+      "index": 3,
+      "name": "si12",
+      "kind": "immediate",
+      "access": "read",
+      "description": "byte offset"
+    }
+  ]
+}

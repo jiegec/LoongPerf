@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvflogb.d",
-    "extension": "LASX",
-    "form": "xvflogb.d xd, xj",
-    "description": "Compute base-2 logarithm of double precision floating point elements in `a`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "pcaddi",
-    "extension": "Base",
-    "form": "pcaddi rd, imm",
-    "description": "Compute PC plus a sign-extended 20-bit immediate shifted left by 2."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

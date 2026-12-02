@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vbitclr.h",
-    "extension": "LSX",
-    "form": "vbitclr.h vd, vj, vk",
-    "description": "For each 16-bit element, clear the bit indexed by the corresponding element of `b` modulo 16, save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

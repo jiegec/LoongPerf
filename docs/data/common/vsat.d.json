@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "vsat.d",
+    "extension": "LSX",
+    "form": "vsat.d vd, vj, imm",
+    "description": "Saturate each signed 64-bit element in `a` to the number of significant bits specified by `imm`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "immediate"
+    }
+  ]
+}

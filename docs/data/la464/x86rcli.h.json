@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "x86rcli.h",
-    "extension": "LBT",
-    "form": "x86rcli.h rj, imm",
-    "description": "x86-style rotate left through carry by immediate on 16-bit values."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    },
-    {
-      "index": 3,
-      "name": "EFLAGS",
-      "kind": "flags",
-      "access": "read-write",
-      "bits": 1,
-      "description": "x86 flags",
-      "implicit": true
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 100000,

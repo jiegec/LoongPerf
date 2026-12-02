@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvneg.b",
-    "extension": "LASX",
-    "form": "xvneg.b xd, xj",
-    "description": "Negate 8-bit elements in `a` and save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

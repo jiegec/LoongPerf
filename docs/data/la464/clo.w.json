@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "clo.w",
-    "form": "clo.w rd, rj",
-    "description": "Count leading ones in the low 32 bits of rj and write the count to rd.",
-    "extension": "Base"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "count result, 0..32"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 32,
-      "description": "32-bit source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

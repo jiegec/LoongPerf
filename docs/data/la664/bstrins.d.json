@@ -1,42 +1,4 @@
 {
-  "instruction": {
-    "name": "bstrins.d",
-    "extension": "Base",
-    "form": "bstrins.d rd, rj, msb, lsb",
-    "description": "Insert bits from rj into rd at positions msb..lsb (d operation)."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read-write",
-      "bits": 64,
-      "description": "base and result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "inserted bits"
-    },
-    {
-      "index": 3,
-      "name": "msb",
-      "kind": "immediate",
-      "access": "read",
-      "description": "most significant bit"
-    },
-    {
-      "index": 4,
-      "name": "lsb",
-      "kind": "immediate",
-      "access": "read",
-      "description": "least significant bit"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

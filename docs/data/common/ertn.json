@@ -1,0 +1,9 @@
+{
+  "instruction": {
+    "name": "ertn",
+    "extension": "Base",
+    "form": "ertn",
+    "description": "Exception return."
+  },
+  "operands": []
+}

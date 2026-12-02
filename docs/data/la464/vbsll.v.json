@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "vbsll.v",
-    "extension": "LSX",
-    "form": "vbsll.v vd, vj, imm",
-    "description": "Shift each 128-bit lane of `a` left by `(imm % 16) * 8` bits, filling the vacated bits with zeros."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

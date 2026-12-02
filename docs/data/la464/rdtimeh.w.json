@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "rdtimeh.w",
-    "extension": "Base",
-    "form": "rdtimeh.w rd, rj",
-    "description": "Read the stable counter into rd and the timer ID into rj."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "stable counter value"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "timer ID"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "vnor.v",
+    "extension": "LSX",
+    "form": "vnor.v vd, vj, vk",
+    "description": "Compute bitwise NOR (~(a | b)) of elements in `a` and `b`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "second source"
+    }
+  ]
+}

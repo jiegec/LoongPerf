@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "sc.d",
+    "extension": "Base",
+    "form": "sc.d rd, rj, si14",
+    "description": "sc.d store-conditional."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read-write",
+      "bits": 64,
+      "description": "stored value and success flag"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "address"
+    },
+    {
+      "index": 3,
+      "name": "si14",
+      "kind": "immediate",
+      "access": "read",
+      "description": "byte offset"
+    }
+  ]
+}

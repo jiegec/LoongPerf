@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "mulh.d",
-    "extension": "Base",
-    "form": "mulh.d rd, rj, rk",
-    "description": "Multiply rj and rk and write the high 64 bits of the signed product."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "rk",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

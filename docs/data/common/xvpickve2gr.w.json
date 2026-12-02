@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "xvpickve2gr.w",
+    "extension": "LASX",
+    "form": "xvpickve2gr.w rd, xj, imm",
+    "description": "Pick the 32-bit element at lane `idx` from `a`, sign-extend it to the GPR width, and store it in `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "description": "extracted value"
+    },
+    {
+      "index": 2,
+      "name": "xj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 256,
+      "description": "source"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "lane index"
+    }
+  ]
+}

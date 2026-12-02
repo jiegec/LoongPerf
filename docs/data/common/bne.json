@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "bne",
+    "extension": "Base",
+    "form": "bne rj, rd, offs",
+    "description": "Branch if rj != rd (measured not taken)."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "first value"
+    },
+    {
+      "index": 2,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "second value"
+    },
+    {
+      "index": 3,
+      "name": "offs",
+      "kind": "immediate",
+      "access": "read",
+      "description": "branch offset"
+    }
+  ]
+}

@@ -1,11 +1,4 @@
 {
-  "instruction": {
-    "name": "x86clrtm",
-    "extension": "LBT",
-    "form": "x86clrtm",
-    "description": "Clear the x87 translation mode, disabling TOP-based remapping of the FPRs."
-  },
-  "operands": [],
   "measurement": {
     "tool": "./bench",
     "unroll": 2000,

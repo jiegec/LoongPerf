@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "xvshuf.h",
-    "extension": "LASX",
-    "form": "xvshuf.h xd, xj, xk",
-    "description": "For each 128-bit lane, shuffle 16-bit elements from `b` and `c` using the low 4 bits of the indices from the corresponding lane of `a`, and save the result to `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "xk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

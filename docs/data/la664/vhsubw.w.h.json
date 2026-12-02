@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vhsubw.w.h",
-    "extension": "LSX",
-    "form": "vhsubw.w.h vd, vj, vk",
-    "description": "Subtract even-positioned signed 16-bit elements in `b` from odd-positioned signed 16-bit elements in `a`, sign-extending both to 32-bit, to get the 32-bit result."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

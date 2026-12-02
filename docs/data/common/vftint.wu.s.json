@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vftint.wu.s",
+    "extension": "LSX",
+    "form": "vftint.wu.s vd, vj",
+    "description": "Convert single-precision floating point elements in `a` to unsigned 32-bit integer, using current rounding mode specified in `fscr`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vfrintrp.d",
-    "extension": "LSX",
-    "form": "vfrintrp.d vd, vj",
-    "description": "Round double-precision floating point elements in `a` to integers, rounding towards positive infinity, and store as floating point numbers."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

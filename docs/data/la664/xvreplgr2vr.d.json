@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "xvreplgr2vr.d",
-    "extension": "LASX",
-    "form": "xvreplgr2vr.d xd, rj",
-    "description": "Broadcast the low 64 bits of `val` to all lanes of `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

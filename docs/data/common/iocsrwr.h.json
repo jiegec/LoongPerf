@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "iocsrwr.h",
+    "extension": "Base",
+    "form": "iocsrwr.h rd, rj",
+    "description": "IOCSR write (H)."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "rd",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": ""
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": ""
+    }
+  ]
+}

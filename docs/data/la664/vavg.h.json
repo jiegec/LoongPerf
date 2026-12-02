@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vavg.h",
-    "extension": "LSX",
-    "form": "vavg.h vd, vj, vk",
-    "description": "Compute the average (rounded towards negative infinity) of corresponding signed 16-bit elements in `a` and `b`, save the result in `dst`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "second source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

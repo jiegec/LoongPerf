@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "vrepli.h",
-    "extension": "LSX",
-    "form": "vrepli.h vd, imm",
-    "description": "Load an immediate into all h elements."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

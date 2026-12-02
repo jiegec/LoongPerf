@@ -1,0 +1,17 @@
+{
+  "instruction": {
+    "name": "dbar",
+    "extension": "Base",
+    "form": "dbar hint",
+    "description": "Data barrier."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "hint",
+      "kind": "immediate",
+      "access": "read",
+      "description": "barrier hint"
+    }
+  ]
+}

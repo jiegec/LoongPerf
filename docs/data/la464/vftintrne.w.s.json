@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "vftintrne.w.s",
-    "extension": "LSX",
-    "form": "vftintrne.w.s vd, vj",
-    "description": "Convert single-precision floating point elements in `a` to signed 32-bit integer, rounding towards nearest even."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "source"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

@@ -1,19 +1,4 @@
 {
-  "instruction": {
-    "name": "b",
-    "extension": "Base",
-    "form": "b offs",
-    "description": "Branch unconditionally (target is the next instruction)."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "offs",
-      "kind": "immediate",
-      "access": "read",
-      "description": "branch offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

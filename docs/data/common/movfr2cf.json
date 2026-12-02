@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "movfr2cf",
+    "extension": "Base",
+    "form": "movfr2cf cd, fj",
+    "description": "Move the low bit of fj into condition code cd."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "cd",
+      "kind": "other",
+      "access": "write",
+      "bits": 64,
+      "description": "cd"
+    },
+    {
+      "index": 2,
+      "name": "fj",
+      "kind": "fpr",
+      "access": "read",
+      "bits": 64,
+      "description": "fj"
+    }
+  ]
+}

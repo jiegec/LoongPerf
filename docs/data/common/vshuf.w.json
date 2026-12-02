@@ -1,0 +1,34 @@
+{
+  "instruction": {
+    "name": "vshuf.w",
+    "extension": "LSX",
+    "form": "vshuf.w vd, vj, vk",
+    "description": "For each 128-bit lane, shuffle 32-bit elements from `b` and `c` using the low 3 bits of the indices from the corresponding lane of `a`, and save the result to `dst`."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "first source"
+    },
+    {
+      "index": 3,
+      "name": "vk",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "second source"
+    }
+  ]
+}

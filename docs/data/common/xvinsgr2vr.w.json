@@ -1,0 +1,33 @@
+{
+  "instruction": {
+    "name": "xvinsgr2vr.w",
+    "extension": "LASX",
+    "form": "xvinsgr2vr.w xd, rj, imm",
+    "description": "Insert the low 32 bits of `b` into lane `imm` of `a`; the other lanes are unchanged."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "xd",
+      "kind": "vector",
+      "access": "read-write",
+      "bits": 256,
+      "description": "destination/source"
+    },
+    {
+      "index": 2,
+      "name": "rj",
+      "kind": "gpr",
+      "access": "read",
+      "bits": 64,
+      "description": "value"
+    },
+    {
+      "index": 3,
+      "name": "imm",
+      "kind": "immediate",
+      "access": "read",
+      "description": "lane"
+    }
+  ]
+}

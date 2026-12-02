@@ -15,8 +15,10 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+import data_model as dm
+
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "docs" / "data"
+DATA_DIR = dm.DATA_DIR
 SCHEMA_PATH = ROOT / "schema" / "instruction.schema.json"
 
 EPS = 0.02
@@ -302,19 +304,6 @@ def check_operand_syntax(path: Path, data: dict) -> None:
             error(path, f"flags operand {op['name']} must be marked implicit")
 
 
-def check_cross_uarch_forms(path: Path, data: dict) -> None:
-    """The same instruction must keep one form across microarchitectures."""
-    name = data["instruction"]["name"]
-    form = data["instruction"]["form"]
-    for other in DATA_DIR.glob(f"*/{name}.json"):
-        if other == path:
-            continue
-        odata = json.loads(other.read_text())
-        oform = odata["instruction"]["form"]
-        if oform != form:
-            error(path, f"form {form!r} differs from {other.parent.name} ({oform!r})")
-
-
 def check_operands(path: Path, data: dict) -> None:
     operands = data["operands"]
     indices = [op["index"] for op in operands]
@@ -422,13 +411,7 @@ def check_throughput(path: Path, data: dict) -> None:
                 error(path, "throughput has both a single IPC and an IPC range; keep the range only")
 
 
-def check_file(path: Path, schema: dict) -> None:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        error(path, f"invalid JSON: {exc}")
-        return
-
+def check_document(path: Path, data: dict, schema: dict) -> None:
     validator = Draft202012Validator(schema)
     schema_errors_before = len(errors)
     for item in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
@@ -445,7 +428,6 @@ def check_file(path: Path, schema: dict) -> None:
         error(path, f"filename stem {path.stem!r} != instruction name {name!r}")
     check_operands(path, data)
     check_operand_syntax(path, data)
-    check_cross_uarch_forms(path, data)
     check_latencies(path, data)
     check_throughput(path, data)
 
@@ -457,25 +439,60 @@ def main() -> int:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
 
-    files = sorted(DATA_DIR.glob("*/*.json"))
-    if not files:
-        print(f"No JSON files found under {DATA_DIR.relative_to(ROOT)}", file=sys.stderr)
+    common_files = sorted(dm.COMMON_DIR.glob("*.json"))
+    measurement_files = list(dm.measurement_paths())
+    if not common_files:
+        print(f"No common JSON files found under {dm.COMMON_DIR.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    if not measurement_files:
+        print(f"No measurement JSON files found under {DATA_DIR.relative_to(ROOT)}", file=sys.stderr)
         return 1
 
-    names: dict[tuple[str, str], Path] = {}
-    for path in files:
+    common_names: set[str] = set()
+    for path in common_files:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            key = (path.parent.name, data["instruction"]["name"])
+        except Exception as exc:
+            error(path, f"invalid JSON: {exc}")
+            continue
+        common_names.add(path.stem)
+        missing = set(dm.COMMON_KEYS) - set(data)
+        extra = set(data) - set(dm.COMMON_KEYS)
+        if missing:
+            error(path, f"common metadata missing key(s): {', '.join(sorted(missing))}")
+        if extra:
+            error(path, f"common metadata has unexpected key(s): {', '.join(sorted(extra))}")
+        try:
+            name = data["instruction"]["name"]
         except Exception:
-            key = None
-        if key is not None:
-            if key in names:
-                error(path, f"duplicate instruction {key[1]} for {key[0]} (also {names[key].relative_to(ROOT)})")
-            names[key] = path
+            continue
+        if name != path.stem:
+            error(path, f"filename stem {path.stem!r} != instruction name {name!r}")
 
-    for path in files:
-        check_file(path, schema)
+    measured_names: set[str] = set()
+    for arch, name, path in measurement_files:
+        try:
+            fragment = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            error(path, f"invalid JSON: {exc}")
+            continue
+        measured_names.add(name)
+        extra = set(fragment) - set(dm.MEASUREMENT_KEYS)
+        if extra:
+            error(path, f"measurement fragment has unexpected key(s): {', '.join(sorted(extra))}")
+        if name not in common_names:
+            error(path, f"missing common metadata file {dm.COMMON_DIR.relative_to(ROOT) / (name + '.json')}")
+            continue
+        try:
+            merged = dm.load_merged(arch, name)
+        except Exception as exc:
+            error(path, str(exc))
+            continue
+        check_document(path, merged, schema)
+
+    for name in sorted(common_names - measured_names):
+        warning(dm.COMMON_DIR / f"{name}.json",
+                "common metadata has no measurement fragment")
 
     for message in warnings:
         print(f"WARNING: {message}")
@@ -486,7 +503,8 @@ def main() -> int:
         print(f"\n{len(errors)} error(s), {len(warnings)} warning(s)", file=sys.stderr)
         return 1
 
-    print(f"OK: {len(files)} file(s), {len(warnings)} warning(s)")
+    print(f"OK: {len(measurement_files)} measurement file(s), "
+          f"{len(common_files)} common file(s), {len(warnings)} warning(s)")
     return 0
 
 

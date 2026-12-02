@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "bl",
+    "extension": "Base",
+    "form": "bl offs",
+    "description": "Branch and link (target is the next instruction)."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "offs",
+      "kind": "immediate",
+      "access": "read",
+      "description": "branch offset"
+    },
+    {
+      "index": 2,
+      "name": "ra",
+      "kind": "gpr",
+      "access": "write",
+      "bits": 64,
+      "implicit": true,
+      "description": "link register"
+    }
+  ]
+}

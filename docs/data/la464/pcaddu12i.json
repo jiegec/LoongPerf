@@ -1,27 +1,4 @@
 {
-  "instruction": {
-    "name": "pcaddu12i",
-    "extension": "Base",
-    "form": "pcaddu12i rd, imm",
-    "description": "Compute PC plus a sign-extended 20-bit immediate shifted left by 12."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

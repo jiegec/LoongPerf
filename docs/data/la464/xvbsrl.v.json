@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "xvbsrl.v",
-    "extension": "LASX",
-    "form": "xvbsrl.v xd, xj, imm",
-    "description": "Shift each 128-bit lane of `a` right by `(imm % 16) * 8` bits, filling the vacated bits with zeros."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "xd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 256,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "xj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 256,
-      "description": "first source"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "immediate"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

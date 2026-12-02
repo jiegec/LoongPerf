@@ -1,35 +1,4 @@
 {
-  "instruction": {
-    "name": "ldl.w",
-    "extension": "LBT",
-    "form": "ldl.w rd, rj, imm",
-    "description": "load left part of an unaligned 32-bit value and merge it into rd"
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "read-write",
-      "bits": 64,
-      "description": "value merged with the unaligned part"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "base address"
-    },
-    {
-      "index": 3,
-      "name": "imm",
-      "kind": "immediate",
-      "access": "read",
-      "description": "byte offset"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 50,

@@ -1,37 +1,4 @@
 {
-  "instruction": {
-    "name": "setx86loope",
-    "extension": "LBT",
-    "form": "setx86loope rd, rj",
-    "description": "x86-style loop-while-equal counter probe."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "decremented counter"
-    },
-    {
-      "index": 3,
-      "name": "EFLAGS",
-      "kind": "flags",
-      "access": "read",
-      "bits": 1,
-      "description": "x86 flags",
-      "implicit": true
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,

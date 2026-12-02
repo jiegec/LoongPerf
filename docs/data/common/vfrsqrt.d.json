@@ -1,0 +1,26 @@
+{
+  "instruction": {
+    "name": "vfrsqrt.d",
+    "extension": "LSX",
+    "form": "vfrsqrt.d vd, vj",
+    "description": "Vector floating-point rsqrt."
+  },
+  "operands": [
+    {
+      "index": 1,
+      "name": "vd",
+      "kind": "vector",
+      "access": "write",
+      "bits": 128,
+      "description": "destination"
+    },
+    {
+      "index": 2,
+      "name": "vj",
+      "kind": "vector",
+      "access": "read",
+      "bits": 128,
+      "description": "source"
+    }
+  ]
+}

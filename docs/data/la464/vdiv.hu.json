@@ -1,36 +1,4 @@
 {
-  "instruction": {
-    "name": "vdiv.hu",
-    "extension": "LSX",
-    "form": "vdiv.hu vd, vj, vk",
-    "description": "Divide each unsigned 16-bit element in `a` by the corresponding element in `b`."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "vd",
-      "kind": "vector",
-      "access": "write",
-      "bits": 128,
-      "description": "destination"
-    },
-    {
-      "index": 2,
-      "name": "vj",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "dividend"
-    },
-    {
-      "index": 3,
-      "name": "vk",
-      "kind": "vector",
-      "access": "read",
-      "bits": 128,
-      "description": "divisor"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 4000,

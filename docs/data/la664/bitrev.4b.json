@@ -1,28 +1,4 @@
 {
-  "instruction": {
-    "name": "bitrev.4b",
-    "extension": "Base",
-    "form": "bitrev.4b rd, rj",
-    "description": "Reverse the bits within each of the low four bytes."
-  },
-  "operands": [
-    {
-      "index": 1,
-      "name": "rd",
-      "kind": "gpr",
-      "access": "write",
-      "bits": 64,
-      "description": "result"
-    },
-    {
-      "index": 2,
-      "name": "rj",
-      "kind": "gpr",
-      "access": "read",
-      "bits": 64,
-      "description": "source value"
-    }
-  ],
   "measurement": {
     "tool": "./bench",
     "unroll": 1000,
