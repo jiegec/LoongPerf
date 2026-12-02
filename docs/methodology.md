@@ -282,7 +282,7 @@ multi-uop vector instructions.
 On LA664, `cpucfg` is a special case for the uop-retired counter. It is
 trapped and emulated: in a 10M-instruction `cpucfg` loop, `instructions:u` is only about
 0.13M while the all-mode `instructions` count is about 31M, so roughly 30M
-retired instructions happen in the kernel. `bench` excludes kernel events, so
+retired uops happen in the kernel. `bench` excludes kernel events, so
 `cpucfg` reports `uops retired: 0.00`. The validator therefore uses a
 retired multiplier of zero for `cpucfg`; its latency and throughput are still
 meaningful from the cycle counter.
