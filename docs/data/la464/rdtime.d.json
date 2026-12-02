@@ -49,7 +49,7 @@
         "00006813  rdtime.d    \t$t7, $zero"
       ],
       "result": {
-        "instructions_retired": 16,
+        "uops_retired": 16,
         "core_cycles": 87.98
       },
       "measurement": {

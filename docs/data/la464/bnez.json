@@ -48,7 +48,7 @@
         "44000080  bnez        \t$a0, 0\t# 0x1c"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8
       },
       "measurement": {
@@ -68,7 +68,7 @@
       "asm": "bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4",
       "init": "addi.d $r4, $r0, 1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.97
       },
       "measurement": {
@@ -91,7 +91,7 @@
       "asm": "bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4; bnez $r4, 4",
       "init": "addi.d $r4, $r0, 1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 23.85
       },
       "measurement": {

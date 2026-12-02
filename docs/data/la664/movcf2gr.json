@@ -52,7 +52,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4.0
           },
           "chain_latency": 2
@@ -79,7 +79,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'li.d $r4, 0; movgr2cf $fcc0, $r4; movgr2cf $fcc1, $r4; movgr2cf $fcc2, $r4; movgr2cf $fcc3, $r4; movgr2cf $fcc4, $r4; movgr2cf $fcc5, $r4; movgr2cf $fcc6, $r4; movgr2cf $fcc7, $r4' --asm 'movcf2gr $r12, $fcc0; movcf2gr $r13, $fcc1; movcf2gr $r14, $fcc2; movcf2gr $r15, $fcc3; movcf2gr $r16, $fcc4; movcf2gr $r17, $fcc5; movcf2gr $r18, $fcc6; movcf2gr $r19, $fcc7'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8
       },
       "throughput": {

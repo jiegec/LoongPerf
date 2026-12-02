@@ -56,7 +56,7 @@
         "382c2e80  preldx      \t0x0, $t8, $a7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 7.98
       },
       "measurement": {

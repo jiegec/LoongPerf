@@ -43,7 +43,7 @@
           "asm": "xvseteqz.v $fcc0, $xr0; movcf2gr $r6, $fcc0; xvreplgr2vr.w $xr0, $r6",
           "init": "li.d $r4, 0x0102030405060708; xvreplgr2vr.d $xr0, $r4; xvreplgr2vr.d $xr1, $r4; xvreplgr2vr.d $xr2, $r4",
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 13.0
           },
           "measurement": {
@@ -75,7 +75,7 @@
       "asm": "xvseteqz.v $fcc0, $xr8; xvseteqz.v $fcc1, $xr9; xvseteqz.v $fcc2, $xr10; xvseteqz.v $fcc3, $xr11; xvseteqz.v $fcc4, $xr12; xvseteqz.v $fcc5, $xr13; xvseteqz.v $fcc6, $xr14; xvseteqz.v $fcc7, $xr15",
       "init": "li.d $r4, 0x0102030405060708; xvreplgr2vr.d $xr0, $r4; xvreplgr2vr.d $xr1, $r4; xvreplgr2vr.d $xr2, $r4",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 4.02
       },
       "measurement": {

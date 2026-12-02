@@ -47,7 +47,7 @@
           "init": "li.d $r4, 1",
           "chain_latency": 3,
           "result": {
-            "instructions_retired": 3,
+            "uops_retired": 3,
             "core_cycles": 5
           },
           "measurement": {
@@ -74,7 +74,7 @@
       "asm": "vreplgr2vr.w $vr0, $r4; vreplgr2vr.w $vr1, $r5; vreplgr2vr.w $vr2, $r6; vreplgr2vr.w $vr3, $r7; vreplgr2vr.w $vr4, $r8; vreplgr2vr.w $vr5, $r9; vreplgr2vr.w $vr6, $r10; vreplgr2vr.w $vr7, $r11",
       "init": "li.d $r4, 1; li.d $r5, 2; li.d $r6, 3; li.d $r7, 4; li.d $r8, 5; li.d $r9, 6; li.d $r10, 7; li.d $r11, 8",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 7.99
       },
       "measurement": {

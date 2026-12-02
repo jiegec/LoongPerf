@@ -68,7 +68,7 @@
           ],
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 0x3f800001; movgr2fr.w $f0, $r4; li.d $r4, 0x3f800000; movgr2fr.w $f1, $r4' --asm 'fdiv.s $f0, $f0, $f1'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 16
           },
           "notes": "Consecutive unrolled copies form an $f0 dependency chain."
@@ -93,7 +93,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 7.99
             }
           }
@@ -113,7 +113,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 14.95
             },
             "chain_latency": 5.99
@@ -134,7 +134,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 9.91
             }
           }
@@ -154,7 +154,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 16.99
             },
             "chain_latency": 5.99
@@ -175,7 +175,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 21.0
             },
             "chain_latency": 5.99
@@ -196,7 +196,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 15.98
             }
           }
@@ -216,7 +216,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 22.98
             },
             "chain_latency": 5.99
@@ -250,7 +250,7 @@
           ],
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 0x3f800000; movgr2fr.w $f1, $r4; li.d $r4, 0x40400000; movgr2fr.w $f0, $r4' --asm 'fdiv.s $f0, $f1, $f0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 16
           },
           "notes": "Consecutive unrolled copies form an $f0 dependency chain."
@@ -275,7 +275,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 7.99
             }
           }
@@ -295,7 +295,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 14.95
             },
             "chain_latency": 5.99
@@ -316,7 +316,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 9.91
             }
           }
@@ -336,7 +336,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 16.99
             },
             "chain_latency": 5.99
@@ -357,7 +357,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 21.0
             },
             "chain_latency": 5.99
@@ -378,7 +378,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 15.98
             }
           }
@@ -398,7 +398,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 22.98
             },
             "chain_latency": 5.99
@@ -424,7 +424,7 @@
         "ipc": 0.6667
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 12.0
       },
       "notes": "The units short-circuit a zero operand, so this is the fastest class; it is faster than the shortest non-zero quotient recorded in the next experiment."
@@ -445,7 +445,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'li.w $r4, 0x3f800000; movgr2fr.w $f8, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f9, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f10, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f11, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f12, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f13, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f14, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f15, $r4' --asm 'fdiv.s $f0, $f8, $f8; fdiv.s $f1, $f9, $f9; fdiv.s $f2, $f10, $f10; fdiv.s $f3, $f11, $f11; fdiv.s $f4, $f12, $f12; fdiv.s $f5, $f13, $f13; fdiv.s $f6, $f14, $f14; fdiv.s $f7, $f15, $f15'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16
       },
       "throughput": {
@@ -471,7 +471,7 @@
         "ipc": 0.2667
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 30.0
       },
       "notes": "Operands chosen to hit the slowest class: a subnormal operand for the floating-point units, and the widest possible quotient for the integer remainders."

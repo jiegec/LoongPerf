@@ -60,7 +60,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 0x3f800001; vreplgr2vr.w $vr0, $r4; li.d $r4, 0x3f800000; vreplgr2vr.w $vr1, $r4' --asm 'vfdiv.s $vr0, $vr0, $vr1'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 27
           },
           "notes": "vj -> result chain.",
@@ -93,7 +93,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 10.88
             }
           }
@@ -113,7 +113,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 19.99
             },
             "chain_latency": 7.0
@@ -134,7 +134,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 14.99
             }
           }
@@ -154,7 +154,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 23.92
             },
             "chain_latency": 7.0
@@ -175,7 +175,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 31.94
             },
             "chain_latency": 7.0
@@ -196,7 +196,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 26.98
             }
           }
@@ -216,7 +216,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 35.99
             },
             "chain_latency": 7.0
@@ -243,7 +243,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 0x3f800000; vreplgr2vr.w $vr1, $r4; li.d $r4, 0x40400000; vreplgr2vr.w $vr0, $r4' --asm 'vfdiv.s $vr0, $vr1, $vr0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 27
           },
           "notes": "vk -> result chain.",
@@ -275,7 +275,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 10.88
             }
           }
@@ -295,7 +295,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 19.99
             },
             "chain_latency": 7.0
@@ -316,7 +316,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 14.99
             }
           }
@@ -336,7 +336,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 23.92
             },
             "chain_latency": 7.0
@@ -357,7 +357,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 31.94
             },
             "chain_latency": 7.0
@@ -378,7 +378,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 26.98
             }
           }
@@ -398,7 +398,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 35.99
             },
             "chain_latency": 7.0
@@ -424,7 +424,7 @@
         "ipc": 0.2222
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 36.0
       },
       "notes": "The units short-circuit a zero operand, so this is the fastest class; it is faster than the shortest non-zero quotient recorded in the next experiment."
@@ -435,7 +435,7 @@
       "init": "li.w $r4, 1065353216; vreplgr2vr.w $vr8, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr16, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr9, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr17, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr10, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr18, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr11, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr19, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr12, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr20, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr13, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr21, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr14, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr22, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr15, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr23, $r4",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --init 'li.w $r4, 1065353216; vreplgr2vr.w $vr8, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr16, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr9, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr17, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr10, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr18, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr11, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr19, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr12, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr20, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr13, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr21, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr14, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr22, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr15, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr23, $r4' --asm 'vfdiv.s $vr0, $vr8, $vr16; vfdiv.s $vr1, $vr9, $vr17; vfdiv.s $vr2, $vr10, $vr18; vfdiv.s $vr3, $vr11, $vr19; vfdiv.s $vr4, $vr12, $vr20; vfdiv.s $vr5, $vr13, $vr21; vfdiv.s $vr6, $vr14, $vr22; vfdiv.s $vr7, $vr15, $vr23'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 52.0
       },
       "throughput": {
@@ -503,7 +503,7 @@
         "ipc": 0.0741
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 108.0
       },
       "notes": "Operands chosen to hit the slowest class: a subnormal operand for the floating-point units, and the widest possible quotient for the integer remainders."

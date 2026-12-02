@@ -62,7 +62,7 @@
           "asm": "adc.w $r12, $r12, $r13",
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; addi.d $r15, $r0, 4; x86mtflag $r0, 0x1",
           "result": {
-            "instructions_retired": 1.0,
+            "uops_retired": 1.0,
             "core_cycles": 2.0
           },
           "measurement": {
@@ -94,7 +94,7 @@
           "asm": "adc.w $r12, $r13, $r12",
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; addi.d $r15, $r0, 4; x86mtflag $r0, 0x1",
           "result": {
-            "instructions_retired": 1.0,
+            "uops_retired": 1.0,
             "core_cycles": 2.0
           },
           "measurement": {
@@ -131,7 +131,7 @@
           ],
           "chain_latency": 2.0,
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 4.0
           },
           "measurement": {
@@ -154,7 +154,7 @@
           "asm": "x86mtflag $r12, 0x1; x86mfflag $r12, 0x1",
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; x86mtflag $r0, 0x1",
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 1.0
           },
           "measurement": {
@@ -178,7 +178,7 @@
           "asm": "adc.w $r12, $r13, $r14; x86mtflag $r12, 0x1; x86mfflag $r12, 0x1",
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; x86mtflag $r0, 0x1",
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 1.0
           },
           "measurement": {
@@ -203,7 +203,7 @@
           "asm": "adc.w $r12, $r13, $r14; x86mtflag $r12, 0x1; x86mfflag $r12, 0x1; x86mfflag $r12, 0x1",
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; x86mtflag $r0, 0x1",
           "result": {
-            "instructions_retired": 4.0,
+            "uops_retired": 4.0,
             "core_cycles": 1.0
           },
           "measurement": {
@@ -235,7 +235,7 @@
       "asm": "adc.w $r12, $r4, $r4; adc.w $r13, $r5, $r5; adc.w $r14, $r6, $r6; adc.w $r15, $r7, $r7; adc.w $r16, $r8, $r8; adc.w $r17, $r9, $r9; adc.w $r18, $r10, $r10; adc.w $r19, $r11, $r11",
       "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r4, $r0, 9; addi.d $r5, $r0, 10; addi.d $r6, $r0, 11; addi.d $r7, $r0, 12; addi.d $r8, $r0, 13; addi.d $r9, $r0, 14; addi.d $r10, $r0, 15; addi.d $r11, $r0, 16; x86mtflag $r0, 0x1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.97
       },
       "measurement": {

@@ -62,7 +62,7 @@
           "asm": "fnmadd.d $f0, $f0, $f1, $f2",
           "init": "li.d $r4, 0x3ff0000000000000; movgr2fr.d $f0, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f1, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f2, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 5
           },
           "measurement": {
@@ -96,7 +96,7 @@
           "asm": "fnmadd.d $f0, $f1, $f0, $f2",
           "init": "li.d $r4, 0x3ff0000000000000; movgr2fr.d $f0, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f1, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f2, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 5
           },
           "measurement": {
@@ -130,7 +130,7 @@
           "asm": "fnmadd.d $f0, $f1, $f2, $f0",
           "init": "li.d $r4, 0x3ff0000000000000; movgr2fr.d $f0, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f1, $r4; li.d $r4, 0x3ff0000000000000; movgr2fr.d $f2, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 5
           },
           "measurement": {
@@ -168,7 +168,7 @@
         "08afdde7  fnmadd.d    \t$fa7, $ft7, $ft15, $fs7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

@@ -54,7 +54,7 @@
           ],
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --init 'li.w $r4, 0x3f800000; movgr2fr.w $f0, $r4' --asm 'frecip.s $f0, $f0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 10
           },
           "notes": "Consecutive unrolled copies form an $f0 dependency chain."
@@ -79,7 +79,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 7.98
             }
           }
@@ -99,7 +99,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 9.99
             }
           }
@@ -119,7 +119,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 16.99
             },
             "chain_latency": 5.99
@@ -140,7 +140,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 20.99
             },
             "chain_latency": 5.99
@@ -161,7 +161,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 21.99
             },
             "chain_latency": 5.99
@@ -182,7 +182,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5,
+              "uops_retired": 5,
               "core_cycles": 22.96
             },
             "chain_latency": 5.99
@@ -208,7 +208,7 @@
         "ipc": 0.6667
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 12.0
       },
       "notes": "The units short-circuit a zero operand, so this is the fastest class; it is faster than the shortest non-zero quotient recorded in the next experiment."
@@ -229,7 +229,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'li.w $r4, 0x3f800000; movgr2fr.w $f8, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f9, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f10, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f11, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f12, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f13, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f14, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f15, $r4' --asm 'frecip.s $f0, $f8; frecip.s $f1, $f9; frecip.s $f2, $f10; frecip.s $f3, $f11; frecip.s $f4, $f12; frecip.s $f5, $f13; frecip.s $f6, $f14; frecip.s $f7, $f15'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16
       },
       "throughput": {
@@ -255,7 +255,7 @@
         "ipc": 0.2667
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 30.0
       },
       "notes": "Operands chosen to hit the slowest class: a subnormal operand for the floating-point units, and the widest possible quotient for the integer remainders."

@@ -48,7 +48,7 @@
           "init": "addi.d $r12, $r0, 1; x86mtflag $r0, 1",
           "chain_latency": 2,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "measurement": {
@@ -76,7 +76,7 @@
       "asm": "x86dec.b $r12; x86dec.b $r13; x86dec.b $r14; x86dec.b $r15; x86dec.b $r16; x86dec.b $r17; x86dec.b $r18; x86dec.b $r19",
       "init": "x86mtflag $r0, 1",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16
       },
       "measurement": {

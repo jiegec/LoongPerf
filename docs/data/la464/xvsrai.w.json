@@ -53,7 +53,7 @@
           "asm": "xvsrai.w $xr0, $xr0, 1",
           "init": "li.d $r4, 1; xvreplgr2vr.b $xr0, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 1
           },
           "measurement": {
@@ -78,7 +78,7 @@
       "asm": "xvsrai.w $xr0, $xr8, 1; xvsrai.w $xr1, $xr9, 1; xvsrai.w $xr2, $xr10, 1; xvsrai.w $xr3, $xr11, 1; xvsrai.w $xr4, $xr12, 1; xvsrai.w $xr5, $xr13, 1; xvsrai.w $xr6, $xr14, 1; xvsrai.w $xr7, $xr15, 1",
       "init": "li.d $r4, 1; xvreplgr2vr.b $xr8, $r4; li.d $r4, 1; xvreplgr2vr.b $xr9, $r4; li.d $r4, 1; xvreplgr2vr.b $xr10, $r4; li.d $r4, 1; xvreplgr2vr.b $xr11, $r4; li.d $r4, 1; xvreplgr2vr.b $xr12, $r4; li.d $r4, 1; xvreplgr2vr.b $xr13, $r4; li.d $r4, 1; xvreplgr2vr.b $xr14, $r4; li.d $r4, 1; xvreplgr2vr.b $xr15, $r4",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

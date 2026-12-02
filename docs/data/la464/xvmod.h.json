@@ -47,7 +47,7 @@
           "asm": "xvmod.h $xr0, $xr0, $xr2; vpickve2gr.h $r4, $vr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; xvreplgr2vr.h $xr0, $r4",
           "init": "li.d $r4, 9223231297218904063; xvreplgr2vr.h $xr0, $r4; li.d $r4, 844437815230467; xvreplgr2vr.h $xr2, $r4; li.d $r5, -9222949817947160575; li.d $r6, 9222949817947160574",
           "result": {
-            "instructions_retired": 7.0,
+            "uops_retired": 7.0,
             "core_cycles": 53.0
           },
           "measurement": {
@@ -84,7 +84,7 @@
           "asm": "xvadd.b $xr0, $xr0, $xr2; xvpickve2gr.w $r4, $xr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; xvreplgr2vr.w $xr0, $r4",
           "init": "li.d $r4, 70364449226751; xvreplgr2vr.w $xr0, $r4; li.d $r4, 12884901891; xvreplgr2vr.w $xr2, $r4; li.d $r5, -70364449226752; li.d $r6, 70364449226751",
           "result": {
-            "instructions_retired": 6,
+            "uops_retired": 6,
             "core_cycles": 30
           },
           "measurement": {
@@ -134,7 +134,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 16.97
             }
           }
@@ -152,7 +152,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 46.97
             },
             "chain_latency": 1.99
@@ -171,7 +171,7 @@
           "asm": "xvmod.h $xr0, $xr0, $xr2; vpickve2gr.h $r4, $vr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; xvreplgr2vr.h $xr0, $r4",
           "init": "li.d $r4, 9223231297218904063; xvreplgr2vr.h $xr0, $r4; li.d $r4, 844437815230467; xvreplgr2vr.h $xr2, $r4; li.d $r5, -9222949817947160575; li.d $r6, 9222949817947160574",
           "result": {
-            "instructions_retired": 7.0,
+            "uops_retired": 7.0,
             "core_cycles": 53.0
           },
           "measurement": {
@@ -208,7 +208,7 @@
           "asm": "xvadd.b $xr0, $xr0, $xr2; xvpickve2gr.w $r4, $xr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; xvreplgr2vr.w $xr0, $r4",
           "init": "li.d $r4, 70364449226751; xvreplgr2vr.w $xr0, $r4; li.d $r4, 12884901891; xvreplgr2vr.w $xr2, $r4; li.d $r5, -70364449226752; li.d $r6, 70364449226751",
           "result": {
-            "instructions_retired": 6,
+            "uops_retired": 6,
             "core_cycles": 30
           },
           "measurement": {
@@ -258,7 +258,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 18.98
             },
             "chain_latency": 1.99
@@ -277,7 +277,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 46.96
             },
             "chain_latency": 1.97
@@ -305,7 +305,7 @@
         "ipc": 0.1111
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 72.0
       },
       "notes": "8 independent lanes, zero operands: 72.00 cycles for 8 independent lanes, 9 CPI (0.1111 IPC); the same body on LA664 measures 7.5 CPI."
@@ -316,7 +316,7 @@
       "init": "li.w $r4, 1; xvreplgr2vr.h $xr8, $r4; li.w $r4, 1; xvreplgr2vr.h $xr16, $r4; li.w $r4, 1; xvreplgr2vr.h $xr9, $r4; li.w $r4, 1; xvreplgr2vr.h $xr17, $r4; li.w $r4, 1; xvreplgr2vr.h $xr10, $r4; li.w $r4, 1; xvreplgr2vr.h $xr18, $r4; li.w $r4, 1; xvreplgr2vr.h $xr11, $r4; li.w $r4, 1; xvreplgr2vr.h $xr19, $r4; li.w $r4, 1; xvreplgr2vr.h $xr12, $r4; li.w $r4, 1; xvreplgr2vr.h $xr20, $r4; li.w $r4, 1; xvreplgr2vr.h $xr13, $r4; li.w $r4, 1; xvreplgr2vr.h $xr21, $r4; li.w $r4, 1; xvreplgr2vr.h $xr14, $r4; li.w $r4, 1; xvreplgr2vr.h $xr22, $r4; li.w $r4, 1; xvreplgr2vr.h $xr15, $r4; li.w $r4, 1; xvreplgr2vr.h $xr23, $r4",
       "command": "./bench --method slope --unroll 250 --unroll2 1000 --iters 1000 --warmup 10 --reps 10 --core 0 --init 'li.w $r4, 1; xvreplgr2vr.h $xr8, $r4; li.w $r4, 1; xvreplgr2vr.h $xr16, $r4; li.w $r4, 1; xvreplgr2vr.h $xr9, $r4; li.w $r4, 1; xvreplgr2vr.h $xr17, $r4; li.w $r4, 1; xvreplgr2vr.h $xr10, $r4; li.w $r4, 1; xvreplgr2vr.h $xr18, $r4; li.w $r4, 1; xvreplgr2vr.h $xr11, $r4; li.w $r4, 1; xvreplgr2vr.h $xr19, $r4; li.w $r4, 1; xvreplgr2vr.h $xr12, $r4; li.w $r4, 1; xvreplgr2vr.h $xr20, $r4; li.w $r4, 1; xvreplgr2vr.h $xr13, $r4; li.w $r4, 1; xvreplgr2vr.h $xr21, $r4; li.w $r4, 1; xvreplgr2vr.h $xr14, $r4; li.w $r4, 1; xvreplgr2vr.h $xr22, $r4; li.w $r4, 1; xvreplgr2vr.h $xr15, $r4; li.w $r4, 1; xvreplgr2vr.h $xr23, $r4' --asm 'xvmod.h $xr0, $xr8, $xr16; xvmod.h $xr1, $xr9, $xr17; xvmod.h $xr2, $xr10, $xr18; xvmod.h $xr3, $xr11, $xr19; xvmod.h $xr4, $xr12, $xr20; xvmod.h $xr5, $xr13, $xr21; xvmod.h $xr6, $xr14, $xr22; xvmod.h $xr7, $xr15, $xr23'",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 136.0
       },
       "throughput": {
@@ -389,7 +389,7 @@
         "ipc": 0.0435
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 184.0
       },
       "notes": "8 independent lanes, subnormal or widest operands: 184.00 cycles for 8 independent lanes, 23 CPI (0.04348 IPC); the same body on LA664 measures 21.5 CPI."

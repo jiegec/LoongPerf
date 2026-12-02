@@ -55,7 +55,7 @@
           "init": "li.d $r12, 2147483647; li.d $r13, 1; li.d $r5, 0",
           "chain_latency": 1,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 23
           },
           "measurement": {
@@ -90,7 +90,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 4.97
             }
           }
@@ -108,7 +108,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 6.93
             }
           }
@@ -126,7 +126,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 21.98
             }
           }
@@ -147,7 +147,7 @@
           "init": "li.d $r12, 1; li.d $r13, 2147483647; li.d $r5, 18446744071562067970",
           "chain_latency": 1,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 23
           },
           "measurement": {
@@ -183,7 +183,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 6.98
             },
             "chain_latency": 2.0
@@ -202,7 +202,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 8.98
             },
             "chain_latency": 2.0
@@ -221,7 +221,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 23.94
             },
             "chain_latency": 1.99
@@ -246,7 +246,7 @@
         "00207173  div.w       \t$t7, $a7, $s5"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 27.96
       },
       "measurement": {

@@ -49,7 +49,7 @@
         "00014d60  asrtle.d    \t$a7, $t7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

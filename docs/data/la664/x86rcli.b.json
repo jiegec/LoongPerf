@@ -60,7 +60,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 2.0
           }
         }
@@ -86,7 +86,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; x86mtflag $r0, 1' --asm 'x86rcli.b $r12, 1; x86mfflag $r12, 1'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "rd -> EFLAGS chain closed by x86mfflag; 1 cycle is subtracted.",

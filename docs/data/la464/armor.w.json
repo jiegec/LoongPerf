@@ -63,7 +63,7 @@
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; armmtflag $r0, 0x39",
           "chain_latency": 2.0,
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 4.0
           },
           "measurement": {
@@ -107,7 +107,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 4.0
           },
           "chain_latency": 2.0,
@@ -123,7 +123,7 @@
       "asm": "armor.w $r12, $r4, 14; armor.w $r13, $r5, 14; armor.w $r14, $r6, 14; armor.w $r15, $r7, 14; armor.w $r16, $r8, 14; armor.w $r17, $r9, 14; armor.w $r18, $r10, 14; armor.w $r19, $r11, 14",
       "init": "addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; armmtflag $r0, 0x39",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 16.0
       },
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 9 --core 0 --init 'addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; armmtflag $r0, 0x39' --asm 'armor.w $r12, $r4, 14; armor.w $r13, $r5, 14; armor.w $r14, $r6, 14; armor.w $r15, $r7, 14; armor.w $r16, $r8, 14; armor.w $r17, $r9, 14; armor.w $r18, $r10, 14; armor.w $r19, $r11, 14'",

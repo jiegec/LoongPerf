@@ -56,7 +56,7 @@
         "64000085  bge         \t$a0, $a1, 0\t# 0x1c"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8
       },
       "measurement": {
@@ -76,7 +76,7 @@
       "asm": "bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4",
       "init": "addi.d $r4, $r0, 2; addi.d $r5, $r0, 1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.98
       },
       "measurement": {
@@ -99,7 +99,7 @@
       "asm": "bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4; bge $r4, $r5, 4",
       "init": "addi.d $r4, $r0, 2; addi.d $r5, $r0, 1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 23.81
       },
       "measurement": {

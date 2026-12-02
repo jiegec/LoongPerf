@@ -262,9 +262,9 @@ def check_result_count(path: Path, data: dict, experiment: dict) -> None:
     loop_instructions = experiment.get("loop_instructions")
     if loops and loop_instructions:
         expected = expected - loop_instructions + loops * loop_instructions
-    actual = experiment["result"]["instructions_retired"]
+    actual = experiment["result"]["uops_retired"]
     if not close(actual, expected):
-        error(path, f"instructions_retired {actual} != expected {expected} for {experiment.get('name', '<unnamed>')}")
+        error(path, f"uops_retired {actual} != expected {expected} for {experiment.get('name', '<unnamed>')}")
 
 
 def check_experiment(path: Path, data: dict, experiment: dict) -> None:

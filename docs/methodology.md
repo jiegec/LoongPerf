@@ -88,7 +88,7 @@ counter 0xa8: 0.00
 ```
 
 Counts are normalised per execution of the unrolled sequence, and the per-call
-cost is removed by the slope method in the same way as for `instructions retired`
+cost is removed by the slope method in the same way as for `uops_retired`
 and `cycles`.
 
 ### Common raw counters (LA464 and LA664)
@@ -202,7 +202,7 @@ and unaligned offsets. `0xa8` counts a load twice when the access crosses a
 127. Loads entirely within one 64-byte line count once. `0xb0` counted one
 store for every tested LSX and LASX store offset, including cache-line
 crossings, so no store split was visible in that counter on LA664. The
-instruction-retired count (`0x01`) remained one per instruction even when
+uop-retired count (`0x01`) remained one per instruction even when
 `0xa8` reported two load operations.
 
 The load-splitting behavior therefore matches between LA464 and LA664, but
@@ -279,11 +279,11 @@ multi-uop vector instructions.
 
 ## CPUCFG and trapped instructions
 
-On LA664, `cpucfg` is a special case for the instruction-retired counter. It is
+On LA664, `cpucfg` is a special case for the uop-retired counter. It is
 trapped and emulated: in a 10M-instruction `cpucfg` loop, `instructions:u` is only about
 0.13M while the all-mode `instructions` count is about 31M, so roughly 30M
 retired instructions happen in the kernel. `bench` excludes kernel events, so
-`cpucfg` reports `instructions retired: 0.00`. The validator therefore uses a
+`cpucfg` reports `uops retired: 0.00`. The validator therefore uses a
 retired multiplier of zero for `cpucfg`; its latency and throughput are still
 meaningful from the cycle counter.
 

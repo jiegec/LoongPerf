@@ -59,7 +59,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'addi.d $r13, $sp, -1016; st.d $r13, $r13, 0; addi.d $r4, $r13, 0' --asm 'fld.d $f0, $r4, 0; movfr2gr.d $r4, $f0'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 7
           },
           "chain_latency": 2,
@@ -95,7 +95,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'addi.d $r20, $sp, -1024' --asm 'fld.d $f0, $r20, 0; fld.d $f1, $r20, 8; fld.d $f2, $r20, 16; fld.d $f3, $r20, 24; fld.d $f4, $r20, 32; fld.d $f5, $r20, 40; fld.d $f6, $r20, 48; fld.d $f7, $r20, 56'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "throughput": {

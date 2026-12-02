@@ -60,7 +60,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 5 --init 'li.d $r12, 9223372036854775807; li.d $r13, 2; li.d $r5, 1; li.d $r6, 9223372036854775806' --asm 'mod.d $r12, $r12, $r13; and $r12, $r12, $r5; or $r12, $r12, $r6'",
           "result": {
-            "instructions_retired": 3,
+            "uops_retired": 3,
             "core_cycles": 40
           },
           "chain_latency": 2,
@@ -96,7 +96,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 6.95
             },
             "chain_latency": 1.95,
@@ -117,7 +117,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 8.96
             },
             "chain_latency": 2.0,
@@ -138,7 +138,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 39.94
             },
             "chain_latency": 2.0,
@@ -166,7 +166,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 5 --init 'li.d $r12, 2; li.d $r13, 9223372036854775807; li.d $r5, 1; li.d $r6, 2' --asm 'mod.d $r12, $r13, $r12; and $r12, $r12, $r5; or $r12, $r12, $r6'",
           "result": {
-            "instructions_retired": 3,
+            "uops_retired": 3,
             "core_cycles": 40
           },
           "chain_latency": 2,
@@ -201,7 +201,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 6.99
             },
             "chain_latency": 1.99,
@@ -222,7 +222,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 8.99
             },
             "chain_latency": 1.99,
@@ -243,7 +243,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 39.93
             },
             "chain_latency": 1.99,
@@ -270,7 +270,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; addi.d $r20, $r0, 9; addi.d $r21, $r0, 10; addi.d $r23, $r0, 11; addi.d $r24, $r0, 12; addi.d $r25, $r0, 13; addi.d $r26, $r0, 14; addi.d $r27, $r0, 15; addi.d $r28, $r0, 16' --asm 'mod.d $r12, $r4, $r20; mod.d $r13, $r5, $r21; mod.d $r14, $r6, $r23; mod.d $r15, $r7, $r24; mod.d $r16, $r8, $r25; mod.d $r17, $r9, $r26; mod.d $r18, $r10, $r27; mod.d $r19, $r11, $r28'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 28.0
       },
       "throughput": {
@@ -296,7 +296,7 @@
         "ipc": 0.05
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 160.0
       },
       "notes": "Operands chosen to hit the longest latency class of this instruction; the first experiment uses the shortest. Raw measurement was 160.52 cycles, rounded to 20.0 CPI."

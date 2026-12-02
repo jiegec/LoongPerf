@@ -58,7 +58,7 @@
             "reps": 5
           },
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 5.98
           },
           "chain_latency": 1.98,
@@ -85,7 +85,7 @@
             "reps": 5
           },
           "result": {
-            "instructions_retired": 1.0,
+            "uops_retired": 1.0,
             "core_cycles": 3.93
           },
           "chain_latency": 0.0,
@@ -112,7 +112,7 @@
         "3878fbb3  ldgt.h      \t$t7, $s6, $s7"
       ],
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.98
       },
       "measurement": {

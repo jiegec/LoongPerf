@@ -57,7 +57,7 @@
         "3876fba7  fstgt.d     \t$fa7, $s6, $s7"
       ],
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.99
       },
       "measurement": {

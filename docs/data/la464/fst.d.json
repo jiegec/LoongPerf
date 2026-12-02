@@ -56,7 +56,7 @@
         "2bc0e287  fst.d       \t$fa7, $t8, 56"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 7.97
       },
       "measurement": {

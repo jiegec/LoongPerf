@@ -48,7 +48,7 @@
           "init": "li.d $r4, 1065353216; xvreplgr2vr.w $xr0, $r4; li.d $r4, 1065353216; xvreplgr2vr.w $xr2, $r4; li.d $r5, -1; li.d $r6, 0",
           "chain_latency": 9.0,
           "result": {
-            "instructions_retired": 7.0,
+            "uops_retired": 7.0,
             "core_cycles": 39.0
           },
           "measurement": {
@@ -91,7 +91,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 10.97
             }
           }
@@ -109,7 +109,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 21.97
             },
             "chain_latency": 8.99
@@ -128,7 +128,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 14.97
             }
           }
@@ -146,7 +146,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 25.97
             },
             "chain_latency": 8.99
@@ -165,7 +165,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 33.97
             },
             "chain_latency": 8.99
@@ -184,7 +184,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 26.97
             }
           }
@@ -202,7 +202,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 37.97
             },
             "chain_latency": 8.99
@@ -222,7 +222,7 @@
           "init": "li.d $r4, 1065353216; xvreplgr2vr.w $xr0, $r4; li.d $r4, 1065353216; xvreplgr2vr.w $xr2, $r4; li.d $r5, -1; li.d $r6, 0",
           "chain_latency": 9.0,
           "result": {
-            "instructions_retired": 7.0,
+            "uops_retired": 7.0,
             "core_cycles": 39.0
           },
           "measurement": {
@@ -265,7 +265,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 10.97
             }
           }
@@ -283,7 +283,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 21.97
             },
             "chain_latency": 8.99
@@ -302,7 +302,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 14.97
             }
           }
@@ -320,7 +320,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 25.97
             },
             "chain_latency": 8.99
@@ -339,7 +339,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 33.97
             },
             "chain_latency": 8.99
@@ -358,7 +358,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 26.97
             }
           }
@@ -376,7 +376,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 37.97
             },
             "chain_latency": 8.99
@@ -404,7 +404,7 @@
         "ipc": 0.1667
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 48.0
       },
       "notes": "8 independent lanes, zero operands: 48.00 cycles for 8 independent lanes, 6 CPI (0.1667 IPC); the same body on LA664 measures 4.5 CPI."
@@ -415,7 +415,7 @@
       "init": "li.w $r4, 1065353216; xvreplgr2vr.w $xr8, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr16, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr9, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr17, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr10, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr18, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr11, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr19, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr12, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr20, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr13, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr21, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr14, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr22, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr15, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr23, $r4",
       "command": "./bench --method slope --unroll 250 --unroll2 1000 --iters 1000 --warmup 10 --reps 10 --core 0 --init 'li.w $r4, 1065353216; xvreplgr2vr.w $xr8, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr16, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr9, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr17, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr10, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr18, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr11, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr19, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr12, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr20, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr13, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr21, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr14, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr22, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr15, $r4; li.w $r4, 1065353216; xvreplgr2vr.w $xr23, $r4' --asm 'xvfdiv.s $xr0, $xr8, $xr16; xvfdiv.s $xr1, $xr9, $xr17; xvfdiv.s $xr2, $xr10, $xr18; xvfdiv.s $xr3, $xr11, $xr19; xvfdiv.s $xr4, $xr12, $xr20; xvfdiv.s $xr5, $xr13, $xr21; xvfdiv.s $xr6, $xr14, $xr22; xvfdiv.s $xr7, $xr15, $xr23'",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 64.0
       },
       "throughput": {
@@ -488,7 +488,7 @@
         "ipc": 0.0667
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 120.0
       },
       "notes": "8 independent lanes, subnormal or widest operands: 120.00 cycles for 8 independent lanes, 15 CPI (0.06667 IPC); the same body on LA664 measures 13.5 CPI."

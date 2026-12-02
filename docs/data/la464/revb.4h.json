@@ -46,7 +46,7 @@
           "asm": "revb.4h $r12, $r12",
           "init": "addi.d $r12, $r0, -1",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 1
           },
           "measurement": {
@@ -79,7 +79,7 @@
         "00003573  revb.4h     \t$t7, $a7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 2
       },
       "measurement": {

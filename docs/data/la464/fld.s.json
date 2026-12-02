@@ -57,7 +57,7 @@
             "reps": 5
           },
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 8.98
           },
           "chain_latency": 3.98,
@@ -85,7 +85,7 @@
         "2b00e287  fld.s       \t$fa7, $t8, 56"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

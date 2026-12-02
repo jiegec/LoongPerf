@@ -79,7 +79,7 @@ def table_entry(uarch: str, source: str, data: dict) -> dict:
                 if key in stats and stats[key] is not None
             },
             "result": {
-                "instructions_retired": result.get("instructions_retired"),
+                "uops_retired": result.get("uops_retired"),
                 "core_cycles": result.get("core_cycles"),
             },
         }
@@ -259,7 +259,7 @@ def render_experiment(exp: dict, level: str = "h3") -> list[str]:
         out += ["<p><strong>Command:</strong></p>", code_block(exp["command"])]
     result = exp.get("result", {})
     rows = [
-        ["Instructions retired", esc(fmt(result.get("instructions_retired")))],
+        ["Uops retired", esc(fmt(result.get("uops_retired")))],
         ["Core cycles", esc(fmt(result.get("core_cycles")))],
     ]
     if "reference_cycles" in result:
@@ -324,7 +324,7 @@ def render_instruction(uarch: str, data: dict) -> str:
             rows.append([
                 esc(item.get("name", "")),
                 esc(fmt(t.get("lanes"))),
-                esc(fmt(r.get("instructions_retired"))),
+                esc(fmt(r.get("uops_retired"))),
                 esc(fmt(r.get("core_cycles"))),
                 esc(fmt_range(t, "cpi")),
                 esc(fmt_range(t, "ipc")),
@@ -332,7 +332,7 @@ def render_instruction(uarch: str, data: dict) -> str:
             ])
         out += ["<h2>Throughput</h2>"]
         out += [table_html(
-            ["Experiment", "Lanes", "Instructions retired", "Core cycles",
+            ["Experiment", "Lanes", "Uops retired", "Core cycles",
              "CPI", "IPC", "Extra counters"],
             rows,
         )]

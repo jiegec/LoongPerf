@@ -46,7 +46,7 @@
           "asm": "ffint.d.w $f0, $f0",
           "init": "li.w $r4, 0x3f800000; movgr2fr.w $f0, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4
           },
           "measurement": {
@@ -80,7 +80,7 @@
         "011d21e7  ffint.d.w   \t$fa7, $ft7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 3.99
       },
       "measurement": {

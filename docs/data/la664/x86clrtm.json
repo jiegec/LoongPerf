@@ -33,7 +33,7 @@
         "ipc": 0.1429
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 55.97
       },
       "notes": "The instruction clears a global x87 mode bit, so copies serialise: six cycles per instruction regardless of how many are issued, measured at 7.00 for one copy and 28.00 for four."

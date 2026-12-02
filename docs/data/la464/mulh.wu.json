@@ -54,7 +54,7 @@
           "asm": "mulh.wu $r12, $r12, $r13",
           "init": "addi.d $r12, $r0, -1; addi.d $r13, $r0, 2",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4
           },
           "measurement": {
@@ -84,7 +84,7 @@
           "asm": "mulh.wu $r12, $r13, $r12",
           "init": "addi.d $r12, $r0, -1; addi.d $r13, $r0, 2",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4
           },
           "measurement": {
@@ -118,7 +118,7 @@
         "001d7173  mulh.wu     \t$t7, $a7, $s5"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

@@ -348,13 +348,14 @@
     "result": {
       "type": "object",
       "required": [
-        "instructions_retired",
+        "uops_retired",
         "core_cycles"
       ],
       "properties": {
-        "instructions_retired": {
+        "uops_retired": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Retired uops counted by PERF_COUNT_HW_INSTRUCTIONS (raw config 0x01). On these cores that event counts uops, not architectural instructions."
         },
         "core_cycles": {
           "type": "number",

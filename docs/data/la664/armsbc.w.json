@@ -68,7 +68,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; armmtflag $r0, 0x39' --asm 'armsbc.w $r12, $r13, 14; armmtflag $r12, 0x39'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "ARMFLAGS -> rd chain closed by armmtflag; 3 cycles subtracted.",
@@ -104,7 +104,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; armmtflag $r0, 0x39' --asm 'armsbc.w $r12, $r13, 14; armmfflag $r12, 0x39'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "rd -> ARMFLAGS chain closed by armmfflag; 1 cycle subtracted.",
@@ -140,7 +140,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4.0
           },
           "chain_latency": 2

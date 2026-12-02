@@ -62,7 +62,7 @@
           "init": "addi.d $r12, $r0, 1; armmtflag $r0, 0x39",
           "chain_latency": 2,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "measurement": {
@@ -90,7 +90,7 @@
       "asm": "armsrli.w $r12, 1, 14; armsrli.w $r13, 1, 14; armsrli.w $r14, 1, 14; armsrli.w $r15, 1, 14; armsrli.w $r16, 1, 14; armsrli.w $r17, 1, 14; armsrli.w $r18, 1, 14; armsrli.w $r19, 1, 14",
       "init": "addi.d $r4, $r0, 1; armmtflag $r0, 0x39",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 15.99
       },
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 9 --core 0 --init 'addi.d $r4, $r0, 1; armmtflag $r0, 0x39' --asm 'armsrli.w $r12, 1, 14; armsrli.w $r13, 1, 14; armsrli.w $r14, 1, 14; armsrli.w $r15, 1, 14; armsrli.w $r16, 1, 14; armsrli.w $r17, 1, 14; armsrli.w $r18, 1, 14; armsrli.w $r19, 1, 14'",

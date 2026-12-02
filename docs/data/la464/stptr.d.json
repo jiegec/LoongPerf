@@ -56,7 +56,7 @@
         "27003a8b  stptr.d     \t$a7, $t8, 56"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 7.98
       },
       "measurement": {

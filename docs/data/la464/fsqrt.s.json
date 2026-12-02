@@ -46,7 +46,7 @@
           "asm": "fsqrt.s $f0, $f0; fsqrt.s $f0, $f0; movfr2gr.s $r4, $f0; and $r4, $r4, $r5; or $r4, $r4, $r6; movgr2fr.w $f0, $r4",
           "init": "li.d $r4, 1065353216; movgr2fr.w $f0, $r4; li.d $r5, -1; li.d $r6, 0",
           "result": {
-            "instructions_retired": 6.0,
+            "uops_retired": 6.0,
             "core_cycles": 26.0
           },
           "measurement": {
@@ -81,7 +81,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 7.98
             }
           }
@@ -99,7 +99,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 9.95
             }
           }
@@ -117,7 +117,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 16.97
             },
             "chain_latency": 5.99
@@ -136,7 +136,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 27.97
             },
             "chain_latency": 5.99
@@ -155,7 +155,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 28.97
             },
             "chain_latency": 5.99
@@ -180,7 +180,7 @@
         "011445e7  fsqrt.s     \t$fa7, $ft7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 44.02
       },
       "measurement": {

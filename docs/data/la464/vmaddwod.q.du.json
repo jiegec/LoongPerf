@@ -55,7 +55,7 @@
           "asm": "vmaddwod.q.du $vr0, $vr0, $vr2",
           "init": "li.d $r4, 1; vreplgr2vr.b $vr0, $r4; li.d $r4, 2; vreplgr2vr.b $vr2, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 7
           },
           "measurement": {
@@ -88,7 +88,7 @@
         "reps": 20
       },
       "result": {
-        "instructions_retired": 30.0,
+        "uops_retired": 30.0,
         "core_cycles": 15.0
       },
       "throughput": {

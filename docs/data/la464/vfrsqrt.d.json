@@ -47,7 +47,7 @@
           "init": "li.d $r4, 4607182418800017408; vreplgr2vr.d $vr0, $r4; li.d $r5, -1; li.d $r6, 0",
           "chain_latency": 7.0,
           "result": {
-            "instructions_retired": 7.0,
+            "uops_retired": 7.0,
             "core_cycles": 37.0
           },
           "measurement": {
@@ -87,7 +87,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 10.97
             }
           }
@@ -105,7 +105,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 14.97
             }
           }
@@ -123,7 +123,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 22.97
             },
             "chain_latency": 6.97
@@ -142,7 +142,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 47.97
             },
             "chain_latency": 6.97
@@ -161,7 +161,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 60.93
             },
             "chain_latency": 6.97
@@ -180,7 +180,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6.0,
+              "uops_retired": 6.0,
               "core_cycles": 61.98
             },
             "chain_latency": 6.97
@@ -195,7 +195,7 @@
       "asm": "vfrsqrt.d $vr0, $vr8; vfrsqrt.d $vr1, $vr9; vfrsqrt.d $vr2, $vr10; vfrsqrt.d $vr3, $vr11; vfrsqrt.d $vr4, $vr12; vfrsqrt.d $vr5, $vr13; vfrsqrt.d $vr6, $vr14; vfrsqrt.d $vr7, $vr15",
       "init": "li.d $r4, 4607182418800017408; vreplgr2vr.d $vr8, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr9, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr10, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr11, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr12, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr13, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr14, $r4; li.d $r4, 4607182418800017408; vreplgr2vr.d $vr15, $r4",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 64
       },
       "measurement": {

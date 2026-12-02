@@ -61,7 +61,7 @@
             "reps": 20
           },
           "result": {
-            "instructions_retired": 1.0,
+            "uops_retired": 1.0,
             "core_cycles": 1.01
           },
           "chain_latency": 0.0
@@ -82,7 +82,7 @@
         "reps": 20
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 2.0
       },
       "throughput": {

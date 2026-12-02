@@ -56,7 +56,7 @@
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; x86mtflag $r0, 1",
           "chain_latency": 2.0,
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 4.0
           },
           "measurement": {
@@ -93,7 +93,7 @@
           "init": "addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; x86mtflag $r0, 1",
           "chain_latency": 2.0,
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 4.0
           },
           "measurement": {
@@ -122,7 +122,7 @@
       "asm": "x86srl.w $r12, $r4; x86srl.w $r13, $r5; x86srl.w $r14, $r6; x86srl.w $r15, $r7; x86srl.w $r16, $r8; x86srl.w $r17, $r9; x86srl.w $r18, $r10; x86srl.w $r19, $r11",
       "init": "addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; x86mtflag $r0, 1",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 16.01
       },
       "measurement": {

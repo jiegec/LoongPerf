@@ -60,7 +60,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; armmtflag $r0, 0x39' --asm 'armmov.d $r12, 14; armmfflag $r12, 0x39'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "rd -> ARMFLAGS chain closed by armmfflag; 1 cycle subtracted.",
@@ -83,7 +83,7 @@
       "init": "armmtflag $r0, 0x39",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 10 --init 'armmtflag $r0, 0x39' --asm 'armmov.d $r12, 14; armmov.d $r13, 14; armmov.d $r14, 14; armmov.d $r15, 14; armmov.d $r16, 14; armmov.d $r17, 14; armmov.d $r18, 14; armmov.d $r19, 14'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16
       },
       "throughput": {

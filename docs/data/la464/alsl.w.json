@@ -61,7 +61,7 @@
           "asm": "alsl.w $r12, $r12, $r13, 2",
           "init": "addi.d $r12, $r0, -1; addi.d $r13, $r0, 2",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 1
           },
           "measurement": {
@@ -91,7 +91,7 @@
           "asm": "alsl.w $r12, $r13, $r12, 2",
           "init": "addi.d $r12, $r0, -1; addi.d $r13, $r0, 2",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 1
           },
           "measurement": {
@@ -125,7 +125,7 @@
         "0004f173  alsl.w      \t$t7, $a7, $s5, 0x2"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

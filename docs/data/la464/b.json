@@ -30,7 +30,7 @@
       "asm": "b 4; b 4; b 4; b 4; b 4; b 4; b 4; b 4",
       "init": "",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.96
       },
       "measurement": {
@@ -53,7 +53,7 @@
       "asm": "b 4; b 4; b 4; b 4; b 4; b 4; b 4; b 4",
       "init": "",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 23.82
       },
       "measurement": {

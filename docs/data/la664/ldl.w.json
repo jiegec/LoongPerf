@@ -59,7 +59,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4.0
           }
         }
@@ -84,7 +84,7 @@
         "ipc": 1.0
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8.0
       },
       "notes": "Read-modify-write load, so it retires two operations per cycle less often than a plain load: 1 CPI against 0.5 for `ld.d`."

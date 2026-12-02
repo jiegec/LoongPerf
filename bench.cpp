@@ -1,7 +1,7 @@
 // bench - a small nanoBench-like microbenchmark tool for LoongArch.
 //
 // It assembles the instructions given with --asm, unrolls them, runs the
-// resulting code while counting hardware instructions and core cycles with
+// resulting code while counting retired uops and core cycles with
 // perf_event_open(2), and prints the counts normalised to one execution of the
 // original assembly sequence.
 //
@@ -50,7 +50,7 @@ struct Options {
 
 struct Counts {
   uint64_t cycles = 0;
-  uint64_t instructions = 0;
+  uint64_t uops = 0;
   std::vector<uint64_t> counters;
 };
 
@@ -304,18 +304,19 @@ int open_perf_counter(uint64_t config, int group_fd,
 }
 
 struct PerfCounters {
-  int insn_fd = -1;
+  int uop_fd = -1;
   int cycle_fd = -1;
   std::vector<int> counter_fds;
 
   explicit PerfCounters(const std::vector<uint64_t> &counters) {
-    // Make instructions the group leader so that all counters are enabled
-    // and disabled for exactly the same interval.
-    insn_fd = open_perf_counter(PERF_COUNT_HW_INSTRUCTIONS, -1);
-    cycle_fd = open_perf_counter(PERF_COUNT_HW_CPU_CYCLES, insn_fd);
+    // Make the uop counter the group leader so that all counters are enabled
+    // and disabled for exactly the same interval.  PERF_COUNT_HW_INSTRUCTIONS
+    // (raw config 0x01) counts retired uops on these cores.
+    uop_fd = open_perf_counter(PERF_COUNT_HW_INSTRUCTIONS, -1);
+    cycle_fd = open_perf_counter(PERF_COUNT_HW_CPU_CYCLES, uop_fd);
     for (uint64_t config : counters)
       counter_fds.push_back(
-          open_perf_counter(config, insn_fd, PERF_TYPE_RAW));
+          open_perf_counter(config, uop_fd, PERF_TYPE_RAW));
   }
 
   ~PerfCounters() {
@@ -324,26 +325,25 @@ struct PerfCounters {
         close(fd);
     if (cycle_fd >= 0)
       close(cycle_fd);
-    if (insn_fd >= 0)
-      close(insn_fd);
+    if (uop_fd >= 0)
+      close(uop_fd);
   }
 
   void start() {
-    if (ioctl(insn_fd, PERF_EVENT_IOC_RESET, PERF_IOC_FLAG_GROUP) != 0)
+    if (ioctl(uop_fd, PERF_EVENT_IOC_RESET, PERF_IOC_FLAG_GROUP) != 0)
       die(std::string("PERF_EVENT_IOC_RESET failed: ") + std::strerror(errno));
-    if (ioctl(insn_fd, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP) != 0)
+    if (ioctl(uop_fd, PERF_EVENT_IOC_ENABLE, PERF_IOC_FLAG_GROUP) != 0)
       die(std::string("PERF_EVENT_IOC_ENABLE failed: ") + std::strerror(errno));
   }
 
   Counts stop() {
-    if (ioctl(insn_fd, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP) != 0)
+    if (ioctl(uop_fd, PERF_EVENT_IOC_DISABLE, PERF_IOC_FLAG_GROUP) != 0)
       die(std::string("PERF_EVENT_IOC_DISABLE failed: ") +
           std::strerror(errno));
 
     Counts c;
-    if (read(insn_fd, &c.instructions, sizeof(c.instructions)) !=
-        sizeof(c.instructions))
-      die(std::string("reading instruction counter failed: ") +
+    if (read(uop_fd, &c.uops, sizeof(c.uops)) != sizeof(c.uops))
+      die(std::string("reading uop counter failed: ") +
           std::strerror(errno));
     if (read(cycle_fd, &c.cycles, sizeof(c.cycles)) != sizeof(c.cycles))
       die(std::string("reading cycle counter failed: ") +
@@ -439,7 +439,7 @@ int main(int argc, char **argv) {
                                                     : unroll_a);
 
   uint64_t best_cycles = UINT64_MAX;
-  uint64_t best_insns = 0;
+  uint64_t best_uops = 0;
   std::vector<uint64_t> best_counters(ncounters, 0);
   uint64_t diag_cycles_a = 0, diag_cycles_b = 0;
 
@@ -449,31 +449,29 @@ int main(int argc, char **argv) {
     if (use_slope)
       mb = measure(b.body, opt.iterations, perf);
 
-    uint64_t dcycles, dinsns;
+    uint64_t dcycles, duops;
     std::vector<uint64_t> dcounters(ncounters, 0);
     if (use_slope) {
       if (mb.cycles < ma.cycles)
         die("slope counter underflow; perf counters look unreliable");
       dcycles = mb.cycles - ma.cycles;
-      // The instruction counter legitimately reads zero for trapped
-      // instructions such as cpucfg, so a small underflow here is noise, not
-      // an error; clamp it instead of aborting.
-      dinsns = mb.instructions >= ma.instructions
-                   ? mb.instructions - ma.instructions
-                   : 0;
+      // The uop counter legitimately reads zero for trapped instructions
+      // such as cpucfg, so a small underflow here is noise, not an error;
+      // clamp it instead of aborting.
+      duops = mb.uops >= ma.uops ? mb.uops - ma.uops : 0;
       for (size_t i = 0; i < ncounters; ++i)
         dcounters[i] = mb.counters[i] >= ma.counters[i]
                            ? mb.counters[i] - ma.counters[i]
                            : 0;
     } else {
       dcycles = ma.cycles;
-      dinsns = ma.instructions;
+      duops = ma.uops;
       dcounters = ma.counters;
     }
 
     if (dcycles < best_cycles) {
       best_cycles = dcycles;
-      best_insns = dinsns;
+      best_uops = duops;
       best_counters = dcounters;
       diag_cycles_a = ma.cycles;
       diag_cycles_b = use_slope ? mb.cycles : 0;
@@ -500,8 +498,8 @@ int main(int argc, char **argv) {
     std::cout << "\n";
   }
 
-  std::printf("instructions retired: %.2f",
-              static_cast<double>(best_insns) / span);
+  std::printf("uops retired: %.2f",
+              static_cast<double>(best_uops) / span);
   std::printf("\ncycles: %.2f", static_cast<double>(best_cycles) / span);
   std::printf("\n");
   for (size_t i = 0; i < ncounters; ++i)

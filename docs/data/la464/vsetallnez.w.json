@@ -43,7 +43,7 @@
           "asm": "vsetallnez.w $fcc0, $vr0; movcf2gr $r6, $fcc0; vreplgr2vr.w $vr0, $r6",
           "init": "li.d $r4, 0x0102030405060708; vreplgr2vr.d $vr0, $r4; vreplgr2vr.d $vr1, $r4; vreplgr2vr.d $vr2, $r4",
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 11.0
           },
           "measurement": {
@@ -75,7 +75,7 @@
       "asm": "vsetallnez.w $fcc0, $vr8; vsetallnez.w $fcc1, $vr9; vsetallnez.w $fcc2, $vr10; vsetallnez.w $fcc3, $vr11; vsetallnez.w $fcc4, $vr12; vsetallnez.w $fcc5, $vr13; vsetallnez.w $fcc6, $vr14; vsetallnez.w $fcc7, $vr15",
       "init": "li.d $r4, 0x0102030405060708; vreplgr2vr.d $vr0, $r4; vreplgr2vr.d $vr1, $r4; vreplgr2vr.d $vr2, $r4",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 4.01
       },
       "measurement": {

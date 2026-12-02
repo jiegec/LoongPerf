@@ -59,7 +59,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'addi.d $r20, $sp, -1024; li.d $r4, 8; st.h $r4, $r20, 0; li.d $r4, -8; st.h $r4, $r20, 8' --asm 'ld.h $r4, $r20, 0; add.d $r20, $r20, $r4'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 5
           },
           "chain_latency": 1,
@@ -95,7 +95,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'addi.d $r20, $sp, -1024' --asm 'ld.h $r12, $r20, 0; ld.h $r13, $r20, 8; ld.h $r14, $r20, 16; ld.h $r15, $r20, 24; ld.h $r16, $r20, 32; ld.h $r17, $r20, 40; ld.h $r18, $r20, 48; ld.h $r19, $r20, 56'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "throughput": {

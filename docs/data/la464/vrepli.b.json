@@ -36,7 +36,7 @@
       "asm": "vrepli.b $vr0, 1; vrepli.b $vr1, 1; vrepli.b $vr2, 1; vrepli.b $vr3, 1; vrepli.b $vr4, 1; vrepli.b $vr5, 1; vrepli.b $vr6, 1; vrepli.b $vr7, 1",
       "init": "li.d $r4, 0x0102030405060708; vreplgr2vr.d $vr0, $r4; vreplgr2vr.d $vr1, $r4; vreplgr2vr.d $vr2, $r4",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "measurement": {

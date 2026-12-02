@@ -54,7 +54,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'li.w $r4, 1065353216; vreplgr2vr.w $vr0, $r4; li.w $r5, 1; li.w $r6, 1065353216' --asm 'vfrsqrt.s $vr0, $vr0; vpickve2gr.w $r4, $vr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; vreplgr2vr.w $vr0, $r4'",
           "result": {
-            "instructions_retired": 6,
+            "uops_retired": 6,
             "core_cycles": 32.08
           },
           "chain_latency": 7.08,
@@ -83,7 +83,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'li.w $r4, 1065353216; vreplgr2vr.w $vr0, $r4; li.w $r5, 1; li.w $r6, 1065353216' --asm 'vadd.b $vr0, $vr0, $vr0; vpickve2gr.w $r4, $vr0, 0; and $r4, $r4, $r5; or $r4, $r4, $r6; vreplgr2vr.w $vr0, $r4'",
           "result": {
-            "instructions_retired": 6,
+            "uops_retired": 6,
             "core_cycles": 25
           },
           "notes": "Same helper chain with vadd.b replacing the variable-latency operation.",
@@ -117,7 +117,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 16.99
             }
           }
@@ -137,7 +137,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 25.0
             }
           }
@@ -157,7 +157,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 33.98
             },
             "chain_latency": 7.0
@@ -178,7 +178,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 55.97
             },
             "chain_latency": 7.0
@@ -199,7 +199,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 67.99
             },
             "chain_latency": 7.0
@@ -220,7 +220,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 6,
+              "uops_retired": 6,
               "core_cycles": 69.98
             },
             "chain_latency": 7.0
@@ -246,7 +246,7 @@
         "ipc": 0.1333
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 60.0
       },
       "notes": "The units short-circuit a zero operand, so this is the fastest class; it is faster than the shortest non-zero quotient recorded in the next experiment."
@@ -257,7 +257,7 @@
       "init": "li.w $r4, 1065353216; vreplgr2vr.w $vr8, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr9, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr10, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr11, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr12, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr13, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr14, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr15, $r4",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --init 'li.w $r4, 1065353216; vreplgr2vr.w $vr8, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr9, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr10, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr11, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr12, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr13, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr14, $r4; li.w $r4, 1065353216; vreplgr2vr.w $vr15, $r4' --asm 'vfrsqrt.s $vr0, $vr8; vfrsqrt.s $vr1, $vr9; vfrsqrt.s $vr2, $vr10; vfrsqrt.s $vr3, $vr11; vfrsqrt.s $vr4, $vr12; vfrsqrt.s $vr5, $vr13; vfrsqrt.s $vr6, $vr14; vfrsqrt.s $vr7, $vr15'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 92.0
       },
       "throughput": {
@@ -309,7 +309,7 @@
         "ipc": 0.0328
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 244.0
       },
       "notes": "Operands chosen to hit the slowest class: a subnormal operand for the floating-point units, and the widest possible quotient for the integer remainders."

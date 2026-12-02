@@ -58,7 +58,7 @@
           ],
           "chain_latency": 2.0,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "measurement": {
@@ -80,7 +80,7 @@
           "asm": "armmtflag $r12, 0xf; armmfflag $r12, 0xf; armmfflag $r12, 0xf",
           "init": "addi.d $r12, $r0, 1; armmtflag $r0, 0xf",
           "result": {
-            "instructions_retired": 3,
+            "uops_retired": 3,
             "core_cycles": 3
           },
           "measurement": {
@@ -120,7 +120,7 @@
         "005c3c6b  armmtflag $a7, 0xf"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16.19
       },
       "measurement": {

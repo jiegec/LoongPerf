@@ -55,7 +55,7 @@
           "init": "li.d $r12, 9223372036854775807; li.d $r13, 2; li.d $r5, 4611686018427387903",
           "chain_latency": 1,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 39
           },
           "measurement": {
@@ -91,7 +91,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 4.98
             }
           }
@@ -109,7 +109,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 6.94
             }
           }
@@ -127,7 +127,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 37.98
             }
           }
@@ -148,7 +148,7 @@
           "init": "li.d $r12, 255; li.d $r13, 9223372036854775807; li.d $r5, 18410573987290513535",
           "chain_latency": 1,
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 36
           },
           "measurement": {
@@ -186,7 +186,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 6.96
             },
             "chain_latency": 1.99
@@ -205,7 +205,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 8.98
             },
             "chain_latency": 1.99
@@ -224,7 +224,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3.0,
+              "uops_retired": 3.0,
               "core_cycles": 39.98
             },
             "chain_latency": 1.99
@@ -249,7 +249,7 @@
         "00227173  div.d       \t$t7, $a7, $s5"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 27.96
       },
       "measurement": {

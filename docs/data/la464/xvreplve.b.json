@@ -59,7 +59,7 @@
             "reps": 7
           },
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 1.97
           },
           "chain_latency": 1.0
@@ -88,7 +88,7 @@
             "reps": 7
           },
           "result": {
-            "instructions_retired": 4.0,
+            "uops_retired": 4.0,
             "core_cycles": 7.97
           },
           "chain_latency": 5.0
@@ -103,7 +103,7 @@
       "asm": "xvreplve.b $xr0, $xr8, $r5; xvreplve.b $xr1, $xr9, $r5; xvreplve.b $xr2, $xr10, $r5; xvreplve.b $xr3, $xr11, $r5; xvreplve.b $xr4, $xr12, $r5; xvreplve.b $xr5, $xr13, $r5; xvreplve.b $xr6, $xr14, $r5; xvreplve.b $xr7, $xr15, $r5",
       "init": "li.d $r4, 0x0102030405060708; xvreplgr2vr.d $xr0, $r4; xvreplgr2vr.d $xr1, $r4; xvreplgr2vr.d $xr2, $r4",
       "result": {
-        "instructions_retired": 16,
+        "uops_retired": 16,
         "core_cycles": 7.98
       },
       "measurement": {

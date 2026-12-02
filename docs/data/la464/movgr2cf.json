@@ -52,7 +52,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 2.0,
+            "uops_retired": 2.0,
             "core_cycles": 21.99
           },
           "chain_latency": 7,
@@ -80,7 +80,7 @@
         "0114d967  movgr2cf    \t$fcc7, $a7"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 120.01
       },
       "measurement": {

@@ -58,7 +58,7 @@
             "reps": 5
           },
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 8.98
           },
           "chain_latency": 3.98,
@@ -85,7 +85,7 @@
             "reps": 5
           },
           "result": {
-            "instructions_retired": 3.0,
+            "uops_retired": 3.0,
             "core_cycles": 8.98
           },
           "chain_latency": 3.98,
@@ -112,7 +112,7 @@
         "38757ba7  fldle.s     \t$fa7, $s6, $s7"
       ],
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.98
       },
       "measurement": {

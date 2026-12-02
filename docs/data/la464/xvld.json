@@ -54,7 +54,7 @@
           "init": "addi.d $r20, $sp, -2048; li.d $r22, -64; and $r20, $r20, $r22; st.d $r0, $r20, 0; st.d $r0, $r20, 8",
           "chain_latency": 7.0,
           "result": {
-            "instructions_retired": 4.0,
+            "uops_retired": 4.0,
             "core_cycles": 12.0
           },
           "measurement": {
@@ -74,7 +74,7 @@
       "asm": "xvld $xr0, $r20, 0; xvld $xr1, $r20, 32; xvld $xr2, $r20, 64; xvld $xr3, $r20, 96; xvld $xr4, $r20, 128; xvld $xr5, $r20, 160; xvld $xr6, $r20, 192; xvld $xr7, $r20, 224",
       "init": "addi.d $r20, $sp, -1024; li.d $r4, -64; and $r20, $r20, $r4",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4.01
       },
       "measurement": {

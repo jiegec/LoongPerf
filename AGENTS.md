@@ -192,7 +192,7 @@ Rules and pitfalls:
 - `ld.d` and other 64-bit loads are **4 cycles** to an ALU consumer but **3
   cycles** on the load-to-AGU address bypass. Both numbers are real; record the
   ALU path as the latency and mention the bypass in `notes`.
-- `cpucfg` traps to the kernel: the user-mode instruction counter reads 0 and the
+- `cpucfg` traps to the kernel: the user-mode uop counter (`0x01`) reads 0 and the
   values bounce between 11 and 16 cycles. Record it with a note, and keep the
   validator's retired multiplier at 0 for it.
 - Variable-latency instructions (`div`, `mod`, `fdiv`, `fsqrt`, `frecip`,
@@ -250,7 +250,7 @@ Other rules:
 architectural instructions. `vpickve2gr.*`, `vreplgr2vr.b/h`, `movgr2frh.w`,
 `vfcvt.*`, `vffint.*`, `vftint.*`, `sc.q`, `llacq.*` and every `am*` atomic
 retire two uops, so
-`instructions_retired` is twice the static count. When adding such an
+`uops_retired` is twice the static count. When adding such an
 instruction, add it to `RETIRED_MULTIPLIER` in `tools/validate_data.py` (the
 validator compares against the static instruction count).
 

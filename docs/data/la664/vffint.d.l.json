@@ -52,7 +52,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'li.d $r4, 1; vreplgr2vr.d $vr0, $r4' --asm 'vffint.d.l $vr0, $vr0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4
           },
           "notes": "Register-to-register dependency chain. Source values are normal floats or small integers as appropriate.",
@@ -73,7 +73,7 @@
       "init": "li.d $r4, 1; vreplgr2vr.d $vr8, $r4; li.d $r4, 1; vreplgr2vr.d $vr9, $r4; li.d $r4, 1; vreplgr2vr.d $vr10, $r4; li.d $r4, 1; vreplgr2vr.d $vr11, $r4; li.d $r4, 1; vreplgr2vr.d $vr12, $r4; li.d $r4, 1; vreplgr2vr.d $vr13, $r4; li.d $r4, 1; vreplgr2vr.d $vr14, $r4; li.d $r4, 1; vreplgr2vr.d $vr15, $r4",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --init 'li.d $r4, 1; vreplgr2vr.d $vr8, $r4; li.d $r4, 1; vreplgr2vr.d $vr9, $r4; li.d $r4, 1; vreplgr2vr.d $vr10, $r4; li.d $r4, 1; vreplgr2vr.d $vr11, $r4; li.d $r4, 1; vreplgr2vr.d $vr12, $r4; li.d $r4, 1; vreplgr2vr.d $vr13, $r4; li.d $r4, 1; vreplgr2vr.d $vr14, $r4; li.d $r4, 1; vreplgr2vr.d $vr15, $r4' --asm 'vffint.d.l $vr0, $vr8; vffint.d.l $vr1, $vr9; vffint.d.l $vr2, $vr10; vffint.d.l $vr3, $vr11; vffint.d.l $vr4, $vr12; vffint.d.l $vr5, $vr13; vffint.d.l $vr6, $vr14; vffint.d.l $vr7, $vr15'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 2
       },
       "throughput": {

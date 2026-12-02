@@ -59,7 +59,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 7 --init 'addi.d $r20, $sp, -1024; li.d $r4, 8; st.h $r4, $r20, 0; li.d $r4, -8; st.h $r4, $r20, 8' --asm 'ld.hu $r4, $r20, 0; slli.d $r4, $r4, 48; srai.d $r4, $r4, 48; add.d $r20, $r20, $r4'",
           "result": {
-            "instructions_retired": 4,
+            "uops_retired": 4,
             "core_cycles": 7
           },
           "chain_latency": 3,
@@ -97,7 +97,7 @@
       ],
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --init 'addi.d $r20, $sp, -1024' --asm 'ld.hu $r12, $r20, 0; ld.hu $r13, $r20, 8; ld.hu $r14, $r20, 16; ld.hu $r15, $r20, 24; ld.hu $r16, $r20, 32; ld.hu $r17, $r20, 40; ld.hu $r18, $r20, 48; ld.hu $r19, $r20, 56'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4
       },
       "throughput": {

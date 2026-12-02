@@ -60,7 +60,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 1; vreplgr2vr.b $vr0, $r4; li.d $r4, 1; vreplgr2vr.b $vr1, $r4; li.d $r4, 1; vreplgr2vr.b $vr2, $r4' --asm 'vmod.b $vr0, $vr0, $vr1'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 29
           },
           "notes": "vj -> result chain.",
@@ -93,7 +93,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1,
+              "uops_retired": 1,
               "core_cycles": 29.0
             }
           }
@@ -112,7 +112,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 71.0
             },
             "chain_latency": 1.99,
@@ -140,7 +140,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'li.d $r4, 1; vreplgr2vr.b $vr0, $r4; li.d $r4, 1; vreplgr2vr.b $vr1, $r4; li.d $r4, 1; vreplgr2vr.b $vr2, $r4' --asm 'vmod.b $vr0, $vr1, $vr0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 29
           },
           "notes": "vk -> result chain.",
@@ -173,7 +173,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 31.0
             },
             "chain_latency": 1.99,
@@ -194,7 +194,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 3,
+              "uops_retired": 3,
               "core_cycles": 71.02
             },
             "chain_latency": 1.99,
@@ -221,7 +221,7 @@
         "ipc": 0.0741
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 108.0
       },
       "notes": "The units short-circuit a zero operand, so this is the fastest class; it is faster than the shortest non-zero quotient recorded in the next experiment."
@@ -232,7 +232,7 @@
       "init": "li.w $r4, 1; vreplgr2vr.b $vr8, $r4; li.w $r4, 1; vreplgr2vr.b $vr16, $r4; li.w $r4, 1; vreplgr2vr.b $vr9, $r4; li.w $r4, 1; vreplgr2vr.b $vr17, $r4; li.w $r4, 1; vreplgr2vr.b $vr10, $r4; li.w $r4, 1; vreplgr2vr.b $vr18, $r4; li.w $r4, 1; vreplgr2vr.b $vr11, $r4; li.w $r4, 1; vreplgr2vr.b $vr19, $r4; li.w $r4, 1; vreplgr2vr.b $vr12, $r4; li.w $r4, 1; vreplgr2vr.b $vr20, $r4; li.w $r4, 1; vreplgr2vr.b $vr13, $r4; li.w $r4, 1; vreplgr2vr.b $vr21, $r4; li.w $r4, 1; vreplgr2vr.b $vr14, $r4; li.w $r4, 1; vreplgr2vr.b $vr22, $r4; li.w $r4, 1; vreplgr2vr.b $vr15, $r4; li.w $r4, 1; vreplgr2vr.b $vr23, $r4",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 7 --init 'li.w $r4, 1; vreplgr2vr.b $vr8, $r4; li.w $r4, 1; vreplgr2vr.b $vr16, $r4; li.w $r4, 1; vreplgr2vr.b $vr9, $r4; li.w $r4, 1; vreplgr2vr.b $vr17, $r4; li.w $r4, 1; vreplgr2vr.b $vr10, $r4; li.w $r4, 1; vreplgr2vr.b $vr18, $r4; li.w $r4, 1; vreplgr2vr.b $vr11, $r4; li.w $r4, 1; vreplgr2vr.b $vr19, $r4; li.w $r4, 1; vreplgr2vr.b $vr12, $r4; li.w $r4, 1; vreplgr2vr.b $vr20, $r4; li.w $r4, 1; vreplgr2vr.b $vr13, $r4; li.w $r4, 1; vreplgr2vr.b $vr21, $r4; li.w $r4, 1; vreplgr2vr.b $vr14, $r4; li.w $r4, 1; vreplgr2vr.b $vr22, $r4; li.w $r4, 1; vreplgr2vr.b $vr15, $r4; li.w $r4, 1; vreplgr2vr.b $vr23, $r4' --asm 'vmod.b $vr0, $vr8, $vr16; vmod.b $vr1, $vr9, $vr17; vmod.b $vr2, $vr10, $vr18; vmod.b $vr3, $vr11, $vr19; vmod.b $vr4, $vr12, $vr20; vmod.b $vr5, $vr13, $vr21; vmod.b $vr6, $vr14, $vr22; vmod.b $vr7, $vr15, $vr23'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 236.0
       },
       "throughput": {
@@ -300,7 +300,7 @@
         "ipc": 0.0299
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 268.0
       },
       "notes": "Operands chosen to hit the slowest class: a subnormal operand for the floating-point units, and the widest possible quotient for the integer remainders."

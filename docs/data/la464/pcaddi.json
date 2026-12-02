@@ -48,7 +48,7 @@
         "18000033  pcaddi      \t$t7, 1"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 3.99
       },
       "measurement": {

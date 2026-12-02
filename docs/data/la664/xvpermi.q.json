@@ -59,7 +59,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 20 --init 'li.d $r4, 1; xvreplgr2vr.b $xr0, $r4' --asm 'xvpermi.q $xr0, $xr0, 2'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 3
           },
           "notes": "Dependent vector chain.",
@@ -90,7 +90,7 @@
         "ipc": 4.0
       },
       "result": {
-        "instructions_retired": 30,
+        "uops_retired": 30,
         "core_cycles": 7.47
       },
       "notes": "The lane-permute unit retires four instructions per cycle. The earlier 8-lane body at --unroll 250/1000 put 8,000 instructions (32 KiB) into L1I and measured 2.6 IPC; a 30-lane body of 6,000 instructions, or even 12 lanes, reaches 0.25 CPI. Four lanes still level off at 3 cycles because the 3-cycle latency cannot be filled by four independent results."

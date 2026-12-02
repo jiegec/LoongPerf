@@ -54,7 +54,7 @@
           "asm": "fdiv.s $f0, $f0, $f1; fdiv.s $f0, $f0, $f1; movfr2gr.s $r4, $f0; and $r4, $r4, $r5; or $r4, $r4, $r6; movgr2fr.w $f0, $r4",
           "init": "li.d $r4, 1065353216; movgr2fr.w $f0, $r4; li.d $r4, 1065353216; movgr2fr.w $f1, $r4; li.d $r5, -1; li.d $r6, 0",
           "result": {
-            "instructions_retired": 6.0,
+            "uops_retired": 6.0,
             "core_cycles": 26.01
           },
           "measurement": {
@@ -91,7 +91,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 7.97
             }
           }
@@ -109,7 +109,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 15.0
             },
             "chain_latency": 5.99
@@ -128,7 +128,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 9.97
             }
           }
@@ -146,7 +146,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 16.97
             },
             "chain_latency": 5.99
@@ -165,7 +165,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 20.96
             },
             "chain_latency": 5.99
@@ -184,7 +184,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 15.94
             }
           }
@@ -202,7 +202,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 22.97
             },
             "chain_latency": 5.99
@@ -223,7 +223,7 @@
           "asm": "fdiv.s $f0, $f0, $f1; fdiv.s $f0, $f0, $f1; movfr2gr.s $r4, $f0; and $r4, $r4, $r5; or $r4, $r4, $r6; movgr2fr.w $f0, $r4",
           "init": "li.d $r4, 1065353216; movgr2fr.w $f0, $r4; li.d $r4, 1065353216; movgr2fr.w $f1, $r4; li.d $r5, -1; li.d $r6, 0",
           "result": {
-            "instructions_retired": 6.0,
+            "uops_retired": 6.0,
             "core_cycles": 26.01
           },
           "measurement": {
@@ -260,7 +260,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 7.97
             }
           }
@@ -278,7 +278,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 15.0
             },
             "chain_latency": 5.99
@@ -297,7 +297,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 9.97
             }
           }
@@ -315,7 +315,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 16.97
             },
             "chain_latency": 5.99
@@ -334,7 +334,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 20.96
             },
             "chain_latency": 5.99
@@ -353,7 +353,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 1.0,
+              "uops_retired": 1.0,
               "core_cycles": 15.94
             }
           }
@@ -371,7 +371,7 @@
               "reps": 3
             },
             "result": {
-              "instructions_retired": 5.0,
+              "uops_retired": 5.0,
               "core_cycles": 22.97
             },
             "chain_latency": 5.99
@@ -397,7 +397,7 @@
         "ipc": 0.2222
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 36.0
       },
       "notes": "8 independent lanes, zero operands: 36.00 cycles for 8 independent lanes, 4.5 CPI (0.2222 IPC); the same body on LA664 measures 1.5 CPI."
@@ -418,7 +418,7 @@
       ],
       "command": "./bench --method slope --unroll 250 --unroll2 1000 --iters 1000 --warmup 10 --reps 10 --core 0 --init 'li.w $r4, 0x3f800000; movgr2fr.w $f8, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f9, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f10, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f11, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f12, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f13, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f14, $r4; li.w $r4, 0x3f800000; movgr2fr.w $f15, $r4' --asm 'fdiv.s $f0, $f8, $f8; fdiv.s $f1, $f9, $f9; fdiv.s $f2, $f10, $f10; fdiv.s $f3, $f11, $f11; fdiv.s $f4, $f12, $f12; fdiv.s $f5, $f13, $f13; fdiv.s $f6, $f14, $f14; fdiv.s $f7, $f15, $f15'",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 44.0
       },
       "throughput": {
@@ -449,7 +449,7 @@
         "ipc": 0.1111
       },
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 72.0
       },
       "notes": "8 independent lanes, subnormal or widest operands: 72.00 cycles for 8 independent lanes, 9 CPI (0.1111 IPC); the same body on LA664 measures 3.75 CPI."

@@ -51,7 +51,7 @@
           },
           "command": "./bench --unroll 1000 --unroll2 4000 --iters 1000 --warmup 10 --reps 20 --method slope --init 'li.d $r4, 1; xvreplgr2vr.b $xr0, $r4' --asm 'xvsetnez.v $fcc0, $xr0; movcf2gr $r4, $fcc0; xvreplgr2vr.d $xr0, $r4'",
           "result": {
-            "instructions_retired": 3,
+            "uops_retired": 3,
             "core_cycles": 7
           },
           "chain_latency": 4,
@@ -75,7 +75,7 @@
       "init": "li.d $r4, 1; xvreplgr2vr.b $xr8, $r4; li.d $r4, 1; xvreplgr2vr.b $xr9, $r4; li.d $r4, 1; xvreplgr2vr.b $xr10, $r4; li.d $r4, 1; xvreplgr2vr.b $xr11, $r4; li.d $r4, 1; xvreplgr2vr.b $xr12, $r4; li.d $r4, 1; xvreplgr2vr.b $xr13, $r4; li.d $r4, 1; xvreplgr2vr.b $xr14, $r4; li.d $r4, 1; xvreplgr2vr.b $xr15, $r4",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 20 --counter 0xfa --init 'li.d $r4, 1; xvreplgr2vr.b $xr8, $r4; li.d $r4, 1; xvreplgr2vr.b $xr9, $r4; li.d $r4, 1; xvreplgr2vr.b $xr10, $r4; li.d $r4, 1; xvreplgr2vr.b $xr11, $r4; li.d $r4, 1; xvreplgr2vr.b $xr12, $r4; li.d $r4, 1; xvreplgr2vr.b $xr13, $r4; li.d $r4, 1; xvreplgr2vr.b $xr14, $r4; li.d $r4, 1; xvreplgr2vr.b $xr15, $r4' --asm 'xvsetnez.v $fcc0, $xr8; xvsetnez.v $fcc1, $xr9; xvsetnez.v $fcc2, $xr10; xvsetnez.v $fcc3, $xr11; xvsetnez.v $fcc4, $xr12; xvsetnez.v $fcc5, $xr13; xvsetnez.v $fcc6, $xr14; xvsetnez.v $fcc7, $xr15'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 4,
         "counters": {
           "0xfa": 1

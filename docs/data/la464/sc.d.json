@@ -56,7 +56,7 @@
         "23003a93  sc.d        \t$t7, $t8, 56"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 112.02
       },
       "measurement": {

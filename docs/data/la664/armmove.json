@@ -68,7 +68,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; armmtflag $r0, 0x39' --asm 'armmove $r12, $r13, 14'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 2
           },
           "notes": "rd -> rd chain.",
@@ -102,7 +102,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; addi.d $r13, $r0, 2; addi.d $r14, $r0, 3; armmtflag $r0, 0x39' --asm 'armmove $r13, $r12, 14; armmove $r12, $r13, 14'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "rk -> rd chain: two copies alternate rd/rk, cycles halved.",
@@ -138,7 +138,7 @@
             "reps": 10
           },
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4.0
           },
           "chain_latency": 2
@@ -154,7 +154,7 @@
       "init": "addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; armmtflag $r0, 0x39",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 10 --init 'addi.d $r4, $r0, 1; addi.d $r5, $r0, 2; addi.d $r6, $r0, 3; addi.d $r7, $r0, 4; addi.d $r8, $r0, 5; addi.d $r9, $r0, 6; addi.d $r10, $r0, 7; addi.d $r11, $r0, 8; armmtflag $r0, 0x39' --asm 'armmove $r12, $r4, 14; armmove $r13, $r5, 14; armmove $r14, $r6, 14; armmove $r15, $r7, 14; armmove $r16, $r8, 14; armmove $r17, $r9, 14; armmove $r18, $r10, 14; armmove $r19, $r11, 14'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8
       },
       "throughput": {

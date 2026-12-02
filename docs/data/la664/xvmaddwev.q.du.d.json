@@ -60,7 +60,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 20 --init 'li.d $r4, 1; xvreplgr2vr.b $xr0, $r4; li.d $r4, 1; xvreplgr2vr.b $xr1, $r4; li.d $r4, 1; xvreplgr2vr.b $xr2, $r4; li.d $r4, 1; xvreplgr2vr.b $xr3, $r4' --asm 'xvmaddwev.q.du.d $xr0, $xr1, $xr2'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 7
           },
           "notes": "vd -> vd accumulator chain.",
@@ -98,7 +98,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 20 --init 'li.d $r4, 1; xvreplgr2vr.b $xr0, $r4; li.d $r4, 1; xvreplgr2vr.b $xr1, $r4; li.d $r4, 1; xvreplgr2vr.b $xr2, $r4; li.d $r4, 1; xvreplgr2vr.b $xr3, $r4' --asm 'xvmaddwev.q.du.d $xr0, $xr0, $xr2'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 7
           },
           "notes": "vj -> vd chain.",
@@ -136,7 +136,7 @@
           },
           "command": "./bench --unroll 100000 --iters 100 --warmup 10 --reps 20 --init 'li.d $r4, 1; xvreplgr2vr.b $xr0, $r4; li.d $r4, 1; xvreplgr2vr.b $xr1, $r4; li.d $r4, 1; xvreplgr2vr.b $xr2, $r4; li.d $r4, 1; xvreplgr2vr.b $xr3, $r4' --asm 'xvmaddwev.q.du.d $xr0, $xr1, $xr0'",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 7
           },
           "notes": "vk -> vd chain.",
@@ -173,7 +173,7 @@
         "ipc": 2.0
       },
       "result": {
-        "instructions_retired": 30,
+        "uops_retired": 30,
         "core_cycles": 15.0
       },
       "notes": "`vd` is an accumulator, so a lane can only issue once per latency. The earlier 8-lane body measured 0.8725 CPI purely from that feedback (8 lanes against a 7-cycle latency); with 30 independent accumulators and two shared sources the unit reaches two instructions per cycle."

@@ -47,7 +47,7 @@
         "48000000  bceqz       \t$fcc0, 0\t# 0x1c"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8
       },
       "measurement": {
@@ -67,7 +67,7 @@
       "asm": "bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4",
       "init": "li.d $r4, 0; movgr2cf $fcc0, $r4",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 7.98
       },
       "measurement": {
@@ -90,7 +90,7 @@
       "asm": "bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4; bceqz $fcc0, 4",
       "init": "li.d $r4, 0; movgr2cf $fcc0, $r4",
       "result": {
-        "instructions_retired": 8.0,
+        "uops_retired": 8.0,
         "core_cycles": 23.78
       },
       "measurement": {

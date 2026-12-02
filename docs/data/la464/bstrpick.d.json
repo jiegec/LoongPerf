@@ -60,7 +60,7 @@
           "asm": "bstrpick.d $r12, $r12, 63, 0",
           "init": "addi.d $r12, $r0, 1",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 1
           },
           "measurement": {
@@ -93,7 +93,7 @@
         "00ff0173  bstrpick.d  \t$t7, $a7, 0x3f, 0x0"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 2
       },
       "measurement": {

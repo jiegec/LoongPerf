@@ -40,7 +40,7 @@
         "38728000  ibar        \t0x0"
       ],
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 144.08
       },
       "measurement": {

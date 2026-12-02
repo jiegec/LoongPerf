@@ -46,7 +46,7 @@
           "asm": "xvfrintrz.d $xr0, $xr0",
           "init": "li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr0, $r4",
           "result": {
-            "instructions_retired": 1,
+            "uops_retired": 1,
             "core_cycles": 4
           },
           "measurement": {
@@ -71,7 +71,7 @@
       "asm": "xvfrintrz.d $xr0, $xr8; xvfrintrz.d $xr1, $xr9; xvfrintrz.d $xr2, $xr10; xvfrintrz.d $xr3, $xr11; xvfrintrz.d $xr4, $xr12; xvfrintrz.d $xr5, $xr13; xvfrintrz.d $xr6, $xr14; xvfrintrz.d $xr7, $xr15",
       "init": "li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr8, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr9, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr10, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr11, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr12, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr13, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr14, $r4; li.d $r4, 4607182418800017408; xvreplgr2vr.d $xr15, $r4",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 3.99
       },
       "measurement": {

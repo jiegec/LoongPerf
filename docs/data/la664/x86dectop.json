@@ -33,7 +33,7 @@
         "ipc": 1.0
       },
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 8.0
       },
       "notes": "Consecutive copies chain through the internal top-of-stack pointer: 1 cycle per instruction, which is both the latency and the achievable rate."

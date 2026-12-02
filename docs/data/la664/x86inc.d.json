@@ -53,7 +53,7 @@
           },
           "command": "./bench --unroll 20000 --iters 100 --warmup 10 --reps 10 --init 'addi.d $r12, $r0, 1; x86mtflag $r0, 1' --asm 'x86inc.d $r12; x86mfflag $r12, 1'",
           "result": {
-            "instructions_retired": 2,
+            "uops_retired": 2,
             "core_cycles": 4
           },
           "notes": "rd -> EFLAGS chain closed by x86mfflag; 1 cycle is subtracted.",
@@ -76,7 +76,7 @@
       "init": "x86mtflag $r0, 1",
       "command": "./bench --unroll 1000 --iters 1000 --warmup 10 --reps 10 --init 'x86mtflag $r0, 1' --asm 'x86inc.d $r12; x86inc.d $r13; x86inc.d $r14; x86inc.d $r15; x86inc.d $r16; x86inc.d $r17; x86inc.d $r18; x86inc.d $r19'",
       "result": {
-        "instructions_retired": 8,
+        "uops_retired": 8,
         "core_cycles": 16
       },
       "throughput": {
