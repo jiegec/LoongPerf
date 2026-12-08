@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "LoongPerf common instruction metadata",
+  "description": "Shared instruction metadata and operands for one instruction: docs/data/common/<insn>.json.",
+  "type": "object",
+  "required": [
+    "instruction",
+    "operands"
+  ],
+  "properties": {
+    "instruction": {
+      "$ref": "defs.schema.json#/$defs/instruction"
+    },
+    "operands": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/operand"
+      }
+    }
+  },
+  "additionalProperties": false
+}

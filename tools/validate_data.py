@@ -14,12 +14,20 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT202012
 
 import data_model as dm
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = dm.DATA_DIR
-SCHEMA_PATH = ROOT / "schema" / "instruction.schema.json"
+SCHEMA_DIR = ROOT / "schema"
+SCHEMA_FILES = (
+    "defs.schema.json",
+    "common.schema.json",
+    "measurement.schema.json",
+    "instruction.schema.json",
+)
 
 EPS = 0.02
 
@@ -411,14 +419,16 @@ def check_throughput(path: Path, data: dict) -> None:
                 error(path, "throughput has both a single IPC and an IPC range; keep the range only")
 
 
-def check_document(path: Path, data: dict, schema: dict) -> None:
-    validator = Draft202012Validator(schema)
-    schema_errors_before = len(errors)
+def report_schema_errors(path: Path, data: dict, validator: Draft202012Validator) -> bool:
+    before = len(errors)
     for item in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
         location = ".".join(str(part) for part in item.path) or "<root>"
         error(path, f"schema error at {location}: {item.message}")
+    return len(errors) == before
 
-    if len(errors) != schema_errors_before:
+
+def check_document(path: Path, data: dict, validator: Draft202012Validator) -> None:
+    if not report_schema_errors(path, data, validator):
         # Do not continue with semantic checks if the basic shape is wrong.
         return
 
@@ -436,8 +446,22 @@ def check_document(path: Path, data: dict, schema: dict) -> None:
 
 
 def main() -> int:
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    Draft202012Validator.check_schema(schema)
+    schema_docs = {}
+    for name in SCHEMA_FILES:
+        doc = json.loads((SCHEMA_DIR / name).read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(doc)
+        schema_docs[name] = doc
+    registry = Registry().with_resources([
+        (name, Resource.from_contents(doc, default_specification=DRAFT202012))
+        for name, doc in schema_docs.items()
+    ])
+    validators = {
+        name: Draft202012Validator(doc, registry=registry)
+        for name, doc in schema_docs.items()
+    }
+    common_validator = validators["common.schema.json"]
+    measurement_validator = validators["measurement.schema.json"]
+    instruction_validator = validators["instruction.schema.json"]
 
     common_files = sorted(dm.COMMON_DIR.glob("*.json"))
     measurement_files = list(dm.measurement_paths())
@@ -449,6 +473,7 @@ def main() -> int:
         return 1
 
     common_names: set[str] = set()
+    common_valid: set[str] = set()
     for path in common_files:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -456,16 +481,10 @@ def main() -> int:
             error(path, f"invalid JSON: {exc}")
             continue
         common_names.add(path.stem)
-        missing = set(dm.COMMON_KEYS) - set(data)
-        extra = set(data) - set(dm.COMMON_KEYS)
-        if missing:
-            error(path, f"common metadata missing key(s): {', '.join(sorted(missing))}")
-        if extra:
-            error(path, f"common metadata has unexpected key(s): {', '.join(sorted(extra))}")
-        try:
-            name = data["instruction"]["name"]
-        except Exception:
+        if not report_schema_errors(path, data, common_validator):
             continue
+        common_valid.add(path.stem)
+        name = data["instruction"]["name"]
         if name != path.stem:
             error(path, f"filename stem {path.stem!r} != instruction name {name!r}")
 
@@ -477,18 +496,19 @@ def main() -> int:
             error(path, f"invalid JSON: {exc}")
             continue
         measured_names.add(name)
-        extra = set(fragment) - set(dm.MEASUREMENT_KEYS)
-        if extra:
-            error(path, f"measurement fragment has unexpected key(s): {', '.join(sorted(extra))}")
         if name not in common_names:
             error(path, f"missing common metadata file {dm.COMMON_DIR.relative_to(ROOT) / (name + '.json')}")
+            continue
+        if not report_schema_errors(path, fragment, measurement_validator):
+            continue
+        if name not in common_valid:
             continue
         try:
             merged = dm.load_merged(arch, name)
         except Exception as exc:
             error(path, str(exc))
             continue
-        check_document(path, merged, schema)
+        check_document(path, merged, instruction_validator)
 
     for name in sorted(common_names - measured_names):
         warning(dm.COMMON_DIR / f"{name}.json",

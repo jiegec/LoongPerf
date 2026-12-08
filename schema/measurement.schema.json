@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "measurement.schema.json",
+  "title": "LoongPerf per-microarchitecture measurement fragment",
+  "description": "Measurement fragment for one instruction on one microarchitecture: docs/data/<uarch>/<insn>.json.",
+  "type": "object",
+  "required": [
+    "measurement",
+    "latencies"
+  ],
+  "properties": {
+    "measurement": {
+      "$ref": "defs.schema.json#/$defs/measurement"
+    },
+    "latencies": {
+      "type": "array",
+      "items": {
+        "$ref": "defs.schema.json#/$defs/latency"
+      }
+    },
+    "throughput": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "defs.schema.json#/$defs/experiment"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

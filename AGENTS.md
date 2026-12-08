@@ -7,7 +7,10 @@ have already cost us time. Read it before touching `docs/data/`.
 
 ```text
 bench.cpp, Makefile        the measurement harness (`make` builds ./bench)
-schema/instruction.schema.json   JSON schema for the merged instruction object
+schema/defs.schema.json          shared JSON Schema definitions
+schema/common.schema.json        schema for docs/data/common/<insn>.json
+schema/measurement.schema.json   schema for docs/data/<uarch>/<insn>.json
+schema/instruction.schema.json   schema for the merged instruction object
 docs/data/common/<insn>.json     shared instruction metadata and operands
 docs/data/<uarch>/<insn>.json    per-uarch measurement fragment
 docs/methodology.md              how to measure, and the traps
@@ -307,7 +310,9 @@ uv run python tools/validate_data.py        # must print OK, exit status 0
 rm -rf __pycache__ .cache site && .venv/bin/python tools/build_site.py
 ```
 
-The validator also checks operand/form consistency, implicit flag operands,
+The validator also validates `common.schema.json` and `measurement.schema.json`
+separately, then checks the merged object against `instruction.schema.json`.
+It additionally checks operand/form consistency, implicit flag operands,
 common/fragment pairing, and the retired-instruction multipliers. If it
 fails, fix the data — never relax the check.
 
