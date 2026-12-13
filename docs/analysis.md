@@ -448,6 +448,47 @@ sources happen to produce zero.
 
 LA464 has no zeroing idiom.
 
+Related rename-time optimisations were checked as well.  LA664 does not appear
+to eliminate register moves.  A dependent chain of
+`move $r4, $r4` (assembled as the usual OR-with-zero form) still takes 8
+cycles for 8 instructions; a non-dependent sequence such as `move $r4, $r5`
+runs at the ordinary 2-cycle throughput instead of a faster rename-only path.
+The same holds for the explicit `or $r4, $r4, $r0` and `or $r4, $r5, $r0`
+forms, so there is no visible move elimination on this core.
+
+| sequence | 8 operations, cycles |
+| --- | ---: |
+| `move $r4, $r4` (dependent) | 8.00 |
+| `move $r4, $r5` | 2.00 |
+| `or $r4, $r4, $r0` (dependent) | 8.00 |
+| `or $r4, $r5, $r0` | 2.00 |
+| `vand.v $vr0, $vr1, $vr1` | 2.00 |
+| `vor.v $vr0, $vr1, $vr1` | 2.00 |
+| `vori.b $vr0, $vr1, 0` | 2.00 |
+
+There is also no ones idiom.  `nor` and `orn` with equal sources produce all
+ones, but they still run at the ordinary 2-cycle throughput, and the
+dependent `nor $r4, $r4, $r4` form takes the full 8 cycles.  The vector forms
+`vnor.v` and `vorn.v` behave the same way.  A vector compare with equal sources
+(`vseq.*` / `xvseq.*`) also produces all ones but is not treated as a
+rename-time ones idiom: the same-source form is 2.00 cycles and the dependent
+all-same form is 8.00 cycles.
+
+| sequence | 8 operations, cycles |
+| --- | ---: |
+| `nor $r4, $r5, $r5` | 2.00 |
+| `nor $r4, $r4, $r4` (dependent) | 8.00 |
+| `orn $r4, $r5, $r5` | 2.00 |
+| `vnor.v $vr0, $vr1, $vr1` | 2.00 |
+| `vorn.v $vr0, $vr1, $vr1` | 2.00 |
+| `vseq.b $vr0, $vr1, $vr1` | 2.00 |
+| `vseq.b $vr0, $vr0, $vr0` (dependent) | 8.00 |
+| `xvseq.b $xr0, $xr1, $xr1` | 2.00 |
+
+So on LA664 the only rename-level constant idiom found so far is the XOR
+zeroing idiom described above.  Move elimination and a ones idiom were not
+observed.
+
 ## Summary
 
 | instruction | range (cycles) | long-path cost |
