@@ -109,7 +109,7 @@
       "throughput": {
         "lanes": 8,
         "cpi": 0.16625,
-        "ipc": 6.015037593984962
+        "ipc": 6.0
       },
       "notes": "Zeroing idiom: when rj == rk, xor recognizes the zero result, removes the source dependency, and the eight operations retire in about 1.33 cycles (~6/cycle). The condition is source equality, not rd == rj; xor rd, rj, rj works with rd != rj.",
       "measurement": {
