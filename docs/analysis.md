@@ -408,6 +408,34 @@ A taken branch is the opposite case: its spread comes from the branch target
 buffer, not from the operands, so it stays one experiment with a
 `cpi_min`/`cpi_max` range of 1 to 3 cycles instead of several experiments.
 
+## Zeroing idioms
+
+LA664 recognizes the XOR zeroing idiom at rename time.  For `xor`, `vxor.v`
+and `xvxor.v`, when the two sources are the same register the result is known
+to be zero: the source dependency is removed and the operation does not occupy
+the normal integer/vector ALU path.  The destination does not have to match the
+sources, so `xor rd, rj, rj`, `vxor.v vd, vj, vj` and
+`xvxor.v xd, xj, xj` all qualify as long as the two sources are equal.
+
+| instruction | condition | 8 operations, cycles | effective rate |
+| --- | --- | ---: | ---: |
+| `xor` | `rj == rk` | 1.33 | ~6/cycle |
+| `vxor.v` | `vj == vk` | 1.33 | ~6/cycle |
+| `xvxor.v` | `xj == xk` | 1.33 | ~6/cycle |
+
+The important consequence is that the zeroing form can be used to break a
+dependency chain, but only when the two source registers are equal.  Writing
+the destination equal to a source is not the condition: a real dependency such
+as `vxor.v vd, vj, vd` still takes the full 8-cycle dependent-chain time.
+
+Subtraction does not have this behaviour.  `sub.d $r4, $r4, $r4` takes 8
+cycles for 8 dependent operations, `sub.d $r4, $r5, $r5` runs at the ordinary
+2-cycle throughput, and the same is true for `sub.w`, `vsub.*` and `xvsub.*`.
+The zeroing idiom is therefore specific to the XOR family, not a property of
+any operation whose two sources happen to produce zero.
+
+These measurements are for LA664; LA464 was not tested for zeroing idioms.
+
 ## Summary
 
 | instruction | range (cycles) | long-path cost |
