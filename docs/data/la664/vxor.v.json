@@ -140,7 +140,32 @@
         "712759c6  vxor.v      \t$vr6, $vr14, $vr22",
         "71275de7  vxor.v      \t$vr7, $vr15, $vr23"
       ]
+    },
+    {
+      "name": "8 zeroing idioms (vj == vk)",
+      "role": "dependency-breaking",
+      "dependency_breaking": true,
+      "asm": "vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0",
+      "init": "li.d $r4, 1; vreplgr2vr.b $vr0, $r4",
+      "command": "./bench --core 2 --method slope --unroll 250 --unroll2 1000 --iters 1000 --warmup 10 --reps 10 --init 'li.d $r4, 1; vreplgr2vr.b $vr0, $r4' --asm 'vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0; vxor.v $vr0, $vr0, $vr0'",
+      "result": {
+        "uops_retired": 8,
+        "core_cycles": 1.33
+      },
+      "throughput": {
+        "lanes": 8,
+        "cpi": 0.16625,
+        "ipc": 6.015037593984962
+      },
+      "notes": "Zeroing idiom: when vj == vk, vxor.v recognizes the zero result, removes the source dependency, and the eight operations retire in about 1.33 cycles (~6/cycle). The condition is source equality, not vd == vj.",
+      "measurement": {
+        "unroll": 250,
+        "iters": 1000,
+        "warmup": 10,
+        "reps": 10,
+        "core": 2
+      }
     }
   ],
-  "notes": "LSX vector instruction. Measured on LA664 with register-only operands; latency uses a dependent chain (unroll=100000), throughput uses 8 independent lanes (unroll=1000). Both vector sources are recorded separately; they share the same result path where the hardware is symmetric."
+  "notes": "LSX vector instruction. Measured on LA664 with register-only operands; latency uses a dependent chain (unroll=100000), throughput uses 8 independent lanes (unroll=1000). Both vector sources are recorded separately; they share the same result path where the hardware is symmetric. Zeroing idiom: when vj == vk, vxor.v recognizes the zero result, removes the source dependency, and the eight operations retire in about 1.33 cycles (~6/cycle). The condition is source equality, not vd == vj."
 }
