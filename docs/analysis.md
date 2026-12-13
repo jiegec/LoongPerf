@@ -429,12 +429,24 @@ the destination equal to a source is not the condition: a real dependency such
 as `vxor.v vd, vj, vd` still takes the full 8-cycle dependent-chain time.
 
 Subtraction does not have this behaviour.  `sub.d $r4, $r4, $r4` takes 8
-cycles for 8 dependent operations, `sub.d $r4, $r5, $r5` runs at the ordinary
-2-cycle throughput, and the same is true for `sub.w`, `vsub.*` and `xvsub.*`.
-The zeroing idiom is therefore specific to the XOR family, not a property of
-any operation whose two sources happen to produce zero.
+cycles for 8 dependent operations, while `sub.d $r4, $r5, $r5` runs at the
+ordinary 2-cycle throughput.  The same is true for `sub.w`, `vsub.*` and
+`xvsub.*`.  Other zero-producing two-source operations were also checked and
+do not trigger the zeroing path:
 
-These measurements are for LA664; LA464 was not tested for zeroing idioms.
+| instruction family | same sources, independent dest | independent sources |
+| --- | ---: | ---: |
+| `andn`, `slt`, `sltu` | 2.00 | 2.00 |
+| `vandn.v`, `vslt.*`, `xvandn.v`, `xvslt.*` | 2.00 | 2.00 |
+| `vabsd.*`, `xvabsd.*` | 4.00 | 4.00 |
+| `sub.*`, `vsub.*`, `xvsub.*` | 2.00 | 2.00 |
+| `x86xor.w` (flags only, no GPR result) | 16.00 | 16.00 |
+
+So the zeroing idiom is specific to the XOR family and only fires when the two
+source registers are equal.  It is not a property of every operation whose two
+sources happen to produce zero.
+
+LA464 has no zeroing idiom.
 
 ## Summary
 
