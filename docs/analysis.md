@@ -171,7 +171,9 @@ latency is a staircase over the number of mantissa digits actually needed;
 `frsqrt` also shows intermediate latencies on some inexact near-square inputs;
 `frecip` has only the exact power-of-two point and the full inexact class. The
 cases recorded in the JSON are sample points (endpoints and special paths), not
-an exhaustive partition of the inputs.
+an exhaustive partition of the inputs. The approximate `frecipe` and `frsqrte`
+instructions are fixed 5-cycle operations and do not follow this variable-latency
+model.
 
 "Exact" means the result terminates in binary (`1.0/2.0`, `1.5/1.0`, `3.0/4.0`
 for division and reciprocals; an even power of two for `sqrt` and `rsqrt`).
@@ -342,6 +344,104 @@ precisions, 15 for vector single), and all other tested inputs take the full
 inexact path (23/16 cycles for scalar double/single, 23/27 for vector
 double/single). The tiny-inexact single-precision case (15) is a separate
 early-result path, not a partial digit ladder.
+
+### Latency model pseudocode
+
+The models below return the LA664 latency in cycles for a scalar operation on
+a finite input, using the measured digit ladders and early-outs above.  For
+the vector forms, compute the scalar latency `L` first:
+
+```text
+vector_latency(L, precision):
+    if precision == single: return 2*L - 5
+    return L                         # vector double and scalar double match
+```
+
+LSX and LASX behave the same; the number of vector lanes does not change the
+latency.  The pseudocode does not attempt to predict arbitrary
+overflow/underflow cases beyond the observed early-out classes.
+
+```text
+M = 52 for double, 23 for single
+D = ceil(M / 4)                      # 13 double, 6 single
+
+# position of the least-significant 1 in the normalized fraction of an
+# exactly representable positive result; 0 for a power of two
+last_frac_bit(z)
+
+is_subnormal(x)                      # input exponent field is zero, fraction != 0
+is_exact_representable(z)            # z is exactly a finite value of this format
+is_next_above_power_of_two(x)        # normalized fraction is one ulp (1+2^-M)
+
+fdiv_cycles(x, y, precision):
+    if is_special(x) or is_special(y):          # 0, Inf, NaN
+        return 8
+    if result_overflows_or_underflows(x / y):
+        return 9
+    if is_exact_representable(x / y):
+        k = last_frac_bit(x / y)
+        digits = max(0, ceil((k - 2) / 4))
+    else:
+        digits = D
+    L = 10 + digits
+    if precision == single and not is_exact_representable(x / y)
+       and is_subnormal(x / y):
+        L -= 1                                  # tiny inexact result class
+    if is_subnormal(x) or is_subnormal(y):
+        L += 1
+    return L
+
+fsqrt_cycles(x, precision):
+    if is_special(x):                           # 0, Inf, NaN
+        return 8
+    if is_exact_representable(sqrt(x)):
+        k = last_frac_bit(sqrt(x))
+        digits = max(0, ceil((k - 1) / 2))
+    else:
+        digits = 2 * D
+    L = 10 + digits
+    if is_subnormal(x):
+        L += 1
+    return L
+
+frsqrt_cycles(x, precision):
+    if is_special(x):                           # 0, Inf, NaN
+        return 11
+    if is_exact_representable(1 / sqrt(x)):
+        L = 15                                  # exact power-of-two result
+    elif is_exact_representable(sqrt(x)):
+        # sqrt(x) terminates but 1/sqrt(x) is still inexact: near-square ladder
+        m = last_frac_bit(sqrt(x))
+        L = 15 + D + max(0, ceil((m - 1) / 2))
+    elif is_next_above_power_of_two(x):
+        L = 15 + 2 * D                          # the one-ulp-above-power-of-two class
+    else:
+        L = 15 + 3 * D                          # full inexact path
+    if is_subnormal(x):
+        L += 1
+    return L
+
+frecip_cycles(x, precision):
+    if is_special(x):                           # 0, Inf, NaN
+        return 8
+    if is_exact_representable(1 / x):           # finite reciprocal => power of two
+        L = 10
+    else:
+        L = 10 + D                              # full inexact path
+        if precision == single and is_subnormal(1 / x):
+            L -= 1                              # tiny inexact result class
+    if is_subnormal(x):
+        L += 1
+    return L
+```
+
+The two unusual branches are worth calling out: `fsqrt`'s `digits` is the
+exact root's own fraction-bit ladder (not the `2*D` full inexact cost), and
+`frsqrt` has both the near-square ladder (`D +` the root's digit cost) and the
+one-ulp-above-power-of-two early class, so it cannot be reduced to a single
+exact/inexact pair.  Conversely, `frecip` has no intermediate digit ladder:
+its exact branch is only for power-of-two inputs, and everything else runs the
+full `D`-digit inexact path.
 
 ## Load latency
 
