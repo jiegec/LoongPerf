@@ -8,10 +8,11 @@ What the measurements say about the LA664 and LA464 cores: the latency models
 behind the instructions whose timing depends on their operands. How those
 numbers are produced is on the [Methodology](methodology.md) page.
 
-The two cores implement the same models. Where they differ, the difference is
-called out next to the numbers; the floating-point units and the vector integer
-divider are identical, and the scalar integer divider differs only in how the
-remainder path terminates.
+The two cores share most of these models. Where they differ, the difference
+is called out next to the numbers: the floating-point units and the vector
+integer divider match on every recorded class, the scalar integer divider
+differs only in how the remainder path terminates, and LA464 has no XOR zeroing
+idiom (see below).
 
 ## Integer division and remainder
 
@@ -175,9 +176,11 @@ an exhaustive partition of the inputs. The approximate `frecipe` and `frsqrte`
 instructions are fixed 5-cycle operations and do not follow this variable-latency
 model.
 
-"Exact" means the result terminates in binary (`1.0/2.0`, `1.5/1.0`, `3.0/4.0`
-for division and reciprocals; an even power of two for `sqrt` and `rsqrt`).
-Three further effects shift the numbers:
+"Exact" means the mathematical result is exactly representable in the format:
+for example `1.0/2.0`, `1.5/1.0`, `3.0/4.0`, or `sqrt(2.25) = 1.5`.  The
+recorded exact samples mostly use powers of two, but `sqrt` can terminate early
+for any exact binary square, which is what produces the intermediate ladder
+described below.  Three further effects shift the numbers:
 
 * an input of `0`, `Inf` or `NaN` short-circuits the unit;
 * a quotient or root that overflows to `Inf` or underflows to zero is detected
@@ -197,7 +200,31 @@ Each class has a reproducible recipe, and the JSON stores it with the class (the
 | inexact | divisor chain started at `3.0`, `sqrt(2.0)`, `rsqrt(2.0)`, `1/3.0`; needs the helper except for the divisor chain |
 | inexact, subnormal operand | `1.0/maxsub` (division) or `sqrt(maxsub)`, `rsqrt(maxsub)`, `1/maxsub` |
 | tiny inexact result (single precision) | `1.0/max` |
-| just above an exact power of two (`rsqrt`) | `(1+2^-52)/1` or `(1+2^-23)/1` |
+| one ulp above an exact power of two (`rsqrt`) | `1+2^-52` (double) or `1+2^-23` (single) |
+
+The pseudocode in each subsection returns the LA664 latency in cycles for a
+finite scalar input. All four units use these helpers:
+
+```text
+M = 52 for double, 23 for single
+D = ceil(M / 4)                      # 13 double, 6 single
+
+last_frac_bit(z)                     # least-significant 1 of normalized fraction; 0 for power of two
+is_subnormal(x)                      # exponent field is zero, fraction != 0
+is_special(x)                        # 0, Inf, NaN (and invalid input for sqrt/rsqrt)
+is_exact_representable(z)            # z is exactly a finite value of this format
+is_next_above_power_of_two(x)        # normalized fraction is one ulp: 1 + 2^-M
+result_overflows_or_underflows(z)
+
+vector_latency(L, precision):
+    if precision == single: return 2*L - 5
+    return L                         # vector double matches scalar double
+```
+
+LSX and LASX behave the same; the number of vector lanes does not change the
+latency.  The pseudocode covers the measured classes and ladders and does not
+attempt arbitrary combinations such as a subnormal operand together with an
+overflow.
 
 ### Division
 
@@ -241,11 +268,35 @@ reproduce scalar `fdiv.d`; the vector single forms reproduce `2*scalar - 5`
 over the same staircase (15-27 cycles). The exact and inexact cases in the
 JSON are the endpoints of this ladder, not its only possible values.
 
+The cycle model for the measured ladder is:
+
+```text
+fdiv_cycles(x, y, precision):
+    if is_special(x) or is_special(y):
+        return 8
+    if result_overflows_or_underflows(x / y):
+        return 9
+    if is_exact_representable(x / y):
+        k = last_frac_bit(x / y)
+        digits = max(0, ceil((k - 2) / 4))
+    else:
+        digits = D
+    L = 10 + digits
+    if precision == single and not is_exact_representable(x / y)
+       and is_subnormal(x / y):
+        L -= 1                                  # tiny inexact result class
+    if is_subnormal(x) or is_subnormal(y):
+        L += 1
+    return L
+```
+
 ### Square root
 
 `fsqrt` costs two digit times, so the long path is `10 + 2*13 = 36` for double
 and `10 + 2*6 = 22` for single. There is no overflow class because a square root
-cannot overflow, and an exact result requires an even power of two as input.
+cannot overflow.  The recorded exact sample is a power of two (`sqrt(1.0)`),
+but any exact binary square, such as `(1+2^-k)^2`, terminates early and gives
+the intermediate ladder below.
 
 #### Scalar
 
@@ -277,17 +328,36 @@ cycles for k = 1..11 (inexact maximum 22). The vector double forms match the
 scalar values; the vector single forms match `2*scalar - 5` (15-25 cycles for
 those exact roots, 39 maximum inexact).
 
+The cycle model for the exact-root ladder is:
+
+```text
+fsqrt_cycles(x, precision):
+    if is_special(x):
+        return 8
+    if is_exact_representable(sqrt(x)):
+        k = last_frac_bit(sqrt(x))
+        digits = max(0, ceil((k - 1) / 2))
+    else:
+        digits = 2 * D
+    L = 10 + digits
+    if is_subnormal(x):
+        L += 1
+    return L
+```
+
 ### Reciprocal square root
 
 `frsqrt` costs three digit times, so the long path is `15 + 3*13 = 54` and
-`15 + 3*6 = 33`. Its exact cases are again the even powers of two, and it has an
-extra intermediate class for inputs just above an exact power of two
-(`1 + 2^-52`), where the result needs a few more digits than the exact case.
+`15 + 3*6 = 33`. Exact results occur for powers of four (a power of two with
+even exponent), and the recorded exact sample is `rsqrt(1.0)`. It also has an
+extra intermediate class for inputs one ulp above an exact power of two
+(`1 + 2^-52` for double, `1 + 2^-23` for single); larger increments are
+inexact and take the full path.
 
 #### Scalar
 
 ```text
-                0/Inf/NaN  exact  exact+subnormal  just above exact  inexact  inexact+subnormal
+                0/Inf/NaN  exact  exact+subnormal  one ulp above  inexact  inexact+subnormal
 frsqrt.s            11      15          16               27            33          34
 frsqrt.d            11      15          16               41            54          55
 ```
@@ -298,7 +368,7 @@ frsqrt.d            11      15          16               41            54       
                         0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
 vfrsqrt.d, xvfrsqrt.d       11      15          16           54          55
 vfrsqrt.s, xvfrsqrt.s       17      25          27           61          63
-vfrsqrt.s intermediate class (input just above an exact power of two): 49
+vfrsqrt.s intermediate class (one ulp above an exact power of two): 49
 ```
 
 The single-precision vector form measures `2*33 - 5 = 61` for the general case,
@@ -307,12 +377,33 @@ the same rule as the other units.
 `frsqrt` is not a simple terminating-digit ladder. On an input `(1+2^-k)^2`,
 where `sqrt(x)` is `1+2^-k` but `1/sqrt(x)` is inexact, `frsqrt.d` still
 measured intermediate latencies of 28-41 cycles for k = 1..26 and `frsqrt.s`
-21-26 cycles for k = 1..11; the just-above-power-of-two case is 41/27 cycles
+21-26 cycles for k = 1..11; the one-ulp-above-power-of-two case is 41/27 cycles
 for double/single. The vector double forms match the scalar values; the vector
 single forms match `2*scalar - 5` (for example 37-47 cycles on those near-square
-inputs, 49 for the just-above-power-of-two case, and 61 maximum inexact). This
+inputs, 49 for the one-ulp-above-power-of-two case, and 61 maximum inexact). This
 is a separate behavior from the simple terminating quotient/root ladders of
 `fdiv` and `fsqrt`.
+
+The cycle model for the two intermediate branches is:
+
+```text
+frsqrt_cycles(x, precision):
+    if is_special(x):
+        return 11
+    if is_exact_representable(1 / sqrt(x)):
+        L = 15                                  # exact power-of-two result
+    elif is_exact_representable(sqrt(x)):
+        # sqrt(x) terminates but 1/sqrt(x) is still inexact: near-square ladder
+        m = last_frac_bit(sqrt(x))
+        L = 15 + D + max(0, ceil((m - 1) / 2))
+    elif is_next_above_power_of_two(x):
+        L = 15 + 2 * D                          # one ulp above a power of two
+    else:
+        L = 15 + 3 * D                          # full inexact path
+    if is_subnormal(x):
+        L += 1
+    return L
+```
 
 ### Reciprocal
 
@@ -345,84 +436,12 @@ inexact path (23/16 cycles for scalar double/single, 23/27 for vector
 double/single). The tiny-inexact single-precision case (15) is a separate
 early-result path, not a partial digit ladder.
 
-### Latency model pseudocode
 
-The models below return the LA664 latency in cycles for a scalar operation on
-a finite input, using the measured digit ladders and early-outs above.  For
-the vector forms, compute the scalar latency `L` first:
+Its cycle model has no intermediate ladder branch:
 
 ```text
-vector_latency(L, precision):
-    if precision == single: return 2*L - 5
-    return L                         # vector double and scalar double match
-```
-
-LSX and LASX behave the same; the number of vector lanes does not change the
-latency.  The pseudocode does not attempt to predict arbitrary
-overflow/underflow cases beyond the observed early-out classes.
-
-```text
-M = 52 for double, 23 for single
-D = ceil(M / 4)                      # 13 double, 6 single
-
-# position of the least-significant 1 in the normalized fraction of an
-# exactly representable positive result; 0 for a power of two
-last_frac_bit(z)
-
-is_subnormal(x)                      # input exponent field is zero, fraction != 0
-is_exact_representable(z)            # z is exactly a finite value of this format
-is_next_above_power_of_two(x)        # normalized fraction is one ulp (1+2^-M)
-
-fdiv_cycles(x, y, precision):
-    if is_special(x) or is_special(y):          # 0, Inf, NaN
-        return 8
-    if result_overflows_or_underflows(x / y):
-        return 9
-    if is_exact_representable(x / y):
-        k = last_frac_bit(x / y)
-        digits = max(0, ceil((k - 2) / 4))
-    else:
-        digits = D
-    L = 10 + digits
-    if precision == single and not is_exact_representable(x / y)
-       and is_subnormal(x / y):
-        L -= 1                                  # tiny inexact result class
-    if is_subnormal(x) or is_subnormal(y):
-        L += 1
-    return L
-
-fsqrt_cycles(x, precision):
-    if is_special(x):                           # 0, Inf, NaN
-        return 8
-    if is_exact_representable(sqrt(x)):
-        k = last_frac_bit(sqrt(x))
-        digits = max(0, ceil((k - 1) / 2))
-    else:
-        digits = 2 * D
-    L = 10 + digits
-    if is_subnormal(x):
-        L += 1
-    return L
-
-frsqrt_cycles(x, precision):
-    if is_special(x):                           # 0, Inf, NaN
-        return 11
-    if is_exact_representable(1 / sqrt(x)):
-        L = 15                                  # exact power-of-two result
-    elif is_exact_representable(sqrt(x)):
-        # sqrt(x) terminates but 1/sqrt(x) is still inexact: near-square ladder
-        m = last_frac_bit(sqrt(x))
-        L = 15 + D + max(0, ceil((m - 1) / 2))
-    elif is_next_above_power_of_two(x):
-        L = 15 + 2 * D                          # the one-ulp-above-power-of-two class
-    else:
-        L = 15 + 3 * D                          # full inexact path
-    if is_subnormal(x):
-        L += 1
-    return L
-
 frecip_cycles(x, precision):
-    if is_special(x):                           # 0, Inf, NaN
+    if is_special(x):
         return 8
     if is_exact_representable(1 / x):           # finite reciprocal => power of two
         L = 10
@@ -434,14 +453,6 @@ frecip_cycles(x, precision):
         L += 1
     return L
 ```
-
-The two unusual branches are worth calling out: `fsqrt`'s `digits` is the
-exact root's own fraction-bit ladder (not the `2*D` full inexact cost), and
-`frsqrt` has both the near-square ladder (`D +` the root's digit cost) and the
-one-ulp-above-power-of-two early class, so it cannot be reduced to a single
-exact/inexact pair.  Conversely, `frecip` has no intermediate digit ladder:
-its exact branch is only for power-of-two inputs, and everything else runs the
-full `D`-digit inexact path.
 
 ## Load latency
 
@@ -524,8 +535,7 @@ with. Three classes appear everywhere, and each is a separate experiment:
 The zero-operand class exists only for the vector integer divides of an exact
 quotient and for the floating-point units: a zero dividend short-circuits the
 divider, and the transcendental units short-circuit on a zero input. The short
-class is `1/1`, `1.0/1.0`, `sqrt(1)` and `rsqrt(1)`, which terminate after one
-digit. The slow class is the longest latency class: a subnormal operand
+class is `1/1`, `1.0/1.0`, `sqrt(1)` and `rsqrt(1)`, which use the short/exact path. The slow class is the longest latency class: a subnormal operand
 (`1.0/maxsub`, `sqrt(maxsub)`, `rsqrt(maxsub)`), and for the integer remainders an
 unsigned maximum divided by 1, which needs the widest possible quotient. The
 scalar integer dividers have no zero-operand shortcut, so they only record two.
@@ -675,15 +685,16 @@ Load latency is a fixed number per class, with the single LA664 forwarding case:
 | `fld.*`, `fldx.*`, `fldgt.*`, `fldle.*` | 5 | 5 |
 | `vld`, `xvld`, `vldx`, `xvldx`, `vldrepl.*` | 5 | 5 |
 
-The floating-point classes are a fixed set that covers every possible operand,
-so the JSON lists them as an exhaustive `cases` array, and no formula is needed
-on the instruction page. The integer ladders are continuous: their `cases`
-entries are only the named special cases (zero dividend, one-digit quotient,
-full-width quotient) and the notes carry the formula for everything in between.
-Every case, in both families, carries the operand setup and the `bench` command
-that provokes it, so any number on a page can be reproduced by copy and paste.
-Cases that need a helper instruction also record its calibrated cost as
-`chain_latency`.
+The floating-point cases are sample points, not an exhaustive set of classes:
+`fdiv` and `fsqrt` form terminating digit ladders, `frsqrt` has near-square and
+one-ulp-above-power-of-two intermediates, and `frecip` has only the power-of-two
+exact point and the full inexact path.  The integer ladders are continuous in
+the quotient: their `cases` entries are named special cases (zero dividend,
+one-digit quotient, full-width quotient), and the notes carry the formula for
+everything in between.  In both families every case carries the operand setup
+and the `bench` command that provokes it, so any number on a page can be
+reproduced by copy and paste.  Cases that need a helper instruction also record
+its calibrated cost as `chain_latency`.
 
 ## LA664 versus LA464
 
