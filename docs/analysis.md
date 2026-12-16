@@ -152,20 +152,26 @@ is active.
 
 ## Floating-point division, square root and reciprocal
 
-The five floating-point units of interest here share one mechanism, and LA464
-reproduces every class below exactly: `fdiv`, `fsqrt`, `frecip` and `frsqrt` are
-identical on the two cores, as are their vector forms. A result is
-produced one four-bit "digit" of the mantissa at a time and the unit stops as
-soon as the remainder is zero, so latency is a small set of classes rather than a
-ladder:
+The floating-point divide, square root, reciprocal-square-root and reciprocal
+units (and their scalar, LSX and LASX forms) all have operand-dependent
+latency. They share the same digit-time maximum: a result is produced one
+four-bit "digit" of the mantissa at a time, and the maximum cost is:
 
 ```text
-D = ceil(mantissa / 4)          D = 13 for double (52 bits), 6 for single (23 bits)
+D = ceil(mantissa / 4)          maximum digits: D = 13 double (52 bits), 6 single (23 bits)
 
-fdiv, frecip    base + 1*D      exact -> no digit at all
-fsqrt           base + 2*D
-frsqrt          base + 3*D
+fdiv, frecip    up to base + 1*D
+fsqrt           up to base + 2*D
+frsqrt          up to base + 3*D
 ```
+
+Early termination is not identical across the four operations. `fdiv` and
+`fsqrt` stop when a terminating result's remainder reaches zero, so their
+latency is a staircase over the number of mantissa digits actually needed;
+`frsqrt` also shows intermediate latencies on some inexact near-square inputs;
+`frecip` has only the exact power-of-two point and the full inexact class. The
+cases recorded in the JSON are sample points (endpoints and special paths), not
+an exhaustive partition of the inputs.
 
 "Exact" means the result terminates in binary (`1.0/2.0`, `1.5/1.0`, `3.0/4.0`
 for division and reciprocals; an even power of two for `sqrt` and `rsqrt`).
@@ -223,6 +229,16 @@ against 16) while both doubles are identical. Every class obeys
 the five saved cycles are the setup and rounding steps that the two datapath
 passes share.
 
+For a terminating quotient `1 + 2^-k` (constructed as `(1+2^-k)/1.0`, and
+cross-checked with a fixed chain alternating `/2.0` and `/0.5`), `fdiv.d` gives
+10, 10, 11, 11, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 cycles
+for k = 1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52. This is
+`10 + ceil((k-2)/4)` for k >= 1: one cycle per extra 4-bit quotient digit.
+`fdiv.s` shows the same staircase over 10-16 cycles. The vector double forms
+reproduce scalar `fdiv.d`; the vector single forms reproduce `2*scalar - 5`
+over the same staircase (15-27 cycles). The exact and inexact cases in the
+JSON are the endpoints of this ladder, not its only possible values.
+
 ### Square root
 
 `fsqrt` costs two digit times, so the long path is `10 + 2*13 = 36` for double
@@ -252,6 +268,13 @@ The 64-bit lanes reproduce the scalar numbers; single precision makes the two
 datapath passes that the divider also makes for division, giving
 `2*22 - 5 = 39`.
 
+The exact-root class also forms a ladder. For an input `(1+2^-k)^2`, whose
+square root is the terminating value `1+2^-k`, `fsqrt.d` measured 10-23 cycles
+for k = 1..26 (with the inexact maximum 36), while `fsqrt.s` measured 10-15
+cycles for k = 1..11 (inexact maximum 22). The vector double forms match the
+scalar values; the vector single forms match `2*scalar - 5` (15-25 cycles for
+those exact roots, 39 maximum inexact).
+
 ### Reciprocal square root
 
 `frsqrt` costs three digit times, so the long path is `15 + 3*13 = 54` and
@@ -279,6 +302,16 @@ vfrsqrt.s intermediate class (input just above an exact power of two): 49
 The single-precision vector form measures `2*33 - 5 = 61` for the general case,
 the same rule as the other units.
 
+`frsqrt` is not a simple terminating-digit ladder. On an input `(1+2^-k)^2`,
+where `sqrt(x)` is `1+2^-k` but `1/sqrt(x)` is inexact, `frsqrt.d` still
+measured intermediate latencies of 28-41 cycles for k = 1..26 and `frsqrt.s`
+21-26 cycles for k = 1..11; the just-above-power-of-two case is 41/27 cycles
+for double/single. The vector double forms match the scalar values; the vector
+single forms match `2*scalar - 5` (for example 37-47 cycles on those near-square
+inputs, 49 for the just-above-power-of-two case, and 61 maximum inexact). This
+is a separate behavior from the simple terminating quotient/root ladders of
+`fdiv` and `fsqrt`.
+
 ### Reciprocal
 
 `frecip` has a single operand and the same digit time as division, so it repeats
@@ -302,6 +335,13 @@ which measures 24 in double precision.
 vfrecip.d, xvfrecip.d       8       10          11             —           23          24
 vfrecip.s, xvfrecip.s      11       15          17             25          27          29
 ```
+
+No intermediate digit ladder was observed for `frecip`: a finite binary
+reciprocal requires a power-of-two input (exact 10 cycles for both scalar
+precisions, 15 for vector single), and all other tested inputs take the full
+inexact path (23/16 cycles for scalar double/single, 23/27 for vector
+double/single). The tiny-inexact single-precision case (15) is a separate
+early-result path, not a partial digit ladder.
 
 ## Load latency
 

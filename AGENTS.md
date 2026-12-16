@@ -291,13 +291,14 @@ counters per core).
   alternate, and LA464 `x86mul.wu`/`hu` hold 1.23 from the vendor campaign.
 - A data-dependent latency lists its special cases in `cases`
   (`{"name": ..., "cycles": ...}`) and `cycles_min`/`cycles_max` must equal the
-  smallest and largest case. If those cases cover every possible operand, as
-  they do for the floating-point divide, square root and reciprocal units, no
-  formula is needed and each case carries an `experiment` with the operand setup
-  and the `bench` command that provokes it. If they do not, as for integer
-  division where the latency is a continuous ladder, the `notes` must also give
-  the formula that covers the remaining inputs and the cases are only named
-  sample points.
+  smallest and largest case. Floating-point cases are sample points, not
+  exhaustive classes, and their behavior is unit-specific: `fdiv` and `fsqrt`
+  form terminating digit ladders, `frsqrt` has intermediate near-square values
+  even for inexact results, and `frecip` has only the exact power-of-two point
+  and the full inexact class. For both these units and the integer dividers,
+  the `notes` must give the unit-specific digit-time or quotient model that
+  covers the remaining inputs, and each case carries an `experiment` with the
+  operand setup and `bench` command that provokes it.
 - Keep the arithmetic consistent: `cpi == 1/ipc` within rounding,
   `cycles == (core_cycles - chain_latency) / cycles_divisor` and
   `cpi == (core_cycles - baseline_cycles) / lanes`.
