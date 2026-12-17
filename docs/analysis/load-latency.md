@@ -30,9 +30,9 @@ are measured with a pick-based chase,
 `vld $vr0, $r20, 0; vpickve2gr.d $r4, $vr0, 0; add.d $r20, $r20, $r4` (9 cycles for
 LSX, 11 for LASX, minus the 3- or 5-cycle pick and one cycle of `add.d`).
 
-Every load number in the data is the load latency itself. Where a chain contains
-an extra operation, the recorded `chain_latency` subtracts it, so a page never
-shows a chain cost as if it were the load.
+Every load number above is the load latency itself. Where a chain contains an
+extra operation, that operation's calibrated cost has already been subtracted,
+so a chain cost is never shown as the load.
 
 ### What does not change the latency
 

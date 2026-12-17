@@ -44,14 +44,12 @@ Load latency is a fixed number per class, with the single LA664 forwarding case:
 | `fld.*`, `fldx.*`, `fldgt.*`, `fldle.*` | 5 | 5 |
 | `vld`, `xvld`, `vldx`, `xvldx`, `vldrepl.*` | 5 | 5 |
 
-The floating-point cases are sample points, not an exhaustive set of classes:
-`fdiv` and `fsqrt` form terminating digit ladders, `frsqrt` has near-square and
-one-ulp-above-power-of-two intermediates, and `frecip` has only the power-of-two
-exact point and the full inexact path.  The integer ladders are continuous in
-the quotient: their `cases` entries are named special cases (zero dividend,
-one-digit quotient, full-width quotient), and the notes carry the formula for
-everything in between.  In both families every case carries the operand setup
-and the `bench` command that provokes it, so any number on a page can be
-reproduced by copy and paste.  Cases that need a helper instruction also record
-its calibrated cost as `chain_latency`.
+The floating-point latency tables are sample points, not an exhaustive set of
+classes: `fdiv` and `fsqrt` form terminating digit ladders, `frsqrt` has
+near-square and one-ulp-above-power-of-two intermediates, and `frecip` has only
+the power-of-two exact point and the full inexact path.  The integer ladders are
+continuous in the quotient: the tables list special cases (zero dividend,
+one-digit quotient, full-width quotient), and the formulas cover everything in
+between.  Measurements that use a helper instruction already have its
+calibrated cost subtracted.
 

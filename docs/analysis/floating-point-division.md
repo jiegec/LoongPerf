@@ -129,8 +129,8 @@ flowchart LR
 
 ### Measurement recipes and common effects
 
-The `cases` arrays in the JSON are reproducible sample points, not exhaustive
-classifications.  Main recipes:
+The measured points below are reproducible sample points, not exhaustive
+classifications.  The main operand recipes are:
 
 | class | recipe |
 | --- | --- |
@@ -172,7 +172,7 @@ fdiv.d: 10 10 11 11 11 12 13 14 15 16 17 18 19 20 21 22 23
 
 which is `10 + max(0, ceil((k-2)/4))`: one cycle per additional 4-bit quotient
 digit.  `fdiv.s` has the same staircase over 10-16 cycles.  The exact and
-inexact cases in JSON are the endpoints of this ladder.
+inexact entries in the tables above are the endpoints of this ladder.
 
 #### Hardware sketch
 
@@ -201,8 +201,9 @@ normal case), and a one-digit penalty for a subnormal input.
 
 The divider works on normalized mantissas.  A terminating quotient stops when
 the remainder becomes zero; an inexact quotient runs all `D` digits.  The exact
-classes in JSON use powers of two as fixed points; intermediate `k` values are
-reached by dividing `1+2^-k` by 1.0 (or alternating division by `2.0` and `0.5`).
+cases listed above use powers of two as fixed points; intermediate `k` values
+are reached by dividing `1+2^-k` by 1.0 (or alternating division by `2.0` and
+`0.5`).
 
 #### Pseudocode
 
