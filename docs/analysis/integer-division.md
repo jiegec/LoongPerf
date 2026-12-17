@@ -27,6 +27,20 @@ The scalar divider retires two quotient bits per cycle:
 latency = 7 + floor(quotient_bits / 2)
 ```
 
+`quotient_bits` is the effective number of quotient bits after the divider
+skips trailing zero pairs, not the raw bit length of the quotient:
+
+```text
+q = |dividend| / |divisor|          # magnitude quotient, q != 0
+quotient_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
+```
+
+Equivalently, it is the span from the highest to the lowest set bit of `q`,
+plus one if the trailing-zero count is odd.  For example, `0x10 / 1` has
+`bit_length=5`, `ctz=4`, so `quotient_bits=1` and latency 7; `0xf / 1` has
+`bit_length=4`, `ctz=0`, so `quotient_bits=4` and latency 9; and `-2^63 / 1`
+has `bit_length=64`, `ctz=63`, so `quotient_bits=2` and latency 8.
+
 so `div.w` tops out at 22 cycles (23 for `div.wu` with a full 32-bit quotient)
 and `div.d` at 38 (39 for `div.du`). The minimum is 5 with a zero dividend and a
 divisor of 2 or more; a divisor of 1 costs one extra cycle because the quotient
