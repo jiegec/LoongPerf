@@ -1,195 +1,242 @@
 # Integer division and remainder
 
-Every integer divide and remainder instruction has a data-dependent latency, and
-the data records the measured minimum and maximum instead of a single number.
-Both extremes follow from a model that needs only the width of the element and
-the number of significant quotient bits, so the ranges were derived from the
-model rather than found by brute-force search.
+The integer divider is shared by both divide and remainder operations and its
+latency depends on the operand values.
 
-Two properties of the divider explain most of the surprising numbers:
+## Instructions covered
 
-* it divides magnitudes, so the sign of the dividend and divisor never changes
-  the timing, only the width of the quotient magnitude;
-* it skips trailing zero digits, so a dividend with many low zero bits is much
-  cheaper than its bit count suggests.
+Scalar:
 
-Both are visible in the data. `div.d` peaks at 38 cycles for
-`0x7fffffffffffffff / 1` (a 63-bit quotient) rather than 39, because a signed
-quotient magnitude of 64 bits always has its low 63 bits clear and is therefore
-cheap, and `-2^63 / 1` measures 8 cycles because 62 of its trailing zeros are
-skipped.
+- `div.w`, `div.wu`, `div.d`, `div.du`
+- `mod.w`, `mod.wu`, `mod.d`, `mod.du`
 
-### Scalar divider
+Vector (LSX `v*` and LASX `xv*` are identical):
 
-The scalar divider retires two quotient bits per cycle:
+- `vdiv.b`, `vdiv.bu`, `vdiv.h`, `vdiv.hu`, `vdiv.w`, `vdiv.wu`, `vdiv.d`,
+  `vdiv.du`
+- `vmod.b`, `vmod.bu`, `vmod.h`, `vmod.hu`, `vmod.w`, `vmod.wu`, `vmod.d`,
+  `vmod.du`
+- `xvdiv.*`, `xvmod.*`
+
+## Some measurements
+
+For the scalar divider, with divisor 1:
+
+| operation | cycles |
+| --- | ---: |
+| `div.d 0 / 2` | 5 |
+| `div.d 0 / 1` | 6 |
+| `div.d 1 / 1` | 7 |
+| `div.d 16 / 1` | 7 |
+| `div.d 8 / 1` | 8 |
+| `div.d 15 / 1` | 9 |
+| `div.d 0x7fffffffffffffff / 1` | 38 |
+| `div.d -2^63 / 1` | 8 |
+
+The number of quotient bits matters, not the bit length of the operands.
+`0x10 / 1` and `1 / 1` both take 7 cycles, but `0xf / 1` takes 9. A full
+63-bit quotient takes 38 cycles, while `-2^63 / 1` takes only 8 because most
+of its quotient bits are trailing zeros.
+
+For the vector unit, taking `vdiv.bu` with the maximum 8-bit quotient in every
+active byte:
+
+| active byte lanes | cycles |
+| ---: | ---: |
+| 0 (zero dividend) | 29 |
+| 1 | 34 |
+| 2 | 39 |
+| 4 | 49 |
+| 8 | 69 |
+| 16 | 69 |
+
+`vmod.bu` with all lanes active takes 77 cycles, 8 more than `vdiv.bu`.
+`2^40 / 1` as a 64-bit vector quotient takes only 11 cycles because the
+effective quotient is a single bit.
+
+## Scalar divider
+
+Let
 
 ```text
-latency = 7 + floor(quotient_bits / 2)
+q = trunc(|dividend| / |divisor|)
 ```
 
-`quotient_bits` is the effective number of quotient bits after the divider
-skips trailing zero pairs, not the raw bit length of the quotient:
+The divider works on magnitudes, so only `|q|` matters. The timing ignores
+trailing zero pairs of `q`: the unit normalizes in 2-bit steps, and the
+quotient bits are consumed two per cycle. Define
 
 ```text
-q = |dividend| / |divisor|          # magnitude quotient, q != 0
-quotient_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
+q_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
 ```
 
-Equivalently, it is the span from the highest to the lowest set bit of `q`,
-plus one if the trailing-zero count is odd.  For example, `0x10 / 1` has
-`bit_length=5`, `ctz=4`, so `quotient_bits=1` and latency 7; `0xf / 1` has
-`bit_length=4`, `ctz=0`, so `quotient_bits=4` and latency 9; and `-2^63 / 1`
-has `bit_length=64`, `ctz=63`, so `quotient_bits=2` and latency 8.
+where `bit_length(q)` counts bits from the highest set bit down to bit 0 and
+`ctz(q)` is the number of trailing zero bits. Thus `q_bits` is the span from
+the highest to the lowest set bit of `q`, plus one if `ctz(q)` is odd.
 
-so `div.w` tops out at 22 cycles (23 for `div.wu` with a full 32-bit quotient)
-and `div.d` at 38 (39 for `div.du`). The minimum is 5 with a zero dividend and a
-divisor of 2 or more; a divisor of 1 costs one extra cycle because the quotient
-equals the dividend and is therefore never zero.
+For nonzero `q`:
 
 ```text
-div.d, dividend = 2^n - 1, divisor = 1
-  n=1   7    n=9  11    n=17 15    n=33 23    n=49 31
-  n=4   9    n=13 13    n=25 19    n=41 27    n=57 35
-  n=8  11    n=15 14    n=31 22    n=48 31    n=63 38
+latency = 7 + floor(q_bits / 2)
 ```
 
-Powers of two are much faster than their bit count suggests, because the
-quotient is narrow: `0x10 / 1` takes 7 cycles while `0xf / 1` takes 9, and a
-dividend with an even number of trailing zeros collapses further, since the
-divider normalises two bits per step.
+Check the examples:
 
-`mod` and `div` are the same instruction unit. On LA664 they measure identically
-for every width (5-22, 5-23, 5-38 and 5-39), but on LA464 the remainder path
-leaves the long path as soon as the remainder becomes zero, which costs the last
-digit:
+- `q = 16 = 0b10000`: `bit_length = 5`, `ctz = 4`, `q_bits = 1` → 7 cycles
+- `q = 15 = 0b1111`: `bit_length = 4`, `ctz = 0`, `q_bits = 4` → 9 cycles
+- `q = 8 = 0b1000`: `bit_length = 4`, `ctz = 3`, `q_bits = 2` → 8 cycles
+
+If the quotient is zero, the unit takes a short path: 5 cycles, or 6 cycles
+when the divisor is 1. This is why `0 / 2` is 5 and `0 / 1` is 6.
+
+### Scalar hardware sketch
+
+The behavior is consistent with a magnitude divider that retires two quotient
+bits per cycle (radix-4 digit selection), with a few cycles of setup and final
+rounding/remainder handling around the recurrence:
+
+- 5 cycles for the zero-quotient early exit,
+- 7 cycles of fixed cost around the recurrence,
+- 1 cycle per two effective quotient bits,
+- 6 cycles instead of 5 when a zero dividend is divided by 1.
+
+For `mod`, the same divider is used. On LA464 the remainder path can stop as
+soon as the remainder becomes zero, which saves the last digit; this shows up
+at the maxima of the unsigned widths (`mod.wu` 22 instead of 23, `mod.du` 38
+instead of 39). LA664 reports the same latency for `div` and `mod`.
+
+### Scalar pseudocode
 
 ```text
-                 div.w   div.wu   div.d   div.du
-LA664            5-22     5-23    5-38     5-39
-LA464            5-22     5-23    5-38     5-39
-LA664 mod.*      5-22     5-23    5-38     5-39
-LA464 mod.*      5-22     5-22    5-38     5-38
-```
-
-A wide quotient with a zero remainder only exists for divisor 1 (`max / 1` and
-`-1 / 1`), so the divide reaches 23 and 39 through that case while the remainder
-never does on LA464. Both cores agree on `mod.w` and `mod.d`, where a 31-bit or
-63-bit quotient is wide enough with a non-zero remainder.
-
-The resulting cycle model is:
-
-```text
-bit_length(q) = number of significant bits in the magnitude q
-ctz(q)        = number of trailing zero bits in q
-
 scalar_divmod_cycles(a, b, op, arch):        # b != 0
     q = trunc(|a| / |b|)
     r = |a| - q * |b|
     if q == 0:
         return 6 if |b| == 1 else 5
-    # the unit retires two quotient bits per cycle and skips trailing
-    # zero pairs of the quotient magnitude
     q_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
     if op == "mod" and arch == LA464 and r == 0:
-        q_bits = max(0, q_bits - 1)          # remainder exits before last digit
+        q_bits = max(0, q_bits - 1)
     return 7 + floor(q_bits / 2)
 ```
 
-### Vector divider
+### Scalar cycle ranges
 
-The vector divider is much wider per quotient bit but has a larger fixed cost,
-which is why its range is *narrower* than the scalar one even though the vector
-instruction divides several times as many bits:
+```text
+                 div/mod LA664   div/mod LA464
+.w signed          5-22            5-22
+.w unsigned        5-23            5-22 (mod), 5-23 (div)
+.d signed          5-38            5-38
+.d unsigned        5-39            5-38 (mod), 5-39 (div)
+```
+
+## Vector divider
+
+The vector divider processes quotient digits across the active lanes. The
+element width `width` is one of 64, 32, 16, or 8, and
 
 ```text
 step = 64 / width
-active = min(number of lanes with nonzero quotient, step)
-span = max(bit_length(|quotient|) - ctz(|quotient|)) over nonzero lanes
-
-latency = 5 + step * 3                                  if all quotients are zero
-latency = 5 + step * 3 + active * (3 + floor(span / 4)) otherwise
 ```
 
-where `width` is the element width in bits and `active` is capped at `step =
-64/width` (the cost stops growing once 64 bits of dividend are active).  With
-all `step` lanes active this reduces to the all-lane form
-`5 + (64/width) * (6 + floor(quotient_bits/4))`, where `quotient_bits` is the
-span from the highest to the lowest set bit of the quotient magnitude
-(trailing zero bits cost nothing).  This reduces to
+is the number of lanes in one saturation group. For each lane, let `q_i` be
+the magnitude quotient. The effective quotient length is the span from the
+highest to the lowest set bit:
 
-| elements | multiplier of `floor(bits/4)` | minimum | maximum (signed / unsigned) |
-| --- | --- | --- | --- |
-| `.d` (64-bit) | 11 + 1 × | 8 | 26 / 27 |
-| `.w` (32-bit) | 17 + 2 × | 11 | 31 / 33 |
-| `.h` (16-bit) | 29 + 4 × | 17 | 41 / 45 |
-| `.b` (8-bit) | 53 + 8 × | 29 | 61 / 69 |
+```text
+span_i = bit_length(q_i) - ctz(q_i)          # 0 when q_i == 0
+```
 
-The minimum is always the zero-dividend case and does not depend on the divisor.
-A full-width quotient always costs 16 cycles of refinement on top of the base,
-whatever the element width, so an 8-bit vector divide is almost three times
-slower than a 64-bit one: `xvdiv.bu` takes 69 cycles against 39 for `div.du`.
+Unlike the scalar unit, the vector unit skips all trailing zero bits, not just
+pairs. The number of complete four-bit quotient digits is
 
-Two more properties show up in the measurements:
+```text
+n = floor(max(span_i over active lanes) / 4)
+```
 
-* the lanes are processed in parallel. LSX and LASX are identical for every
-  element width although LASX carries twice as many lanes, and the low and high
-  128-bit halves are not serialised either:
+The active-lane count is capped at `step`, because once 64 bits of dividend
+are active the remaining lanes are free:
 
-  ```text
-  quotient        LSX vdiv      LASX xvdiv
-  0x7fffffffffffffff  25.93        25.99     (.d)
-  0x7fffffff          30.99        30.98     (.w)
-  0x7fff              40.99        40.93     (.h)
-  0x7f                60.97        60.97     (.b)
-  ```
+```text
+active = min(count(q_i != 0), step)
+```
 
-* only the element width sets the per-bit rate: the divider behaves like one
-  256-bit datapath that retires 16 quotient bits per cycle in aggregate, 4 bits
-  per lane for `.d`, 2 for `.w`, 1 for `.h` and one bit every other cycle for
-  `.b`.
+The resulting latency is
 
-Like the scalar divider, the vector unit divides magnitudes only and skips
-trailing zero digits: `2^40 / 1` (a 41-bit quotient) still measures 11 cycles
-because the 40 trailing zeros cost nothing.
+```text
+if active == 0:
+    latency = 5 + step * 3
+else:
+    latency = 5 + step * 3 + active * (3 + n)
+    if op == "mod":
+        latency += step
+```
 
-LA464 and LA664 agree on every vector integer number: 29-61 for `.b`, 17-41 for
-`.h`, 11-31 for `.w` and 8-26 for `.d`, with `mod` one digit behind (29-69,
-17-45, 11-33 and 8-27), and both cores give LSX and LASX the same range.
+For all `step` lanes active this is the same as
 
-`mod` costs one extra digit, because the remainder needs the last digit that the
-quotient path can discard, which adds 1, 2, 4 or 8 cycles depending on the
-element width: 27/33/45/69 signed and 28/35/49/77 unsigned.
+```text
+latency = 5 + (64 / width) * (6 + floor(span / 4))     # + step for mod
+```
 
-The cycle model including idle lanes is:
+### Vector hardware sketch
+
+The vector unit behaves like a lane-parallel radix-16 (four-bit digit)
+divider with a 64-bit active-lane group:
+
+- each active lane contributes one `(3 + n)` term,
+- the contribution saturates after `step = 64/width` lanes,
+- idle lanes (zero quotient) cost no digit work,
+- `mod` needs one extra four-bit digit for the remainder,
+- LSX and LASX are identical; LASX simply has more lanes in the same
+  saturation group, and the two 128-bit halves are not serialized.
+
+Some concrete consequences:
+
+- `vdiv.bu` with all 8 effective byte lanes active and an 8-bit quotient:
+  `5 + 8*3 + 8*(3 + floor(8/4)) = 69` cycles.
+- `vdiv.bu` with one active byte lane: `29 + (3 + 2) = 34` cycles.
+- `vdiv.d` with quotient `2^40`: `span = 1`, `n = 0`, one active lane:
+  `5 + 1*3 + 1*3 = 11` cycles.
+- `vmod.bu` with all lanes active: `vdiv.bu` worst case 69 plus `step = 8`
+  = 77 cycles.
+
+`mod` adds one digit because the remainder needs the last digit that the
+quotient path can discard — 1, 2, 4, or 8 cycles depending on element width.
+
+LA464 and LA664 use the same vector model and agree on every vector range:
+29-61 for `.b`, 17-41 for `.h`, 11-31 for `.w`, 8-26 for `.d` for `div`;
+the `mod` ranges are one digit higher (29-69, 17-45, 11-33, 8-27).
+
+### Vector pseudocode
 
 ```text
 vector_divmod_cycles(dividends, divisors, width, op):
-    # quotient and remainder are taken lane-wise; width is 64, 32, 16 or 8
     quotients = [trunc(|a| / |b|) for each lane]
-    step = 64 // width                      # lanes in one 64-bit saturation group
+    step = 64 // width
     active = min(count(q != 0 for q in quotients), step)
     if active == 0:
         L = 5 + step * 3
     else:
-        # trailing zero bits of each quotient do not cost digits; only the
-        # span from the highest to the lowest set bit matters
         span = max(bit_length(q) - ctz(q) for q in quotients if q != 0)
         n = floor(span / 4)
         L = 5 + step * 3 + active * (3 + n)
     if op == "mod":
-        L += step * (1 if active else 0)     # one extra digit for the remainder
+        L += step * (1 if active else 0)
     return L
 ```
 
-Idle lanes are therefore explicit in the model: each active lane contributes
-one `(3 + n)` term, up to the `step = 64/width` saturation point.  The `Idle
-lanes` table gives the measured values for maximum-width quotients; for
-`vdiv.du` both one and two active lanes saturate at 27 cycles.
+### Vector cycle ranges
 
-### Idle lanes
+For all lanes active:
 
-A vector divide only pays for the lanes that need work. With divisor 1, which is
-a fixed point for the measured value, and a number of active lanes:
+| element | `step` | min (zero quotient) | `div` signed / unsigned | `mod` signed / unsigned |
+| --- | ---: | ---: | ---: | ---: |
+| `.d` (64-bit) | 1 | 8 | 26 / 27 | 27 / 28 |
+| `.w` (32-bit) | 2 | 11 | 31 / 33 | 33 / 35 |
+| `.h` (16-bit) | 4 | 17 | 41 / 45 | 45 / 49 |
+| `.b` (8-bit) | 8 | 29 | 61 / 69 | 69 / 77 |
+
+For partially active vectors, use the `active` term above. The measured
+maximum-width values are:
 
 ```text
              1 lane   2 lanes  4 lanes  8 lanes  16 lanes
@@ -198,9 +245,3 @@ vdiv.hu        24       31       45       45        —
 vdiv.wu        22       33       33       —         —
 vdiv.du        27       27       —        —         —
 ```
-
-The saving saturates once 64 bits of dividend are active, and the extra lanes
-beyond that are free. A vector whose bytes are only partly non-zero therefore
-measures well below the maximum recorded in the data, which assumes every lane
-is active.
-
