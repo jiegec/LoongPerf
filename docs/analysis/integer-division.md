@@ -77,20 +77,20 @@ when the divisor is 1. This is why `0 / 2` is 5 and `0 / 1` is 6.
 
 ```mermaid
 flowchart LR
-  subgraph INPUT[Operand registers and special detect]
+  subgraph INPUT [Operand registers and special detect]
     R["R: remainder / dividend<br/>64/32-bit magnitude shift register<br/>load abs(a)"]
     D["D: divisor register<br/>abs(b), 64/32 bits"]
     S["sign(a), sign(b)<br/>q == 0, abs(b) == 1<br/>remainder-zero detect"]
   end
 
-  subgraph DP[Radix-4 recurrence datapath]
+  subgraph DP [Radix-4 recurrence datapath]
     ALU["radix-4 subtract / select<br/>R - k*D, k in {0,1,2,3}<br/>2 quotient bits / cycle"]
     RN["R_next align / shift<br/>feedback remainder"]
     Q["Q: quotient register<br/>shift in digit bits 1..0"]
     OMUX["div / mod output MUX<br/>select Q or remainder<br/>result sign fix-up"]
   end
 
-  subgraph CTL[Iteration control / FSM]
+  subgraph CTL [Iteration control / FSM]
     FSM["load floor(q_bits / 2) iterations<br/>q_bits = bit_length(q) - 2*floor(ctz(q)/2)<br/>q == 0 bypass: 5 cycles (6 if abs(b) == 1)<br/>LA464 mod: stop when remainder == 0"]
   end
 
@@ -237,31 +237,46 @@ flowchart TB
   C3 --> MERGE
   MERGE --> OUT["vector result"]
 
-  subgraph CHUNK[Inside one 64-bit chunk - replicated in every chunk]
-    direction LR
-    CR["64-bit chunk register<br/>lane slices"] --> LMX["lane-slot MUX<br/>step = 64 / width<br/>8 / 4 / 2 / 1 slots"]
-    LMX --> R["R: remainder / dividend<br/>lane width"]
-    LMX --> D["D: divisor<br/>lane width"]
-    R --> ALU["radix-16 subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits / cycle"]
-    D --> ALU
-    ALU -->|remainder| RN["R_next align / shift"]
-    RN -->|feedback| R
-    ALU -->|digit bits 3..0| Q["Q: quotient shift"]
-    Q --> OM["chunk output MUX<br/>div / mod + sign"]
-    RN -->|remainder| OM
-    FSM["lane-slot FSM / counter<br/>slot 0 .. step-1 serial<br/>active lane: + 3 + floor(span_i / 4)<br/>span_i = bit_length(q_i) - ctz(q_i)<br/>idle lane: skipped<br/>mod: + one digit when chunk active"] -.-> LMX
+  subgraph CHUNK [Inside one 64-bit chunk - lane slots are serialized]
+    direction TB
+    CR["64-bit chunk register<br/>slot 0, slot 1, ... slot step-1<br/>step = 64/width: 8 / 4 / 2 / 1"]
+    SCHED["serial lane scheduler / slot counter<br/>slot 0 to slot 1 to ... slot step-1<br/>one slot at a time; idle slots skipped"]
+    CR --> SCHED
+
+    subgraph SHARED [Shared divider datapath reused for one active lane at a time]
+      direction LR
+      LMX["lane-slot MUX<br/>select current slot"]
+      R["R: remainder / dividend"]
+      D["D: divisor"]
+      ALU["radix-16 subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits / cycle"]
+      RN["R_next align / shift"]
+      Q["Q: quotient shift"]
+      OM["chunk output MUX<br/>div / mod + sign"]
+      LMX --> R
+      LMX --> D
+      R --> ALU
+      D --> ALU
+      ALU -->|remainder| RN
+      RN -->|feedback| R
+      ALU -->|digit bits 3..0| Q
+      Q --> OM
+      RN -->|remainder| OM
+    end
+
+    SCHED -->|current slot only| LMX
+    FSM["lane-slot FSM / counter<br/>active slot i takes 3 + floor(span_i/4) cycles<br/>then advance; idle slot skipped<br/>mod: + one digit after last active slot"] -.-> SCHED
     FSM -.-> ALU
     FSM -.-> OM
   end
-
 
   classDef reg fill:#ffffff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
   classDef comb fill:#f2f6ff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
   classDef ctrl fill:#f2f8f0,stroke:#52754a,stroke-width:1.5px,color:#172133;
   class CR,R,D,Q,RN,C0,C1,C2,C3 reg;
   class LMX,ALU,OM,SPLIT,MERGE comb;
-  class FSM ctrl;
+  class SCHED,FSM ctrl;
 ```
+
 
 
 The timings are consistent with each 64-bit chunk having one width-configurable
@@ -281,6 +296,12 @@ of an LSX register are not serialized.
 The measurements cannot distinguish one shared configurable 64-bit engine from
 separate specialized engines inside the same chunk, but the behavior is one
 serial lane at a time per 64-bit chunk, not one parallel divider per lane.
+
+Within a 64-bit chunk, one active lane is processed at a time through the same
+divider datapath.  The slot counter holds slot `i`, the lane MUX places that
+lane's dividend/divisor into `R` and `D`, the ALU runs for `3 + floor(span_i/4)`
+cycles, and only then does the slot counter advance to the next active slot;
+idle slots are skipped without running the recurrence.
 
 Some concrete consequences:
 
