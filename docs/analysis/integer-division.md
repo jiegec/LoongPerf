@@ -18,9 +18,11 @@ Vector (LSX `v*` and LASX `xv*` are identical):
   `vmod.du`
 - `xvdiv.*`, `xvmod.*`
 
-## Some measurements
+## Scalar divider
 
-For the scalar divider, with divisor 1:
+### Measurements
+
+The divisor is 1 except where noted:
 
 | operation | cycles |
 | --- | ---: |
@@ -37,24 +39,6 @@ The number of quotient bits matters, not the bit length of the operands.
 `0x10 / 1` and `1 / 1` both take 7 cycles, but `0xf / 1` takes 9. A full
 63-bit quotient takes 38 cycles, while `-2^63 / 1` takes only 8 because most
 of its quotient bits are trailing zeros.
-
-For the vector unit, taking `vdiv.bu` with the maximum 8-bit quotient in every
-active byte:
-
-| active byte lanes | cycles |
-| ---: | ---: |
-| 0 (zero dividend) | 29 |
-| 1 | 34 |
-| 2 | 39 |
-| 4 | 49 |
-| 8 | 69 |
-| 16 | 69 |
-
-`vmod.bu` with all lanes active takes 77 cycles, 8 more than `vdiv.bu`.
-`2^40 / 1` as a 64-bit vector quotient takes only 11 cycles because the
-effective quotient is a single bit.
-
-## Scalar divider
 
 Let
 
@@ -131,6 +115,23 @@ scalar_divmod_cycles(a, b, op, arch):        # b != 0
 
 ## Vector divider
 
+### Measurements
+
+Taking `vdiv.bu` with the maximum 8-bit quotient in every active byte:
+
+| active byte lanes | cycles |
+| ---: | ---: |
+| 0 (zero dividend) | 29 |
+| 1 | 34 |
+| 2 | 39 |
+| 4 | 49 |
+| 8 | 69 |
+| 16 | 69 |
+
+`vmod.bu` with all lanes active takes 77 cycles, 8 more than `vdiv.bu`.
+`2^40 / 1` as a 64-bit vector quotient takes only 11 cycles because the
+effective quotient is a single bit.
+
 The vector divider processes quotient digits across the active lanes. The
 element width `width` is one of 64, 32, 16, or 8, and
 
@@ -143,7 +144,7 @@ the magnitude quotient. The effective quotient length is the span from the
 highest to the lowest set bit:
 
 ```text
-span_i = bit_length(q_i) - ctz(q_i)          # 0 when q_i == 0
+span_i = 0 if q_i == 0 else bit_length(q_i) - ctz(q_i)
 ```
 
 Unlike the scalar unit, the vector unit skips all trailing zero bits, not just
@@ -191,8 +192,8 @@ divider with a 64-bit active-lane group:
 
 Some concrete consequences:
 
-- `vdiv.bu` with all 8 effective byte lanes active and an 8-bit quotient:
-  `5 + 8*3 + 8*(3 + floor(8/4)) = 69` cycles.
+- `vdiv.bu` with the 8-lane saturation group active and an 8-bit quotient:
+  `5 + 8*3 + 8*(3 + floor(8/4)) = 69` cycles (16 active lanes also cost 69).
 - `vdiv.bu` with one active byte lane: `29 + (3 + 2) = 34` cycles.
 - `vdiv.d` with quotient `2^40`: `span = 1`, `n = 0`, one active lane:
   `5 + 1*3 + 1*3 = 11` cycles.
