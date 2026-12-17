@@ -46,9 +46,10 @@ Let
 q = trunc(|dividend| / |divisor|)
 ```
 
-The divider works on magnitudes, so only `|q|` matters. The timing ignores
-trailing zero pairs of `q`: the unit normalizes in 2-bit steps, and the
-quotient bits are consumed two per cycle. Define
+For a nonzero quotient the divider works on magnitudes, so only `|q|` matters;
+a zero quotient has a separate short path that also checks whether the divisor
+is 1. The timing ignores trailing zero pairs of `q`: the unit normalizes in
+2-bit steps, and the quotient bits are consumed two per cycle. Define
 
 ```text
 q_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
