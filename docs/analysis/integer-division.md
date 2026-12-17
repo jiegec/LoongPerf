@@ -224,60 +224,72 @@ latency = 5 + (64 / width) * (6 + floor(span / 4))     # + step for mod
 
 ### Vector hardware sketch
 
+**Overall: parallel 64-bit chunks**
+
 ```mermaid
-flowchart TB
-  V["VJ / VK vector registers<br/>128-bit LSX or 256-bit LASX"] --> SPLIT["64-bit chunk split"]
-  SPLIT --> C0["chunk 0 engine"]
-  SPLIT --> C1["chunk 1 engine"]
-  SPLIT --> C2["chunk 2 engine<br/>LASX only"]
-  SPLIT --> C3["chunk 3 engine<br/>LASX only"]
-  C0 --> MERGE["output merge<br/>latency = max(L_chunk)"]
+flowchart LR
+  V["VJ / VK vector registers<br/>128-bit LSX or 256-bit LASX"] --> SPLIT["split into 64-bit chunks"]
+  subgraph PAR [Parallel 64-bit chunks]
+    direction TB
+    C0["chunk 0 engine<br/>L0"]
+    C1["chunk 1 engine<br/>L1"]
+    C2["chunk 2 engine<br/>L2, LASX only"]
+    C3["chunk 3 engine<br/>L3, LASX only"]
+  end
+  SPLIT --> C0
+  SPLIT --> C1
+  SPLIT --> C2
+  SPLIT --> C3
+  C0 --> MERGE["output merge<br/>latency = max(L0, L1, L2, L3)"]
   C1 --> MERGE
   C2 --> MERGE
   C3 --> MERGE
   MERGE --> OUT["vector result"]
 
-  subgraph CHUNK [Inside one 64-bit chunk - lane slots are serialized]
-    direction TB
-    CR["64-bit chunk register<br/>slot 0, slot 1, ... slot step-1<br/>step = 64/width: 8 / 4 / 2 / 1"]
-    SCHED["serial lane scheduler / slot counter<br/>slot 0 to slot 1 to ... slot step-1<br/>one slot at a time; idle slots skipped"]
-    CR --> SCHED
+  classDef reg fill:#ffffff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  classDef comb fill:#f2f6ff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  class C0,C1,C2,C3 reg;
+  class SPLIT,MERGE comb;
+```
 
-    subgraph SHARED [Shared divider datapath reused for one active lane at a time]
-      direction LR
-      LMX["lane-slot MUX<br/>select current slot"]
-      R["R: remainder / dividend"]
-      D["D: divisor"]
-      ALU["radix-16 subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits / cycle"]
-      RN["R_next align / shift"]
-      Q["Q: quotient shift"]
-      OM["chunk output MUX<br/>div / mod + sign"]
-      LMX --> R
-      LMX --> D
-      R --> ALU
-      D --> ALU
-      ALU -->|remainder| RN
-      RN -->|feedback| R
-      ALU -->|digit bits 3..0| Q
-      Q --> OM
-      RN -->|remainder| OM
-    end
+**Inside one 64-bit chunk: serialized lane slots**
 
-    SCHED -->|current slot only| LMX
-    FSM["lane-slot FSM / counter<br/>active slot i takes 3 + floor(span_i/4) cycles<br/>then advance; idle slot skipped<br/>mod: + one digit after last active slot"] -.-> SCHED
-    FSM -.-> ALU
-    FSM -.-> OM
+```mermaid
+flowchart TB
+  CR["64-bit chunk register<br/>slot 0, slot 1, ... slot step-1<br/>step = 64/width: 8 / 4 / 2 / 1"] --> SCHED["serial lane scheduler / slot counter<br/>slot 0 to slot 1 to ... slot step-1<br/>one slot at a time; idle slots skipped"]
+
+  subgraph SHARED [Shared divider datapath reused for one active lane at a time]
+    direction LR
+    LMX["lane-slot MUX<br/>select current slot"]
+    R["R: remainder / dividend"]
+    D["D: divisor"]
+    ALU["radix-16 subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits / cycle"]
+    RN["R_next align / shift"]
+    Q["Q: quotient shift"]
+    OM["chunk output MUX<br/>div / mod + sign"]
+    LMX --> R
+    LMX --> D
+    R --> ALU
+    D --> ALU
+    ALU -->|remainder| RN
+    RN -->|feedback| R
+    ALU -->|digit bits 3..0| Q
+    Q --> OM
+    RN -->|remainder| OM
   end
+
+  SCHED -->|current slot only| LMX
+  FSM["lane-slot FSM / counter<br/>active slot i takes 3 + floor(span_i/4) cycles<br/>then advance; idle slot skipped<br/>mod: + one digit after last active slot"] -.-> SCHED
+  FSM -.-> ALU
+  FSM -.-> OM
 
   classDef reg fill:#ffffff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
   classDef comb fill:#f2f6ff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
   classDef ctrl fill:#f2f8f0,stroke:#52754a,stroke-width:1.5px,color:#172133;
-  class CR,R,D,Q,RN,C0,C1,C2,C3 reg;
-  class LMX,ALU,OM,SPLIT,MERGE comb;
+  class CR,R,D,Q,RN reg;
+  class LMX,ALU,OM comb;
   class SCHED,FSM ctrl;
 ```
-
-
 
 The timings are consistent with each 64-bit chunk having one width-configurable
 lane-serial divider engine: a radix-16 (four-bit digit) divider that processes
