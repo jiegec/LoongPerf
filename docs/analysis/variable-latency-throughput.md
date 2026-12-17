@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Throughput of the variable-latency units
 
 The divider and the transcendental units accept a new operation before the

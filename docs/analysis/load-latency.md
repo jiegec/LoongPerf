@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Load latency
 
 Loads have a fixed latency, with a single exception.

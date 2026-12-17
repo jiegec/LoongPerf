@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Summary
 
 | instruction | range (cycles) | long-path cost |

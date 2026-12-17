@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Integer division and remainder
 
 Every integer divide and remainder instruction has a data-dependent latency, and

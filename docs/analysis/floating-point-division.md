@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Floating-point division, square root and reciprocal
 
 The floating-point divide, square root, reciprocal-square-root and reciprocal

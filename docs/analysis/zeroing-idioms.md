@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 # Zeroing idioms
 
 LA664 recognizes the XOR zeroing idiom at rename time.  For `xor`, `vxor.v`
