@@ -67,6 +67,38 @@ two chunks still takes 13 (`max(13,13)`).  The same checks hold for
 for exact+zero, `15 + 15 - 5 = 25` for both exact).  For double precision,
 `vfdiv.d` with one or both 64-bit chunks active is 10 cycles in both cases.
 
+**Vector chunk organization (shared by all four vector units)**
+
+```mermaid
+flowchart LR
+  V["vector operand register<br/>LSX 128-bit or LASX 256-bit"] --> S["split into 64-bit chunks"]
+  subgraph CH [parallel 64-bit chunks]
+    direction TB
+    C0["chunk 0 datapath"]
+    C1["chunk 1 datapath"]
+    C2["chunk 2 datapath<br/>LASX only"]
+    C3["chunk 3 datapath<br/>LASX only"]
+  end
+  S --> C0
+  S --> C1
+  S --> C2
+  S --> C3
+  C0 --> M["result merge<br/>instruction latency = max over chunks"]
+  C1 --> M
+  C2 --> M
+  C3 --> M
+  M --> OUT["vector result"]
+
+  subgraph INSIDE [Inside one 64-bit chunk]
+    direction LR
+    L["lane slots<br/>double: one 64-bit lane<br/>single: two 32-bit lanes"]
+    D["double lane path<br/>L_chunk = L_lane"]
+    G["single lane pair<br/>serial through shared datapath<br/>L_chunk = L_a + L_b - 5"]
+    L --> D
+    L --> G
+  end
+```
+
 The `cases` arrays in the JSON are reproducible sample points, not exhaustive
 classifications.  The main recipes used to provoke the measured classes are:
 
@@ -124,6 +156,23 @@ inexact cases in the JSON are the endpoints of this ladder, not its only
 possible values.
 
 ### Hardware sketch
+
+```mermaid
+flowchart LR
+  X["normalize dividend and divisor<br/>mantissa / exponent / sign"] --> DET["special detect<br/>0, Inf, NaN, overflow, underflow, subnormal"]
+  DET --> R["R: remainder register"]
+  B["divisor mantissa register"] --> ALU["radix-16 trial subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits per cycle"]
+  R --> ALU
+  ALU -->|remainder| RF["R_next align / shift"]
+  RF -->|feedback| R
+  ALU -->|digit bits 3..0| Q["Q: quotient shift register"]
+  ALU -->|remainder zero| STOP["exact termination controller"]
+  STOP -.->|stops recurrence| ALU
+  Q --> RND["round / normalize / sign fix-up"]
+  RF -->|remainder| RND
+  DET -->|special exit| OUT["result"]
+  RND --> OUT
+```
 
 The timings are consistent with a radix-16 digit-recurrence divider that
 produces four quotient bits per cycle:
@@ -208,6 +257,22 @@ matches `2*scalar - 5` (15-25 cycles on those exact roots, 39 maximum inexact).
 
 ### Hardware sketch
 
+```mermaid
+flowchart LR
+  X["normalize radicand<br/>mantissa / exponent / sign"] --> DET["special detect<br/>0, Inf, NaN, subnormal"]
+  DET --> R["R: radicand / remainder register"]
+  R --> ALU["radix-4 root digit recurrence<br/>two digit times per 4-bit root digit"]
+  ALU -->|remainder| RF["R_next align / shift"]
+  RF -->|feedback| R
+  ALU -->|root digit bits| Q["Q: root shift register"]
+  ALU -->|remainder zero| STOP["exact-root termination controller"]
+  STOP -.->|stops recurrence| ALU
+  Q --> RND["round / normalize / sign fix-up"]
+  RF -->|remainder| RND
+  DET -->|special exit| OUT["result"]
+  RND --> OUT
+```
+
 `fsqrt` uses two digit times per complete 4-bit root digit, so its fixed cost
 is 10 cycles and its inexact path is `10 + 2*D`:
 
@@ -284,6 +349,27 @@ values; vector single matches `2*scalar - 5` (37-47 cycles on those near-square
 inputs, 49 for the one-ulp class, and 61 maximum inexact).
 
 ### Hardware sketch
+
+```mermaid
+flowchart LR
+  X["normalize operand x<br/>mantissa / exponent / sign"] --> CLS["classifier / FSM<br/>power-of-four, near-square, one ulp above pow2, general"]
+  CLS --> R["R: radicand / remainder register"]
+  R --> ALU["radix-16 recurrence<br/>three digit times per 4-bit digit"]
+  ALU -->|remainder| RF["R_next align / shift"]
+  RF -->|feedback| R
+  ALU -->|digit bits 3..0| Q["Q: result shift register"]
+  CLS -->|exact power of four| E["exact path"]
+  CLS -->|near-square| N["near-square ladder<br/>15 + D + root digit cost"]
+  CLS -->|one ulp above pow2| U["early class<br/>15 + 2*D"]
+  CLS -->|general inexact| G["full inexact<br/>15 + 3*D"]
+  Q --> MUX["path select / round"]
+  RF -->|remainder| MUX
+  E --> MUX
+  N --> MUX
+  U --> MUX
+  G --> MUX
+  MUX --> OUT["result"]
+```
 
 `frsqrt` uses three digit times per complete 4-bit digit, so its long path is
 `15 + 3*D`:
@@ -364,6 +450,25 @@ tiny-inexact single-precision case (15 cycles scalar, 25 vector single) is a
 separate early-result path, not a partial digit ladder.
 
 ### Hardware sketch
+
+```mermaid
+flowchart LR
+  X["normalize operand x<br/>mantissa / exponent / sign"] --> DET["special detect and classification<br/>0, Inf, NaN, subnormal, power of two"]
+  ONE["constant dividend mantissa<br/>1.0"] --> ALU["radix-16 reciprocal recurrence<br/>4 quotient bits per cycle"]
+  R["R: remainder register"] --> ALU
+  ALU -->|remainder| RF["R_next align / shift"]
+  RF -->|feedback| R
+  ALU -->|digit bits 3..0| Q["Q: quotient shift register"]
+  DET -->|power of two| EX["exact path<br/>10 cycles"]
+  DET -->|other inexact| IN["full inexact path<br/>10 + D cycles"]
+  DET -->|tiny single result| TINY["early tiny-result path"]
+  Q --> MUX["path select / round / sign fix-up"]
+  RF -->|remainder| MUX
+  EX --> MUX
+  IN --> MUX
+  TINY --> MUX
+  MUX --> OUT["result"]
+```
 
 `frecip` has one input operand and the same one-digit-time maximum as division,
 but its exactness condition is much narrower:

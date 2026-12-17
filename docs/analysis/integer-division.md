@@ -359,12 +359,15 @@ vector_divmod_cycles(dividends, divisors, width, op, vector_bits):
 
 For all lanes active:
 
-| element | `step` | min (zero quotient) | `div` signed / unsigned | `mod` signed / unsigned |
-| --- | ---: | ---: | ---: | ---: |
-| `.d` (64-bit) | 1 | 8 | 26 / 27 | 27 / 28 |
-| `.w` (32-bit) | 2 | 11 | 31 / 33 | 33 / 35 |
-| `.h` (16-bit) | 4 | 17 | 41 / 45 | 45 / 49 |
-| `.b` (8-bit) | 8 | 29 | 61 / 69 | 69 / 77 |
+| element | `step` | `div` signed | `div` unsigned | `mod` signed | `mod` unsigned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `.d` (64-bit) | 1 | 8-26 | 8-27 | 8-27 | 8-28 |
+| `.w` (32-bit) | 2 | 11-31 | 11-33 | 11-33 | 11-35 |
+| `.h` (16-bit) | 4 | 17-41 | 17-45 | 17-45 | 17-49 |
+| `.b` (8-bit) | 8 | 29-61 | 29-69 | 29-69 | 29-77 |
+
+The lower endpoint is the zero-quotient path (`5 + step*3`); the upper endpoint
+is the full-width quotient in every active lane.
 
 For partially active vectors, only the busiest 64-bit chunk matters.  The
 measured maximum-width values for contiguous active lanes are:
