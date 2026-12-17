@@ -76,7 +76,7 @@ when the divisor is 1. This is why `0 / 2` is 5 and `0 / 1` is 6.
 ### Scalar hardware sketch
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph INPUT [Operand registers and special detect]
     R["R: remainder / dividend<br/>64/32-bit magnitude shift register<br/>load abs(a)"]
     D["D: divisor register<br/>abs(b), 64/32 bits"]
