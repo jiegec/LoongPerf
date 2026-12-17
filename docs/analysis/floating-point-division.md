@@ -36,14 +36,36 @@ is_exact_representable(z)            # z is exactly a finite value of this forma
 is_next_above_power_of_two(x)        # normalized fraction is one ulp: 1 + 2^-M
 result_overflows_or_underflows(z)
 
-vector_latency(L, precision):
-    if precision == single: return 2*L - 5
-    return L                         # vector double matches scalar double
+vector_latency(lane_L, precision, vector_bits):
+    chunks = vector_bits / 64            # 2 for LSX, 4 for LASX
+    if precision == double:
+        # one 64-bit lane per chunk; chunks run in parallel
+        return max(lane_L)               # also equals scalar L for equal lanes
+    # two 32-bit lanes per 64-bit chunk, serialized with 5 shared cycles
+    return max(lane_L[2*g] + lane_L[2*g+1] - 5 for g in range(chunks))
 ```
 
-LSX and LASX have the same latency; the number of vector lanes does not matter.
-For single precision, every measured scalar class and intermediate ladder value
-obeys `vector = 2*scalar - 5`.  Vector double matches scalar double.
+The vector units follow the same 64-bit-chunk pattern as the integer divider:
+LSX has two 64-bit chunks and LASX has four, and the chunks run in parallel.
+Inside a 64-bit chunk:
+
+- a double-precision lane occupies the whole chunk, so the chunk latency is that
+  lane's scalar latency;
+- a single-precision chunk contains two 32-bit lanes which are serialized
+  through the same divider datapath, sharing 5 cycles of setup/rounding:
+  `L_chunk = L(lane_a) + L(lane_b) - 5`.
+
+Zero/special lanes are not skipped; each single lane still contributes its own
+scalar latency (8 cycles for the `0/Inf/NaN` class, 11 for `frsqrt`), which is
+why two zero single lanes take `8 + 8 - 5 = 11` cycles.
+
+This also describes mixed-lane operands, not just uniform ones.  On LA664:
+`vfdiv.s` with one exact lane and one zero lane takes `10 + 8 - 5 = 13` cycles;
+two exact lanes take `10 + 10 - 5 = 15`; putting one exact lane in each of the
+two chunks still takes 13 (`max(13,13)`).  The same checks hold for
+`vfsqrt.s`/`vfrecip.s` (`13` and `15`) and `vfrsqrt.s` (`15 + 11 - 5 = 21`
+for exact+zero, `15 + 15 - 5 = 25` for both exact).  For double precision,
+`vfdiv.d` with one or both 64-bit chunks active is 10 cycles in both cases.
 
 The `cases` arrays in the JSON are reproducible sample points, not exhaustive
 classifications.  The main recipes used to provoke the measured classes are:
@@ -141,9 +163,10 @@ fdiv_cycles(x, y, precision):
     return L
 ```
 
-For scalar instructions use this `L` directly.  For vector instructions apply
-`vector_latency(L, precision)`: vector double returns `L`, vector single
-returns `2*L - 5`.
+For scalar instructions use this `L` directly.  For a vector instruction compute
+`L` per lane and apply the shared chunk rule: double takes the per-chunk lane
+latency (the max over lanes); single serializes the two lanes in each 64-bit
+chunk as `L_a + L_b - 5`, then takes the max over chunks.
 
 ### Cycle ranges
 
@@ -216,7 +239,7 @@ fsqrt_cycles(x, precision):
     return L
 ```
 
-Apply `vector_latency(L, precision)` for the vector forms.
+For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
 
 ### Cycle ranges
 
@@ -298,7 +321,7 @@ frsqrt_cycles(x, precision):
     return L
 ```
 
-Apply `vector_latency(L, precision)` for the vector forms.
+For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
 
 ### Cycle ranges
 
@@ -373,7 +396,7 @@ frecip_cycles(x, precision):
     return L
 ```
 
-Apply `vector_latency(L, precision)` for the vector forms.
+For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
 
 ### Cycle ranges
 
