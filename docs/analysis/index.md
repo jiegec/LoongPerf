@@ -12,10 +12,9 @@ idiom (see [Zeroing idioms](zeroing-idioms.md)).
 
 ## Sections
 
-- [Integer division and remainder](integer-division.md) — Scalar and vector div/mod ladders, idle-lane behavior, and cycle pseudocode.
-- [Floating-point division, square root and reciprocal](floating-point-division.md) — Digit ladders, special classes, and per-unit cycle pseudocode.
+- [Integer division and remainder](integer-division.md) — Scalar and vector div/mod latency ladders, throughput/overlap, idle-lane behavior, and cycle pseudocode.
+- [Floating-point division, square root and reciprocal](floating-point-division.md) — Digit ladders, per-unit scalar/vector throughput and overlap, special classes, and cycle pseudocode.
 - [Load latency](load-latency.md) — Scalar and vector load latencies and the LA664 forwarding exception.
-- [Throughput of the variable-latency units](variable-latency-throughput.md) — Initiation intervals of the divider and transcendental units.
 - [Zeroing idioms](zeroing-idioms.md) — XOR zeroing idiom and the move-elimination / ones-idiom checks.
 - [Summary](summary.md) — Compact ranges and long-path costs across the models.
 - [LA664 versus LA464](la664-vs-la464.md) — Insn-by-insn throughput and latency differences between the two cores.

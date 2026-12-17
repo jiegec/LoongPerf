@@ -23,7 +23,6 @@ nav:
       - Integer division and remainder: analysis/integer-division.md
       - Floating-point division, square root and reciprocal: analysis/floating-point-division.md
       - Load latency: analysis/load-latency.md
-      - Throughput of the variable-latency units: analysis/variable-latency-throughput.md
       - Zeroing idioms: analysis/zeroing-idioms.md
       - LA664 versus LA464: analysis/la664-vs-la464.md
       - Summary: analysis/summary.md

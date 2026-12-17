@@ -23,6 +23,35 @@ Vector (LSX and LASX behave the same for the same precision):
 The approximate instructions `frecipe.*` and `frsqrte.*` are fixed 5-cycle
 operations and are not part of this variable-latency model.
 
+## Throughput model
+
+Throughput is measured with eight independent instructions and reported as CPI,
+which here is the initiation interval (II), not the latency.  The independent
+lanes keep enough work in flight to expose the initiation interval rather than
+the dependency-chain latency.  The three throughput classes are the zero/special
+input, the short exact input (`1.0/1.0`, `sqrt(1.0)`, `rsqrt(1.0)`, `1/1.0`),
+and the slowest class (usually a subnormal operand).
+
+Comparing II with latency shows what overlaps:
+
+- scalar FP units have II about one quarter to one fifth of latency
+  (for example `fdiv.s` slow 17 cycles but II 3.75; `fdiv.d` 24 vs 5.5;
+  `fsqrt.d` 37 vs 8.75), so roughly 4-5 scalar operations can be in flight.
+  Front-end classification, normalize/pack, digit-recurrence stages and final
+  rounding are separate stages; the digit recurrence still limits II in
+  proportion to the operands' digit count.
+- vector FP units have II about one half to one third of latency
+  (`vfdiv.s` 29 vs 13.5; `vfdiv.d` 24 vs 11; `vfsqrt.d` 37 vs 17.5;
+  `vfrsqrt.d` 55 vs 26.5), so about two vector operations overlap.  The
+  64-bit chunks are parallel, while the per-chunk single/double recurrence
+  (and the serialized pair of single-precision lanes) remains the throughput
+  limiter.
+
+Thus the non-overlappable part is the digit-recurrence/lane-serial engine that
+determines II; setup, classification, unpack/pack and final rounding/sign
+handling can overlap work from another instruction.  A completely serial unit
+would have II equal to latency.
+
 ## Shared notation and recipes
 
 ```text
@@ -207,6 +236,19 @@ fdiv_cycles(x, y, precision):
 The minimum is the `0`/`Inf`/`NaN` input class; the maximum is the inexact
 class with a subnormal operand.
 
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `fdiv.s` | 1.5 | 2 | 3.75 |
+| `fdiv.d` | 1.5 | 2 | 5.5 |
+
+The II is roughly a quarter/fifth of latency (8/1.5, 10/2, 24/5.5), so several
+scalar FP divides overlap.  LA464 has the same latency classes but longer
+initiation intervals: 4.5/5.5/9 for `fdiv.s` and 4.5/5.5/12.5 for `fdiv.d`,
+about three times slower.  The digit recurrence still sets the operand-
+dependent II; only setup and rounding are fully hidden.
+
 ### Vector
 
 #### Measurements
@@ -248,6 +290,19 @@ vfdiv_latency(lane_x, lane_y, precision, vector_bits=128):
 | --- | ---: | --- |
 | `vfdiv.d`, `xvfdiv.d` | 8-24 | same as scalar double |
 | `vfdiv.s`, `xvfdiv.s` | 11-29 | `2*scalar - 5` |
+
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `vfdiv.s`, `xvfdiv.s` | 4.5 | 6.5 | 13.5 |
+| `vfdiv.d`, `xvfdiv.d` | 3 | 4 | 11 |
+
+The II is about 2-2.5x smaller than latency (`vfdiv.s` 29/13.5, `vfdiv.d`
+24/11), so about two vector divides overlap.  LA464 is closer on the vector
+form (`vfdiv.d` 4.5/5.5/12.5 against 3/4/11) because it divides several lanes
+per pass instead of widening the scalar datapath.  The chunks are parallel, but
+each chunk's lane-serial recurrence remains the serialized resource.
 
 ## Square root
 
@@ -317,6 +372,18 @@ The exact-root ladder spans 10-23 (`fsqrt.d`) or 10-15 (`fsqrt.s`) cycles for
 the representable exact squares tested; the maximum is the inexact result with
 a subnormal operand.
 
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `fsqrt.s` | 1.5 | 2 | 5.25 |
+| `fsqrt.d` | 1.5 | 2 | 8.75 |
+
+Here too II is about one quarter/fifth of latency (`fsqrt.d` 37/8.75,
+`fsqrt.s` 23/5.25), so roughly 4-5 independent square roots overlap.  The
+radix-4 root recurrence still scales the II with the exact/inexact class;
+setup/classification and final rounding overlap the next operation.
+
 ### Vector
 
 #### Measurements
@@ -354,6 +421,18 @@ vfsqrt_latency(lane_x, precision, vector_bits=128):
 | --- | ---: | --- |
 | `vfsqrt.d`, `xvfsqrt.d` | 8-37 | same as scalar double |
 | `vfsqrt.s`, `xvfsqrt.s` | 11-41 | `2*scalar - 5` |
+
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `vfsqrt.s`, `xvfsqrt.s` | 4.5 | 6.5 | 19.5 |
+| `vfsqrt.d`, `xvfsqrt.d` | 3 | 4 | 17.5 |
+
+The II is about half the latency (`vfsqrt.d` 37/17.5, `vfsqrt.s` 41/19.5), so
+about two vector square roots overlap.  Chunk parallelism helps the latency,
+but each chunk's root recurrence and serialized single-lane pair are the
+throughput-limiting serial work.
 
 ## Reciprocal square root
 
@@ -435,6 +514,18 @@ The exact class is 15 cycles; the near-square and one-ulp classes fill 28-41
 (`frsqrt.d`) or 21-26 (`frsqrt.s`); the maximum is the inexact result with a
 subnormal operand.
 
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `frsqrt.s` | 2.25 | 3.25 | 8 |
+| `frsqrt.d` | 2.25 | 3.25 | 13.25 |
+
+The II is about a quarter/fifth of latency (`frsqrt.d` 55/13.25, `frsqrt.s`
+34/8), so several independent operations overlap.  The near-square and one-ulp
+classes still change the digit recurrence time and hence II; classification
+and final path selection/rounding are overlapped stages.
+
 ### Vector
 
 #### Measurements
@@ -473,6 +564,17 @@ vfrsqrt_latency(lane_x, precision, vector_bits=128):
 | --- | ---: | --- |
 | `vfrsqrt.d`, `xvfrsqrt.d` | 11-55 | same as scalar double |
 | `vfrsqrt.s`, `xvfrsqrt.s` | 17-63 | `2*scalar - 5` |
+
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `vfrsqrt.s`, `xvfrsqrt.s` | 7.5 | 11.5 | 30.5 |
+| `vfrsqrt.d`, `xvfrsqrt.d` | 4.5 | 6.5 | 26.5 |
+
+The II is about half the latency (`vfrsqrt.d` 55/26.5, `vfrsqrt.s` 63/30.5), so
+about two vector operations overlap.  The per-chunk three-digit-time recurrence
+is the serialized throughput limit; classification and rounding overlap.
 
 ## Reciprocal
 
@@ -548,6 +650,18 @@ frecip_cycles(x, precision):
 The minimum is the `0`/`Inf`/`NaN` input class; the maximum is the inexact
 class with a subnormal operand.
 
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `frecip.s` | 1.5 | 2 | 3.75 |
+| `frecip.d` | 1.5 | 2 | 5.5 |
+
+`frecip` shares the divider initiation intervals with `fdiv`: II is about
+one quarter/fifth of latency, so several independent reciprocals overlap.  The
+power-of-two exact path bypasses digit recurrence work and shortens both
+latency and II; all other inputs pay the full recurrence time.
+
 ### Vector
 
 #### Measurements
@@ -586,3 +700,17 @@ vfrecip_latency(lane_x, precision, vector_bits=128):
 
 The minimum is the `0`/`Inf`/`NaN` input class; the maximum is the inexact
 class with a subnormal operand.
+
+#### Throughput
+
+| instruction | zero operand | short/exact | slow/subnormal |
+| --- | ---: | ---: | ---: |
+| `vfrecip.s`, `xvfrecip.s` | 4.5 | 6.5 | 13.5 |
+| `vfrecip.d`, `xvfrecip.d` | 3 | 4 | 11 |
+
+`vfrecip` shares the divider initiation intervals with `vfdiv`: II is about
+half the latency, so about two vector operations overlap.  The chunk-parallel
+structure does not remove the per-chunk lane-serial recurrence bottleneck;
+classification, path selection and rounding overlap as in the other vector
+units.
+

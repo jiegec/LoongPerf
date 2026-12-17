@@ -18,6 +18,18 @@ Vector (LSX `v*` and LASX `xv*` are identical):
   `vmod.du`
 - `xvdiv.*`, `xvmod.*`
 
+## Throughput model
+
+Throughput is measured with eight independent instructions and reported as CPI;
+for these units that is the **initiation interval (II)**, how many cycles
+separate two operations.  It is not the latency.  An operation that is still in
+the divider can overlap the setup, classification, rounding, or the next
+instruction's work whenever the measured II is smaller than the latency.
+
+For integer divide/remainder the scalar unit has no zero-operand shortcut, so
+only two throughput classes are recorded.  The vector unit also has a zero
+quotient class, and all rows below separate `div` / `mod`.
+
 ## Scalar divider
 
 ### Measurements
@@ -155,6 +167,23 @@ scalar_divmod_cycles(a, b, op, arch):        # b != 0
 .d signed          5-38            5-38
 .d unsigned        5-39            5-38 (mod), 5-39 (div)
 ```
+
+### Throughput
+
+| instruction | short quotient | widest quotient |
+| --- | ---: | ---: |
+| `div.w`, `mod.w` | 3.5 | 12 |
+| `div.wu`, `mod.wu` | 3.5 | 12.5 |
+| `div.d`, `mod.d` | 3.5 | 20 |
+| `div.du`, `mod.du` | 3.5 | 20.5 |
+
+The II is about half the dependent-chain latency: 3.5 against 7 cycles for a
+one-digit quotient, and 20 against 38 for a full 64-bit signed quotient.  Thus
+about two scalar divide operations can be in flight.  The quotient recurrence
+is still the serialized resource — II grows with quotient width — while the
+front-end and final rounding/sign handling do not occupy the recurrence for the
+whole latency.  LA464 and LA664 have the same scalar integer initiation
+intervals.
 
 ## Vector divider
 
@@ -383,3 +412,26 @@ vdiv.du        27       27       —        —         —
 
 If the active lanes are spread across chunks, use the per-chunk maximum rather
 than the total count: one active byte in each LSX chunk still gives 34 cycles.
+
+### Throughput
+
+| instruction (`div` / `mod`) | zero quotient | short quotient | widest quotient |
+| --- | ---: | ---: | ---: |
+| `vdiv.b` / `vmod.b` | 13.5 | 25.5 / 29.5 | 29.5 / 33.5 |
+| `vdiv.bu` / `vmod.bu` | 13.5 | 25.5 / 29.5 | 33.5 / 37.5 |
+| `vdiv.h` / `vmod.h` | 7.5 | 13.5 / 15.5 | 19.5 / 21.5 |
+| `vdiv.hu` / `vmod.hu` | 7.5 | 13.5 / 15.5 | 21.5 / 23.5 |
+| `vdiv.w` / `vmod.w` | 4.5 | 7.5 / 8.5 | 14.5 / 15.5 |
+| `vdiv.wu` / `vmod.wu` | 4.5 | 7.5 / 8.5 | 15.5 / 16.5 |
+| `vdiv.d` / `vmod.d` | 3 | 4.5 / 5 | 12 / 12.5 |
+| `vdiv.du` / `vmod.du` | 3 | 4.5 / 5 | 12.5 / 13 |
+
+The vector II is also roughly half the latency (for example `vdiv.bu` zero
+quotient 13.5 against 29 cycles, widest quotient 33.5 against 69; `vdiv.d`
+zero 3 against 8, widest 12 against 26), so about two vector divide operations
+can be in flight.  The 64-bit chunks execute in parallel, but each chunk's
+lane-serial recurrence is the throughput bottleneck: II grows with the number
+of active lanes and quotient digits.  Setup/classification and result
+merging/rounding can overlap another instruction, while the lane recurrence
+cannot be shared by two active operations at once.
+
