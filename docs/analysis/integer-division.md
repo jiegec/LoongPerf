@@ -117,7 +117,8 @@ scalar_divmod_cycles(a, b, op, arch):        # b != 0
 
 ### Measurements
 
-Taking `vdiv.bu` with the maximum 8-bit quotient in every active byte:
+Taking `vdiv.bu` with the maximum 8-bit quotient in contiguous active bytes
+(all within one 64-bit group until 8 lanes, then both LSX groups):
 
 | active byte lanes | cycles |
 | ---: | ---: |
@@ -132,47 +133,48 @@ Taking `vdiv.bu` with the maximum 8-bit quotient in every active byte:
 `2^40 / 1` as a 64-bit vector quotient takes only 11 cycles because the
 effective quotient is a single bit.
 
-The vector divider processes quotient digits across the active lanes. The
-element width `width` is one of 64, 32, 16, or 8, and
+Lanes in different 64-bit chunks are independent: putting one active byte in
+each chunk (`lanes 0 and 8` of an LSX vector) still takes 34 cycles, the same
+as one active byte; two active bytes in each chunk take 39 cycles, the same as
+two active bytes in one chunk.  Within one 64-bit chunk the active lanes add
+up serially, and mixed quotient lengths add individually: byte lanes with
+quotients 255 and 1 take 37 cycles (`29 + 5 + 3`), while two 255-byte lanes
+take 39 (`29 + 5 + 5`).
+
+The vector divider processes each 64-bit chunk independently.  Let
 
 ```text
-step = 64 / width
+step  = 64 / width             # lane slots in one 64-bit chunk
+chunks = vector_bits / 64      # 2 for LSX 128-bit, 4 for LASX 256-bit
 ```
 
-is the number of lanes in one saturation group. For each lane, let `q_i` be
-the magnitude quotient. The effective quotient length is the span from the
-highest to the lowest set bit:
+For each lane, let `q_i` be the magnitude quotient.  Unlike the scalar unit,
+the vector unit skips all trailing zero bits, so the effective quotient length
+is
 
 ```text
 span_i = 0 if q_i == 0 else bit_length(q_i) - ctz(q_i)
+n_i    = floor(span_i / 4)     # complete four-bit quotient digits for that lane
 ```
 
-Unlike the scalar unit, the vector unit skips all trailing zero bits, not just
-pairs. The number of complete four-bit quotient digits is
+Within one 64-bit chunk:
 
 ```text
-n = floor(max(span_i over active lanes) / 4)
+L_chunk = 5 + step * 3
+for each active lane i in the chunk (q_i != 0):
+    L_chunk += 3 + n_i
+if op == "mod" and the chunk has any active lane:
+    L_chunk += step            # one extra digit for the remainder
 ```
 
-The active-lane count is capped at `step`, because once 64 bits of dividend
-are active the remaining lanes are free:
+The chunks run in parallel, so the instruction latency is the maximum over
+the chunks:
 
 ```text
-active = min(count(q_i != 0), step)
+latency = max(L_chunk for each 64-bit chunk)
 ```
 
-The resulting latency is
-
-```text
-if active == 0:
-    latency = 5 + step * 3
-else:
-    latency = 5 + step * 3 + active * (3 + n)
-    if op == "mod":
-        latency += step
-```
-
-For all `step` lanes active this is the same as
+For all `step` lanes in a chunk active with the same span this reduces to
 
 ```text
 latency = 5 + (64 / width) * (6 + floor(span / 4))     # + step for mod
@@ -180,28 +182,37 @@ latency = 5 + (64 / width) * (6 + floor(span / 4))     # + step for mod
 
 ### Vector hardware sketch
 
-The vector unit behaves like a lane-parallel radix-16 (four-bit digit)
-divider with a 64-bit active-lane group:
+The timings are consistent with each 64-bit chunk having one width-configurable
+lane-serial divider engine: a radix-16 (four-bit digit) divider that processes
+its `64/width` lane slots serially.  LSX has two such chunks in parallel and
+LASX has four; chunks do not wait for each other, and the two 128-bit halves
+of an LSX register are not serialized.
 
-- each active lane contributes one `(3 + n)` term,
-- the contribution saturates after `step = 64/width` lanes,
-- idle lanes (zero quotient) cost no digit work,
-- `mod` needs one extra four-bit digit for the remainder,
-- LSX and LASX are identical; LASX simply has more lanes in the same
-  saturation group, and the two 128-bit halves are not serialized.
+- Each active lane in a chunk contributes `3 + n_i` cycles.
+- Idle lanes (zero quotient) add no digit work, only the fixed
+  `3`-cycle-per-slot part in the base `5 + step*3`.
+- The per-lane contribution saturates naturally because one chunk has only
+  `step = 64/width` slots; adding active lanes in other chunks does not
+  increase the maximum chunk cost.
+- `mod` needs one extra four-bit digit in each chunk with an active lane.
+
+The measurements cannot distinguish one shared configurable 64-bit engine from
+separate specialized engines inside the same chunk, but the behavior is one
+serial lane at a time per 64-bit chunk, not one parallel divider per lane.
 
 Some concrete consequences:
 
-- `vdiv.bu` with the 8-lane saturation group active and an 8-bit quotient:
-  `5 + 8*3 + 8*(3 + floor(8/4)) = 69` cycles (16 active lanes also cost 69).
-- `vdiv.bu` with one active byte lane: `29 + (3 + 2) = 34` cycles.
-- `vdiv.d` with quotient `2^40`: `span = 1`, `n = 0`, one active lane:
-  `5 + 1*3 + 1*3 = 11` cycles.
-- `vmod.bu` with all lanes active: `vdiv.bu` worst case 69 plus `step = 8`
+- `vdiv.bu`, 8 active bytes in one chunk, each quotient 255:
+  `29 + 8*(3 + 2) = 69` cycles.
+- `vdiv.bu`, one active byte: `29 + (3 + 2) = 34` cycles.
+- `vdiv.d`, quotient `2^40`: `span = 1`, `n = 0`, one active slot in a chunk:
+  `8 + 3 = 11` cycles.
+- `vmod.bu`, all lanes active: `vdiv.bu` worst case 69 plus `step = 8`
   = 77 cycles.
 
 `mod` adds one digit because the remainder needs the last digit that the
-quotient path can discard — 1, 2, 4, or 8 cycles depending on element width.
+quotient path can discard — 1, 2, 4, or 8 cycles per active chunk depending on
+element width.
 
 LA464 and LA664 use the same vector model and agree on every vector range:
 29-61 for `.b`, 17-41 for `.h`, 11-31 for `.w`, 8-26 for `.d` for `div`;
@@ -210,19 +221,23 @@ the `mod` ranges are one digit higher (29-69, 17-45, 11-33, 8-27).
 ### Vector pseudocode
 
 ```text
-vector_divmod_cycles(dividends, divisors, width, op):
-    quotients = [trunc(|a| / |b|) for each lane]
+vector_divmod_cycles(dividends, divisors, width, op, vector_bits):
     step = 64 // width
-    active = min(count(q != 0 for q in quotients), step)
-    if active == 0:
+    chunks = vector_bits // 64
+    latency = 0
+    for chunk in 0 .. chunks-1:
         L = 5 + step * 3
-    else:
-        span = max(bit_length(q) - ctz(q) for q in quotients if q != 0)
-        n = floor(span / 4)
-        L = 5 + step * 3 + active * (3 + n)
-    if op == "mod":
-        L += step * (1 if active else 0)
-    return L
+        active = false
+        for lane i in chunk*step .. (chunk+1)*step-1:
+            q = trunc(|dividend_i| / |divisor_i|)
+            if q != 0:
+                active = true
+                span = bit_length(q) - ctz(q)
+                L += 3 + floor(span / 4)
+        if op == "mod" and active:
+            L += step
+        latency = max(latency, L)
+    return latency
 ```
 
 ### Vector cycle ranges
@@ -236,8 +251,8 @@ For all lanes active:
 | `.h` (16-bit) | 4 | 17 | 41 / 45 | 45 / 49 |
 | `.b` (8-bit) | 8 | 29 | 61 / 69 | 69 / 77 |
 
-For partially active vectors, use the `active` term above. The measured
-maximum-width values are:
+For partially active vectors, only the busiest 64-bit chunk matters.  The
+measured maximum-width values for contiguous active lanes are:
 
 ```text
              1 lane   2 lanes  4 lanes  8 lanes  16 lanes
@@ -246,3 +261,6 @@ vdiv.hu        24       31       45       45        —
 vdiv.wu        22       33       33       —         —
 vdiv.du        27       27       —        —         —
 ```
+
+If the active lanes are spread across chunks, use the per-chunk maximum rather
+than the total count: one active byte in each LSX chunk still gives 34 cycles.
