@@ -14,7 +14,7 @@ schema/instruction.schema.json   schema for the merged instruction object
 docs/data/common/<insn>.json     shared instruction metadata and operands
 docs/data/<uarch>/<insn>.json    per-uarch measurement fragment
 docs/methodology.md              how to measure, and the traps
-docs/analysis.md                 the resulting latency models
+docs/analysis/index.md           resulting latency models (one page per section)
 tools/data_model.py              merges common metadata with a uarch fragment
 tools/validate_data.py           schema + semantic validator (must pass)
 tools/build_site.py              generates the per-instruction pages from the JSON
@@ -343,7 +343,7 @@ without a timeout.
    `notes`. Only touch measurement fields when re-measuring.
 3. Latency: for a variable-latency instruction pick a fixed-point, oscillation
    or calibrated reset chain (see `docs/methodology.md`) and split the result
-   into `cases` (see `docs/analysis.md` for the models). Otherwise one chain per
+   into `cases` (see `docs/analysis/` for the models). Otherwise one chain per
    source operand, `--method slope --unroll 1000
    --unroll2 4000`, three runs, and a second closure to confirm.
 4. Throughput: 8 disjoint lanes, `--method slope --unroll 250 --unroll2 1000`,

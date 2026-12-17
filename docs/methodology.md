@@ -316,7 +316,7 @@ meaningful from the cycle counter.
 Some instructions take a different number of cycles depending on their
 operands: integer divides and remainders, and the floating-point divide, square
 root, reciprocal and reciprocal square root units. The models that come out of
-these measurements are on the [Analysis](analysis.md) page, which compares LA464
+these measurements are on the [Analysis](analysis/index.md) section, which compares LA464
 and LA664; this section is only about how to measure such an instruction.
 
 The goal is always to isolate a single latency class. A chain whose operand
