@@ -104,13 +104,20 @@ which is why its range is *narrower* than the scalar one even though the vector
 instruction divides several times as many bits:
 
 ```text
-latency = 5 + (64 / width) * (6 + floor(quotient_bits / 4))
+step = 64 / width
+active = min(number of lanes with nonzero quotient, step)
+span = max(bit_length(|quotient|) - ctz(|quotient|)) over nonzero lanes
+
+latency = 5 + step * 3                                  if all quotients are zero
+latency = 5 + step * 3 + active * (3 + floor(span / 4)) otherwise
 ```
 
-where `quotient_bits` is the span from the highest to the lowest set bit of the
-quotient magnitude (trailing zero bits cost nothing).  For a nonzero quotient
-this is the formula below; a zero quotient uses the shorter
-`5 + (64/width)*3` path.  `width` is the element width in bits. This reduces to
+where `width` is the element width in bits and `active` is capped at `step =
+64/width` (the cost stops growing once 64 bits of dividend are active).  With
+all `step` lanes active this reduces to the all-lane form
+`5 + (64/width) * (6 + floor(quotient_bits/4))`, where `quotient_bits` is the
+span from the highest to the lowest set bit of the quotient magnitude
+(trailing zero bits cost nothing).  This reduces to
 
 | elements | multiplier of `floor(bits/4)` | minimum | maximum (signed / unsigned) |
 | --- | --- | --- | --- |
@@ -155,28 +162,31 @@ LA464 and LA664 agree on every vector integer number: 29-61 for `.b`, 17-41 for
 quotient path can discard, which adds 1, 2, 4 or 8 cycles depending on the
 element width: 27/33/45/69 signed and 28/35/49/77 unsigned.
 
-The all-active-lane cycle model is:
+The cycle model including idle lanes is:
 
 ```text
 vector_divmod_cycles(dividends, divisors, width, op):
     # quotient and remainder are taken lane-wise; width is 64, 32, 16 or 8
     quotients = [trunc(|a| / |b|) for each lane]
-    if all(q == 0 for q in quotients):
-        return 5 + (64 // width) * 3
-    # trailing zero bits of each quotient do not cost digits; only the span
-    # from the highest to the lowest set bit matters
-    span = max(bit_length(q) - ctz(q) for q in quotients if q != 0)
-    step = 64 // width
-    L = 5 + step * (6 + floor(span / 4))
+    step = 64 // width                      # lanes in one 64-bit saturation group
+    active = min(count(q != 0 for q in quotients), step)
+    if active == 0:
+        L = 5 + step * 3
+    else:
+        # trailing zero bits of each quotient do not cost digits; only the
+        # span from the highest to the lowest set bit matters
+        span = max(bit_length(q) - ctz(q) for q in quotients if q != 0)
+        n = floor(span / 4)
+        L = 5 + step * 3 + active * (3 + n)
     if op == "mod":
-        L += step                            # one extra digit for the remainder
+        L += step * (1 if active else 0)     # one extra digit for the remainder
     return L
 ```
 
-This is the worst case with all vector lanes active and non-zero.  When some
-lanes are idle, the measured latency is lower and saturates once 64 bits of
-dividend are active; the `Idle lanes` table below gives those partial-active
-measurements.
+Idle lanes are therefore explicit in the model: each active lane contributes
+one `(3 + n)` term, up to the `step = 64/width` saturation point.  The `Idle
+lanes` table gives the measured values for maximum-width quotients; for
+`vdiv.du` both one and two active lanes saturate at 27 cycles.
 
 ### Idle lanes
 
@@ -188,7 +198,7 @@ a fixed point for the measured value, and a number of active lanes:
 vdiv.bu        34       39       49       69        69
 vdiv.hu        24       31       45       45        —
 vdiv.wu        22       33       33       —         —
-vdiv.du        27       26       —        —         —
+vdiv.du        27       27       —        —         —
 ```
 
 The saving saturates once 64 bits of dividend are active, and the extra lanes
