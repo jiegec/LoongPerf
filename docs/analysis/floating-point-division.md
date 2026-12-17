@@ -57,6 +57,7 @@ would have II equal to latency.
 ```text
 M = 52 for double, 23 for single
 D = ceil(M / 4)                      # maximum 4-bit digits: 13 double, 6 single
+E_min_subnormal = -1074 double, -149 single
 
 last_frac_bit(z)                     # least-significant 1 of normalized fraction; 0 for power of two
 is_subnormal(x)                      # exponent field is zero, fraction != 0
@@ -64,6 +65,13 @@ is_special(x)                        # 0, Inf, NaN (and invalid input for sqrt/r
 is_exact_representable(z)            # z is exactly a finite value of this format
 is_next_above_power_of_two(x)        # normalized fraction is one ulp: 1 + 2^-M
 result_overflows_or_underflows(z)
+
+inexact_digits(result, precision):
+    if is_subnormal(result):
+        # subnormal result has fewer fraction bits before the minimum exponent
+        avail = floor(log2(result)) - E_min_subnormal(precision)
+        return max(0, ceil((avail - 1) / 4))
+    return D
 ```
 
 ### Vector chunk organization
@@ -140,7 +148,7 @@ classifications.  The main operand recipes are:
 | exact, subnormal operand | `maxsub/maxsub`, `sqrt(2^-1024)`, `1/2^-1023` |
 | inexact | divisor chain started at `3.0`, `sqrt(2.0)`, `rsqrt(2.0)`, `1/3.0` |
 | inexact, subnormal operand | `1.0/maxsub`, `sqrt(maxsub)`, `rsqrt(maxsub)`, `1/maxsub` |
-| tiny inexact result (single) | `1.0/max` |
+| tiny inexact result (subnormal result, both precisions) | `1.0/max`; `2^-k / max` walks the reduced-digit ladder |
 | one ulp above a power of two (`rsqrt`) | `1+2^-52` double, `1+2^-23` single |
 
 Three effects shift the digit counts:
@@ -148,8 +156,14 @@ Three effects shift the digit counts:
 - a `0`, `Inf` or `NaN` input short-circuits the unit;
 - a quotient or root that overflows to `Inf` or underflows to zero is detected
   early and is cheaper than a normal inexact result;
-- a subnormal operand costs one extra digit time, while a tiny inexact
-  **result** in single precision saves one cycle instead.
+- a subnormal operand costs one extra digit time, while a tiny **subnormal
+  inexact result** needs fewer quotient digits in both precisions: the available
+  fraction bits are `floor(log2(result)) - E_min_subnormal`, giving
+  `max(0, ceil((avail - 1) / 4))` digits.  Single `1.0/max` uses 5 digits
+  (15 cycles) instead of the full 6 (16); double `1.0/max` still needs 13
+  digits (23), while `2^-1/max` uses 12 (22), `2^-10/max` uses 10 (20), and
+  so on.  `fsqrt`/`frsqrt` cannot produce a nonzero subnormal result from a
+  finite input, so this ladder only appears in division and reciprocal.
 
 ## Division
 
@@ -173,6 +187,12 @@ fdiv.d: 10 10 11 11 11 12 13 14 15 16 17 18 19 20 21 22 23
 which is `10 + max(0, ceil((k-2)/4))`: one cycle per additional 4-bit quotient
 digit.  `fdiv.s` has the same staircase over 10-16 cycles.  The exact and
 inexact entries in the tables above are the endpoints of this ladder.
+
+A subnormal inexact result has fewer available fraction bits and shortens the
+ladder in both precisions.  For `fdiv.d`, `2^-k / max` gives
+`23, 22, 22, 21, 20, 18, 15, 13, 11, 10` cycles for
+k = 0, 1, 2, 5, 10, 20, 30, 40, 45, 49; for `fdiv.s`, `1/max` gives 15
+instead of the full inexact 16.
 
 #### Hardware sketch
 
@@ -200,10 +220,11 @@ remainder becomes zero, an overflow/underflow early detector (9 cycles in the
 normal case), and a one-digit penalty for a subnormal input.
 
 The divider works on normalized mantissas.  A terminating quotient stops when
-the remainder becomes zero; an inexact quotient runs all `D` digits.  The exact
-cases listed above use powers of two as fixed points; intermediate `k` values
-are reached by dividing `1+2^-k` by 1.0 (or alternating division by `2.0` and
-`0.5`).
+the remainder becomes zero; an inexact normal result runs all `D` digits, while
+an inexact subnormal result stops once the remaining bits are below the smallest
+subnormal exponent.  The exact cases listed above use powers of two as fixed
+points; intermediate `k` values are reached by dividing `1+2^-k` by 1.0 (or
+alternating division by `2.0` and `0.5`).
 
 #### Pseudocode
 
@@ -217,11 +238,8 @@ fdiv_cycles(x, y, precision):
         k = last_frac_bit(x / y)
         digits = max(0, ceil((k - 2) / 4))
     else:
-        digits = D
+        digits = inexact_digits(x / y, precision)
     L = 10 + digits
-    if precision == single and not is_exact_representable(x / y)
-       and is_subnormal(x / y):
-        L -= 1                                  # tiny inexact result
     if is_subnormal(x) or is_subnormal(y):
         L += 1
     return L
@@ -589,11 +607,14 @@ frecip.s            8       10          11             15          16          1
 frecip.d            8       10          11             —           23          24
 ```
 
-No intermediate digit ladder was observed.  A finite binary reciprocal
+No intermediate terminating ladder was observed.  A finite binary reciprocal
 requires a power-of-two input: the exact path is 10 cycles for both scalar
-precisions, and all other tested inputs take the full inexact path (23/16
-scalar double/single).  The tiny-inexact single-precision case (15 cycles) is a
-separate early-result path.
+precisions.  All other normal inexact inputs take the full path (23/16 scalar
+double/single).  The `frecip.s` tiny-inexact 15-cycle case is the
+subnormal-result digit reduction: `1/max` gives a subnormal result with 21
+available fraction bits (5 digits, 15 cycles).  The double `1/max` result has
+50 available fraction bits, still 13 digits (23 cycles), and because `1/max`
+is already the smallest finite reciprocal, double has no further tiny ladder.
 
 #### Hardware sketch
 
@@ -607,7 +628,7 @@ flowchart LR
   ALU -->|digit bits 3..0| Q["Q: quotient shift register"]
   DET -->|power of two| EX["exact path<br/>10 cycles"]
   DET -->|other inexact| IN["full inexact path<br/>10 + D cycles"]
-  DET -->|tiny single result| TINY["early tiny-result path"]
+  DET -->|subnormal inexact result| TINY["reduced-digit result path"]
   Q --> MUX["path select / round / sign fix-up"]
   RF -->|remainder| MUX
   EX --> MUX
@@ -618,11 +639,12 @@ flowchart LR
 
 `frecip` has one input operand and the same one-digit-time maximum as division,
 but exactness is narrow: only a power-of-two input terminates immediately at 10
-cycles.  A subnormal power-of-two input adds one digit time (11 cycles).  Every
-non-power-of-two input runs the full `10 + D` inexact path; the tiny inexact
-single-precision result is detected one cycle early.  Unlike `fdiv`, there are
-no intermediate terminating results between the power-of-two exact point and
-the full inexact path.
+cycles.  A subnormal power-of-two input adds one digit time (11 cycles).  A
+normal inexact result runs the full `10 + D` path; an inexact subnormal result
+uses the same reduced `inexact_digits` count as division.  Thus `frecip.s`
+`1/max` drops to 15 cycles while `frecip.d` `1/max` remains 23.  Unlike `fdiv`,
+there are no intermediate terminating results between the power-of-two exact
+point and the full inexact path.
 
 #### Pseudocode
 
@@ -633,9 +655,7 @@ frecip_cycles(x, precision):
     if is_exact_representable(1 / x):           # finite reciprocal => power of two
         L = 10
     else:
-        L = 10 + D                              # full inexact path
-        if precision == single and is_subnormal(1 / x):
-            L -= 1                              # tiny inexact result
+        L = 10 + inexact_digits(1 / x, precision)
     if is_subnormal(x):
         L += 1
     return L
