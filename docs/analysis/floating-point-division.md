@@ -35,15 +35,9 @@ is_special(x)                        # 0, Inf, NaN (and invalid input for sqrt/r
 is_exact_representable(z)            # z is exactly a finite value of this format
 is_next_above_power_of_two(x)        # normalized fraction is one ulp: 1 + 2^-M
 result_overflows_or_underflows(z)
-
-vector_latency(lane_L, precision, vector_bits):
-    chunks = vector_bits / 64            # 2 for LSX, 4 for LASX
-    if precision == double:
-        # one 64-bit lane per chunk; chunks run in parallel
-        return max(lane_L)               # also equals scalar L for equal lanes
-    # two 32-bit lanes per 64-bit chunk, serialized with 5 shared cycles
-    return max(lane_L[2*g] + lane_L[2*g+1] - 5 for g in range(chunks))
 ```
+
+### Vector chunk organization
 
 The vector units follow the same 64-bit-chunk pattern as the integer divider:
 LSX has two 64-bit chunks and LASX has four, and the chunks run in parallel.
@@ -55,19 +49,24 @@ Inside a 64-bit chunk:
   through the same divider datapath, sharing 5 cycles of setup/rounding:
   `L_chunk = L(lane_a) + L(lane_b) - 5`.
 
+The instruction latency is the maximum over all 64-bit chunks:
+
+```text
+vector_chunk_latency(lane_L, precision, vector_bits):
+    chunks = vector_bits / 64            # 2 for LSX, 4 for LASX
+    if precision == double:
+        return max(lane_L)               # one 64-bit lane per chunk
+    # two 32-bit lanes per 64-bit chunk, serialized with 5 shared cycles
+    return max(lane_L[2*g] + lane_L[2*g+1] - 5 for g in range(chunks))
+```
+
 Zero/special lanes are not skipped; each single lane still contributes its own
 scalar latency (8 cycles for the `0/Inf/NaN` class, 11 for `frsqrt`), which is
-why two zero single lanes take `8 + 8 - 5 = 11` cycles.
-
-This also describes mixed-lane operands, not just uniform ones.  On LA664:
-`vfdiv.s` with one exact lane and one zero lane takes `10 + 8 - 5 = 13` cycles;
-two exact lanes take `10 + 10 - 5 = 15`; putting one exact lane in each of the
-two chunks still takes 13 (`max(13,13)`).  The same checks hold for
-`vfsqrt.s`/`vfrecip.s` (`13` and `15`) and `vfrsqrt.s` (`15 + 11 - 5 = 21`
-for exact+zero, `15 + 15 - 5 = 25` for both exact).  For double precision,
-`vfdiv.d` with one or both 64-bit chunks active is 10 cycles in both cases.
-
-**Vector chunk organization (shared by all four vector units)**
+why two zero single lanes take `8 + 8 - 5 = 11` cycles.  Mixed lanes follow the
+same rule: `vfdiv.s` with one exact lane (10) and one zero lane (8) takes 13;
+two exact lanes take 15; putting one exact lane in each of the two chunks still
+takes 13.  The same checks hold for `vfsqrt.s`/`vfrecip.s` (13 and 15) and
+`vfrsqrt.s` (21 and 25).
 
 ```mermaid
 flowchart LR
@@ -99,14 +98,16 @@ flowchart LR
   end
 ```
 
+### Measurement recipes and common effects
+
 The `cases` arrays in the JSON are reproducible sample points, not exhaustive
-classifications.  The main recipes used to provoke the measured classes are:
+classifications.  Main recipes:
 
 | class | recipe |
 | --- | --- |
-| `0`, `Inf`, `NaN` input | dividend or input `0`, divisor `1.0`; a fixed point |
-| overflow or underflow | dividend `max`, divisor `minnorm`; needs the reset helper |
-| exact | `1.0/1.0`, `sqrt(1.0)`, `rsqrt(1.0)`, `1/1.0`; all fixed points |
+| `0`, `Inf`, `NaN` input | dividend or input `0`, divisor `1.0`; fixed point |
+| overflow or underflow | dividend `max`, divisor `minnorm`; needs reset helper |
+| exact | `1.0/1.0`, `sqrt(1.0)`, `rsqrt(1.0)`, `1/1.0`; fixed points |
 | exact, subnormal operand | `maxsub/maxsub`, `sqrt(2^-1024)`, `1/2^-1023` |
 | inexact | divisor chain started at `3.0`, `sqrt(2.0)`, `rsqrt(2.0)`, `1/3.0` |
 | inexact, subnormal operand | `1.0/maxsub`, `sqrt(maxsub)`, `rsqrt(maxsub)`, `1/maxsub` |
@@ -123,9 +124,9 @@ Three effects shift the digit counts:
 
 ## Division
 
-### Measurements
+### Scalar
 
-Scalar:
+#### Measurements
 
 ```text
                 0/Inf/NaN  ovf/unf  exact  exact+subnormal  inexact  inexact+subnormal
@@ -133,29 +134,18 @@ fdiv.s              8        9       10          11           16          17
 fdiv.d              8        9       10          11           23          24
 ```
 
-Vector:
-
-```text
-                        0/Inf/NaN  ovf/unf  exact  exact+subnormal  inexact  inexact+subnormal
-vfdiv.d, xvfdiv.d           8        9       10          11           23          24
-vfdiv.s, xvfdiv.s          11       13       15          17           27          29
-```
-
-For a terminating quotient `1 + 2^-k` the scalar double latency is
+For a terminating quotient `1 + 2^-k` the double latency is
 
 ```text
 k:       1  2  3  4  6  8 12 16 20 24 28 32 36 40 44 48 52
 fdiv.d: 10 10 11 11 11 12 13 14 15 16 17 18 19 20 21 22 23
 ```
 
-which is `10 + max(0, ceil((k-2)/4))`: one cycle per additional 4-bit
-quotient digit.  `fdiv.s` has the same staircase over 10-16 cycles.  The
-vector double forms match the scalar double values; the vector single forms
-follow `2*scalar - 5` over the same ladder (15-27 cycles).  The exact and
-inexact cases in the JSON are the endpoints of this ladder, not its only
-possible values.
+which is `10 + max(0, ceil((k-2)/4))`: one cycle per additional 4-bit quotient
+digit.  `fdiv.s` has the same staircase over 10-16 cycles.  The exact and
+inexact cases in JSON are the endpoints of this ladder.
 
-### Hardware sketch
+#### Hardware sketch
 
 ```mermaid
 flowchart LR
@@ -174,23 +164,18 @@ flowchart LR
   RND --> OUT
 ```
 
-The timings are consistent with a radix-16 digit-recurrence divider that
-produces four quotient bits per cycle:
+The timings are consistent with a radix-16 digit-recurrence divider producing
+four quotient bits per cycle: 10 cycles of fixed/setup and final rounding work,
+one cycle per complete 4-bit quotient digit, early termination when the
+remainder becomes zero, an overflow/underflow early detector (9 cycles in the
+normal case), and a one-digit penalty for a subnormal input.
 
-- 10 cycles of fixed/setup and final rounding work around the recurrence,
-- one cycle per complete 4-bit quotient digit,
-- an early exit when the remainder becomes zero, giving the terminating ladder,
-- an overflow/underflow early detector (9 cycles in the normal case),
-- a one-digit penalty when an input is subnormal,
-- a separate single-precision vector pass that takes `2*scalar - 5` cycles.
+The divider works on normalized mantissas.  A terminating quotient stops when
+the remainder becomes zero; an inexact quotient runs all `D` digits.  The exact
+classes in JSON use powers of two as fixed points; intermediate `k` values are
+reached by dividing `1+2^-k` by 1.0 (or alternating division by `2.0` and `0.5`).
 
-The divider works on normalized mantissas.  A quotient that terminates after
-`k` fractional bits stops when the remainder is zero; an inexact quotient runs
-all `D` digits.  The exact classes in the JSON use simple powers of two as
-fixed points; intermediate `k` values are reached by dividing `1+2^-k` by 1.0
-(or by alternating division by `2.0` and `0.5`).
-
-### Pseudocode
+#### Pseudocode
 
 ```text
 fdiv_cycles(x, y, precision):
@@ -212,28 +197,63 @@ fdiv_cycles(x, y, precision):
     return L
 ```
 
-For scalar instructions use this `L` directly.  For a vector instruction compute
-`L` per lane and apply the shared chunk rule: double takes the per-chunk lane
-latency (the max over lanes); single serializes the two lanes in each 64-bit
-chunk as `L_a + L_b - 5`, then takes the max over chunks.
-
-### Cycle ranges
+#### Cycle ranges
 
 | instruction | range (cycles) | long path |
 | --- | ---: | --- |
 | `fdiv.s` | 8-17 | `10 + D`, `D = 6` |
 | `fdiv.d` | 8-24 | `10 + D`, `D = 13` |
-| `vfdiv.d`, `xvfdiv.d` | 8-24 | same as scalar double |
-| `vfdiv.s`, `xvfdiv.s` | 11-29 | `2*scalar - 5` |
 
 The minimum is the `0`/`Inf`/`NaN` input class; the maximum is the inexact
 class with a subnormal operand.
 
+### Vector
+
+#### Measurements
+
+```text
+                        0/Inf/NaN  ovf/unf  exact  exact+subnormal  inexact  inexact+subnormal
+vfdiv.d, xvfdiv.d           8        9       10          11           23          24
+vfdiv.s, xvfdiv.s          11       13       15          17           27          29
+```
+
+The vector double forms match scalar double.  The vector single forms follow
+the shared chunk rule: with two lanes in a chunk of scalar latencies `L_a` and
+`L_b`, `L_chunk = L_a + L_b - 5`; for equal lanes this is `2*scalar - 5`, so
+exact is 15 and inexact is 27.  The terminating quotient ladder carries over
+the same way (vector single 15-27 cycles).
+
+#### Hardware sketch
+
+The vector unit uses the shared 64-bit chunk organization above: two parallel
+chunks in LSX, four in LASX.  A double lane occupies one complete chunk and
+reuses the scalar radix-16 recurrence directly.  A single-precision chunk runs
+two 32-bit lanes through the same single divider datapath serially, sharing 5
+cycles of setup/rounding; the instruction latency is the maximum over chunks.
+A zero/special lane still takes its scalar special path, and overflow/underflow,
+remainder-zero termination and subnormal penalties apply per lane before the
+chunk is formed.
+
+#### Pseudocode
+
+```text
+vfdiv_latency(lane_x, lane_y, precision, vector_bits=128):
+    lane_L = [fdiv_cycles(x, y, precision) for x, y in zip(lane_x, lane_y)]
+    return vector_chunk_latency(lane_L, precision, vector_bits)
+```
+
+#### Cycle ranges
+
+| instruction | range (cycles) | long path |
+| --- | ---: | --- |
+| `vfdiv.d`, `xvfdiv.d` | 8-24 | same as scalar double |
+| `vfdiv.s`, `xvfdiv.s` | 11-29 | `2*scalar - 5` |
+
 ## Square root
 
-### Measurements
+### Scalar
 
-Scalar:
+#### Measurements
 
 ```text
                 0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
@@ -241,21 +261,11 @@ fsqrt.s             8       10          11           22          23
 fsqrt.d             8       10          11           36          37
 ```
 
-Vector:
+For an exact root `(1+2^-k)^2`, whose square root is `1+2^-k`, the exact-root
+ladder spans 10-23 cycles for `fsqrt.d` (k = 1..26; inexact maximum 36) and
+10-15 cycles for `fsqrt.s` (k = 1..11; inexact maximum 22).
 
-```text
-                        0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
-vfsqrt.d, xvfsqrt.d         8       10          11           36          37
-vfsqrt.s, xvfsqrt.s        11       15          17           39          41
-```
-
-For an exact root `(1+2^-k)^2`, whose square root is `1+2^-k`, the latency
-walks the exact-root ladder: `fsqrt.d` measured 10-23 cycles for k = 1..26
-(inexact maximum 36), and `fsqrt.s` measured 10-15 cycles for k = 1..11
-(inexact maximum 22).  Vector double matches the scalar values; vector single
-matches `2*scalar - 5` (15-25 cycles on those exact roots, 39 maximum inexact).
-
-### Hardware sketch
+#### Hardware sketch
 
 ```mermaid
 flowchart LR
@@ -273,21 +283,13 @@ flowchart LR
   RND --> OUT
 ```
 
-`fsqrt` uses two digit times per complete 4-bit root digit, so its fixed cost
-is 10 cycles and its inexact path is `10 + 2*D`:
+`fsqrt` uses two digit times per complete 4-bit root digit: 10 cycles fixed,
+and an inexact path of `10 + 2*D`.  Exact binary squares terminate when the root
+remainder reaches zero; there is no overflow class, and a subnormal input adds
+one digit time.  The fixed-point exact sample is `sqrt(1.0)`; intermediate
+ladder inputs are `(1+2^-k)^2`.
 
-- exact binary squares terminate when the root remainder reaches zero,
-- there is no overflow class because a square root cannot overflow,
-- a subnormal input adds one digit time,
-- scalar double and vector double have the same path,
-- the single-precision vector form follows the same `2*scalar - 5` rule as
-  division.
-
-The recorded fixed-point exact sample is `sqrt(1.0)`.  The intermediate ladder
-is reached with inputs `(1+2^-k)^2`; the root itself is `1+2^-k`, so the root
-terminates after `k` fractional bits.
-
-### Pseudocode
+#### Pseudocode
 
 ```text
 fsqrt_cycles(x, precision):
@@ -304,26 +306,60 @@ fsqrt_cycles(x, precision):
     return L
 ```
 
-For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
-
-### Cycle ranges
+#### Cycle ranges
 
 | instruction | range (cycles) | long path |
 | --- | ---: | --- |
 | `fsqrt.s` | 8-23 | `10 + 2*D`, `D = 6` |
 | `fsqrt.d` | 8-37 | `10 + 2*D`, `D = 13` |
-| `vfsqrt.d`, `xvfsqrt.d` | 8-37 | same as scalar double |
-| `vfsqrt.s`, `xvfsqrt.s` | 11-41 | `2*scalar - 5` |
 
-The exact-root ladder spans 10-23 cycles (`fsqrt.d`) or 10-15 (`fsqrt.s`) for
+The exact-root ladder spans 10-23 (`fsqrt.d`) or 10-15 (`fsqrt.s`) cycles for
 the representable exact squares tested; the maximum is the inexact result with
 a subnormal operand.
 
+### Vector
+
+#### Measurements
+
+```text
+                        0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
+vfsqrt.d, xvfsqrt.d         8       10          11           36          37
+vfsqrt.s, xvfsqrt.s        11       15          17           39          41
+```
+
+Vector double matches scalar double.  Vector single uses the chunk rule:
+two single lanes in a chunk take `L_a + L_b - 5`; equal lanes reduce to
+`2*scalar - 5` (exact 15, inexact 39).
+
+#### Hardware sketch
+
+The shared 64-bit chunk organization applies directly.  Each double chunk
+reuses the scalar square-root recurrence.  Each single chunk runs its two
+32-bit lanes serially through the same datapath with 5 shared setup/rounding
+cycles; completion is the maximum over chunks.  Exact-root remainder-zero
+termination and subnormal penalties apply per lane before the chunk latency is
+formed.
+
+#### Pseudocode
+
+```text
+vfsqrt_latency(lane_x, precision, vector_bits=128):
+    lane_L = [fsqrt_cycles(x, precision) for x in lane_x]
+    return vector_chunk_latency(lane_L, precision, vector_bits)
+```
+
+#### Cycle ranges
+
+| instruction | range (cycles) | long path |
+| --- | ---: | --- |
+| `vfsqrt.d`, `xvfsqrt.d` | 8-37 | same as scalar double |
+| `vfsqrt.s`, `xvfsqrt.s` | 11-41 | `2*scalar - 5` |
+
 ## Reciprocal square root
 
-### Measurements
+### Scalar
 
-Scalar:
+#### Measurements
 
 ```text
                 0/Inf/NaN  exact  exact+subnormal  one ulp above  inexact  inexact+subnormal
@@ -331,24 +367,12 @@ frsqrt.s            11      15          16               27            33       
 frsqrt.d            11      15          16               41            54          55
 ```
 
-Vector:
-
-```text
-                        0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
-vfrsqrt.d, xvfrsqrt.d       11      15          16           54          55
-vfrsqrt.s, xvfrsqrt.s       17      25          27           61          63
-vfrsqrt.s intermediate class (one ulp above a power of two): 49
-```
-
-`frsqrt` has intermediate values even for inexact results.  On an input
-`(1+2^-k)^2`, where `sqrt(x)` is `1+2^-k` but `1/sqrt(x)` is inexact,
+On `(1+2^-k)^2`, where `sqrt(x)` is `1+2^-k` but `1/sqrt(x)` is inexact,
 `frsqrt.d` measured 28-41 cycles for k = 1..26 and `frsqrt.s` 21-26 cycles for
 k = 1..11.  The separate one-ulp-above-power-of-two input (`1+2^-52` double,
-`1+2^-23` single) gives 41/27 cycles.  Vector double matches the scalar
-values; vector single matches `2*scalar - 5` (37-47 cycles on those near-square
-inputs, 49 for the one-ulp class, and 61 maximum inexact).
+`1+2^-23` single) gives 41/27 cycles.
 
-### Hardware sketch
+#### Hardware sketch
 
 ```mermaid
 flowchart LR
@@ -371,22 +395,15 @@ flowchart LR
   MUX --> OUT["result"]
 ```
 
-`frsqrt` uses three digit times per complete 4-bit digit, so its long path is
-`15 + 3*D`:
+`frsqrt` uses three digit times per complete 4-bit digit, long path `15 + 3*D`.
+Exact results occur for powers of four (base 15 cycles).  An input whose square
+root terminates but whose reciprocal is inexact forms the near-square ladder
+(`15 + D` plus the root's digit cost); one ulp above a power of two is a
+separate early class (`15 + 2*D`); all other inexact inputs take the full path.
+A subnormal input adds one digit time.  This intermediate behaviour is present
+even when the final result is inexact, unlike `fdiv` and `fsqrt`.
 
-- exact results occur for powers of four, with 15 cycles base,
-- an input whose square root terminates but whose reciprocal is inexact forms
-  the near-square ladder (`15 + D` plus the root's digit cost),
-- one ulp above a power of two is a distinct early class (`15 + 2*D`),
-- any other inexact input takes the full `15 + 3*D` path,
-- a subnormal input adds one digit time; scalar double and vector double match,
-  and vector single uses `2*scalar - 5`.
-
-This is visibly different from `fdiv` and `fsqrt`: the unit's intermediate
-ladder is present even when the final reciprocal square root is inexact, so it
-cannot be modeled as only an exact/inexact pair.
-
-### Pseudocode
+#### Pseudocode
 
 ```text
 frsqrt_cycles(x, precision):
@@ -407,26 +424,61 @@ frsqrt_cycles(x, precision):
     return L
 ```
 
-For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
-
-### Cycle ranges
+#### Cycle ranges
 
 | instruction | range (cycles) | long path |
 | --- | ---: | --- |
 | `frsqrt.s` | 11-34 | `15 + 3*D`, `D = 6` |
 | `frsqrt.d` | 11-55 | `15 + 3*D`, `D = 13` |
+
+The exact class is 15 cycles; the near-square and one-ulp classes fill 28-41
+(`frsqrt.d`) or 21-26 (`frsqrt.s`); the maximum is the inexact result with a
+subnormal operand.
+
+### Vector
+
+#### Measurements
+
+```text
+                        0/Inf/NaN  exact  exact+subnormal  inexact  inexact+subnormal
+vfrsqrt.d, xvfrsqrt.d       11      15          16           54          55
+vfrsqrt.s, xvfrsqrt.s       17      25          27           61          63
+vfrsqrt.s intermediate class (one ulp above a power of two): 49
+```
+
+Vector double matches scalar double.  Vector single follows the chunk rule;
+equal lanes reduce to `2*scalar - 5`, so the near-square intermediate values
+span 37-47 cycles, the one-ulp class is 49, and the maximum inexact is 61.
+
+#### Hardware sketch
+
+The shared 64-bit chunk organization applies: each chunk has the same
+reciprocal-square-root recurrence and classifier.  Double uses one lane per
+chunk; single serializes its two 32-bit lanes with 5 shared setup/rounding
+cycles.  The near-square, one-ulp-above-power-of-two and full inexact paths are
+selected per lane before the chunk latency is formed, and the instruction takes
+the maximum over chunks.
+
+#### Pseudocode
+
+```text
+vfrsqrt_latency(lane_x, precision, vector_bits=128):
+    lane_L = [frsqrt_cycles(x, precision) for x in lane_x]
+    return vector_chunk_latency(lane_L, precision, vector_bits)
+```
+
+#### Cycle ranges
+
+| instruction | range (cycles) | long path |
+| --- | ---: | --- |
 | `vfrsqrt.d`, `xvfrsqrt.d` | 11-55 | same as scalar double |
 | `vfrsqrt.s`, `xvfrsqrt.s` | 17-63 | `2*scalar - 5` |
 
-The exact class is 15 cycles (25 vector single), the near-square and one-ulp
-classes fill 28-41 (`frsqrt.d`) or 21-26 (`frsqrt.s`), and the maximum is the
-inexact result with a subnormal operand.
-
 ## Reciprocal
 
-### Measurements
+### Scalar
 
-Scalar:
+#### Measurements
 
 ```text
                 0/Inf/NaN  exact  exact+subnormal  tiny inexact  inexact  inexact+subnormal
@@ -434,22 +486,13 @@ frecip.s            8       10          11             15          16          1
 frecip.d            8       10          11             —           23          24
 ```
 
-Vector:
+No intermediate digit ladder was observed.  A finite binary reciprocal
+requires a power-of-two input: the exact path is 10 cycles for both scalar
+precisions, and all other tested inputs take the full inexact path (23/16
+scalar double/single).  The tiny-inexact single-precision case (15 cycles) is a
+separate early-result path.
 
-```text
-                        0/Inf/NaN  exact  exact+subnormal  tiny inexact  inexact  inexact+subnormal
-vfrecip.d, xvfrecip.d       8       10          11             —           23          24
-vfrecip.s, xvfrecip.s      11       15          17             25          27          29
-```
-
-No intermediate digit ladder was observed for `frecip`.  A finite binary
-reciprocal requires a power-of-two input: the exact path is 10 cycles for both
-scalar precisions (15 vector single), and all other tested inputs take the full
-inexact path (23/16 scalar double/single, 23/27 vector double/single).  The
-tiny-inexact single-precision case (15 cycles scalar, 25 vector single) is a
-separate early-result path, not a partial digit ladder.
-
-### Hardware sketch
+#### Hardware sketch
 
 ```mermaid
 flowchart LR
@@ -471,20 +514,14 @@ flowchart LR
 ```
 
 `frecip` has one input operand and the same one-digit-time maximum as division,
-but its exactness condition is much narrower:
+but exactness is narrow: only a power-of-two input terminates immediately at 10
+cycles.  A subnormal power-of-two input adds one digit time (11 cycles).  Every
+non-power-of-two input runs the full `10 + D` inexact path; the tiny inexact
+single-precision result is detected one cycle early.  Unlike `fdiv`, there are
+no intermediate terminating results between the power-of-two exact point and
+the full inexact path.
 
-- exact finite reciprocal only for a power-of-two input,
-- powers of two terminate immediately at 10 cycles,
-- a subnormal power-of-two input adds one digit time (11 cycles),
-- every non-power-of-two input runs the full `10 + D` inexact path,
-- a tiny inexact single-precision result is detected one cycle early,
-- vector double matches scalar double; vector single uses `2*scalar - 5`.
-
-Unlike `fdiv`, there are no intermediate terminating results between the
-power-of-two exact point and the full inexact path, so no intermediate ladder
-branch is needed.
-
-### Pseudocode
+#### Pseudocode
 
 ```text
 frecip_cycles(x, precision):
@@ -501,14 +538,49 @@ frecip_cycles(x, precision):
     return L
 ```
 
-For vector forms, compute the per-lane scalar latency `L` and apply the shared 64-bit-chunk rule (double: one lane per chunk, max over chunks; single: two lanes per chunk, `L_a + L_b - 5`, then max over chunks).
-
-### Cycle ranges
+#### Cycle ranges
 
 | instruction | range (cycles) | long path |
 | --- | ---: | --- |
 | `frecip.s` | 8-17 | `10 + D`, `D = 6` |
 | `frecip.d` | 8-24 | `10 + D`, `D = 13` |
+
+The minimum is the `0`/`Inf`/`NaN` input class; the maximum is the inexact
+class with a subnormal operand.
+
+### Vector
+
+#### Measurements
+
+```text
+                        0/Inf/NaN  exact  exact+subnormal  tiny inexact  inexact  inexact+subnormal
+vfrecip.d, xvfrecip.d       8       10          11             —           23          24
+vfrecip.s, xvfrecip.s      11       15          17             25          27          29
+```
+
+Vector double matches scalar double.  Vector single follows the chunk rule;
+equal lanes reduce to `2*scalar - 5` (exact 15, inexact 27, tiny inexact 25).
+
+#### Hardware sketch
+
+The shared 64-bit chunk organization applies: each chunk has the reciprocal
+recurrence and the power-of-two/inexact/tiny-result selection.  Double uses one
+lane per chunk; single serializes its two 32-bit lanes with 5 shared
+setup/rounding cycles.  There is no intermediate digit ladder on either scalar
+or vector; the result is still the maximum over chunks.
+
+#### Pseudocode
+
+```text
+vfrecip_latency(lane_x, precision, vector_bits=128):
+    lane_L = [frecip_cycles(x, precision) for x in lane_x]
+    return vector_chunk_latency(lane_L, precision, vector_bits)
+```
+
+#### Cycle ranges
+
+| instruction | range (cycles) | long path |
+| --- | ---: | --- |
 | `vfrecip.d`, `xvfrecip.d` | 8-24 | same as scalar double |
 | `vfrecip.s`, `xvfrecip.s` | 11-29 | `2*scalar - 5` |
 
