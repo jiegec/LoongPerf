@@ -14,7 +14,7 @@ schema/instruction.schema.json   schema for the merged instruction object
 docs/data/common/<insn>.json     shared instruction metadata and operands
 docs/data/<uarch>/<insn>.json    per-uarch measurement fragment
 docs/methodology.md              how to measure, and the traps
-docs/analysis.md                 the resulting latency models
+docs/analysis/index.md           resulting latency models (one page per section)
 tools/data_model.py              merges common metadata with a uarch fragment
 tools/validate_data.py           schema + semantic validator (must pass)
 tools/build_site.py              generates the per-instruction pages from the JSON
@@ -291,13 +291,14 @@ counters per core).
   alternate, and LA464 `x86mul.wu`/`hu` hold 1.23 from the vendor campaign.
 - A data-dependent latency lists its special cases in `cases`
   (`{"name": ..., "cycles": ...}`) and `cycles_min`/`cycles_max` must equal the
-  smallest and largest case. If those cases cover every possible operand, as
-  they do for the floating-point divide, square root and reciprocal units, no
-  formula is needed and each case carries an `experiment` with the operand setup
-  and the `bench` command that provokes it. If they do not, as for integer
-  division where the latency is a continuous ladder, the `notes` must also give
-  the formula that covers the remaining inputs and the cases are only named
-  sample points.
+  smallest and largest case. Floating-point cases are sample points, not
+  exhaustive classes, and their behavior is unit-specific: `fdiv` and `fsqrt`
+  form terminating digit ladders, `frsqrt` has intermediate near-square values
+  even for inexact results, and `frecip` has only the exact power-of-two point
+  and the full inexact class. For both these units and the integer dividers,
+  the `notes` must give the unit-specific digit-time or quotient model that
+  covers the remaining inputs, and each case carries an `experiment` with the
+  operand setup and `bench` command that provokes it.
 - Keep the arithmetic consistent: `cpi == 1/ipc` within rounding,
   `cycles == (core_cycles - chain_latency) / cycles_divisor` and
   `cpi == (core_cycles - baseline_cycles) / lanes`.
@@ -342,7 +343,7 @@ without a timeout.
    `notes`. Only touch measurement fields when re-measuring.
 3. Latency: for a variable-latency instruction pick a fixed-point, oscillation
    or calibrated reset chain (see `docs/methodology.md`) and split the result
-   into `cases` (see `docs/analysis.md` for the models). Otherwise one chain per
+   into `cases` (see `docs/analysis/` for the models). Otherwise one chain per
    source operand, `--method slope --unroll 1000
    --unroll2 4000`, three runs, and a second closure to confirm.
 4. Throughput: 8 disjoint lanes, `--method slope --unroll 250 --unroll2 1000`,

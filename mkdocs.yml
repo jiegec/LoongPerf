@@ -18,7 +18,14 @@ nav:
   - Overview: index.md
   - Table: table.html
   - Methodology: methodology.md
-  - Analysis: analysis.md
+  - Analysis:
+      - Overview: analysis/index.md
+      - Integer division and remainder: analysis/integer-division.md
+      - Floating-point division, square root and reciprocal: analysis/floating-point-division.md
+      - Load latency: analysis/load-latency.md
+      - Zeroing idioms: analysis/zeroing-idioms.md
+      - LA664 versus LA464: analysis/la664-vs-la464.md
+      - Summary: analysis/summary.md
 
 plugins:
   - search
@@ -32,6 +39,10 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.highlight
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.details
 

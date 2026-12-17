@@ -316,16 +316,21 @@ meaningful from the cycle counter.
 Some instructions take a different number of cycles depending on their
 operands: integer divides and remainders, and the floating-point divide, square
 root, reciprocal and reciprocal square root units. The models that come out of
-these measurements are on the [Analysis](analysis.md) page, which compares LA464
+these measurements are on the [Analysis](analysis/index.md) section, which compares LA464
 and LA664; this section is only about how to measure such an instruction.
 
 The goal is always to isolate a single latency class. A chain whose operand
 stays inside one class measures that class exactly, and a `cases` array in the
-JSON records the classes that were found, together with the operand setup and
-command that provoke each one. Where those classes cover every possible operand
-(the floating-point units) they are exhaustive; where they do not (the integer
-dividers, whose latency is a continuous ladder) the notes also carry the formula
-for everything in between.
+JSON records the sample classes that were found, together with the operand
+setup and command that provoke each one. Both the integer dividers and the
+floating-point units have intermediate latencies: integer division varies
+continuously with the quotient; `fdiv` and `fsqrt` advance one 4-bit mantissa
+digit at a time and stop when the remainder becomes zero; `frsqrt` has
+intermediate near-square values even for inexact results; and `frecip` has only
+the exact power-of-two point and the full inexact class. The named cases are
+therefore sample points (often endpoints and special paths), and the
+notes/analysis must carry the unit-specific model that covers the remaining
+inputs.
 
 The problem with such an instruction is that a dependency chain is only usable
 if the chain keeps its operand in the same latency class. Three techniques cover
