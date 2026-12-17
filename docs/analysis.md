@@ -78,6 +78,25 @@ A wide quotient with a zero remainder only exists for divisor 1 (`max / 1` and
 never does on LA464. Both cores agree on `mod.w` and `mod.d`, where a 31-bit or
 63-bit quotient is wide enough with a non-zero remainder.
 
+The resulting cycle model is:
+
+```text
+bit_length(q) = number of significant bits in the magnitude q
+ctz(q)        = number of trailing zero bits in q
+
+scalar_divmod_cycles(a, b, op, arch):        # b != 0
+    q = trunc(|a| / |b|)
+    r = |a| - q * |b|
+    if q == 0:
+        return 6 if |b| == 1 else 5
+    # the unit retires two quotient bits per cycle and skips trailing
+    # zero pairs of the quotient magnitude
+    q_bits = bit_length(q) - 2 * floor(ctz(q) / 2)
+    if op == "mod" and arch == LA464 and r == 0:
+        q_bits = max(0, q_bits - 1)          # remainder exits before last digit
+    return 7 + floor(q_bits / 2)
+```
+
 ### Vector divider
 
 The vector divider is much wider per quotient bit but has a larger fixed cost,
@@ -88,7 +107,10 @@ instruction divides several times as many bits:
 latency = 5 + (64 / width) * (6 + floor(quotient_bits / 4))
 ```
 
-`width` is the element width in bits. This reduces to
+where `quotient_bits` is the span from the highest to the lowest set bit of the
+quotient magnitude (trailing zero bits cost nothing).  For a nonzero quotient
+this is the formula below; a zero quotient uses the shorter
+`5 + (64/width)*3` path.  `width` is the element width in bits. This reduces to
 
 | elements | multiplier of `floor(bits/4)` | minimum | maximum (signed / unsigned) |
 | --- | --- | --- | --- |
@@ -132,6 +154,29 @@ LA464 and LA664 agree on every vector integer number: 29-61 for `.b`, 17-41 for
 `mod` costs one extra digit, because the remainder needs the last digit that the
 quotient path can discard, which adds 1, 2, 4 or 8 cycles depending on the
 element width: 27/33/45/69 signed and 28/35/49/77 unsigned.
+
+The all-active-lane cycle model is:
+
+```text
+vector_divmod_cycles(dividends, divisors, width, op):
+    # quotient and remainder are taken lane-wise; width is 64, 32, 16 or 8
+    quotients = [trunc(|a| / |b|) for each lane]
+    if all(q == 0 for q in quotients):
+        return 5 + (64 // width) * 3
+    # trailing zero bits of each quotient do not cost digits; only the span
+    # from the highest to the lowest set bit matters
+    span = max(bit_length(q) - ctz(q) for q in quotients if q != 0)
+    step = 64 // width
+    L = 5 + step * (6 + floor(span / 4))
+    if op == "mod":
+        L += step                            # one extra digit for the remainder
+    return L
+```
+
+This is the worst case with all vector lanes active and non-zero.  When some
+lanes are idle, the measured latency is lower and saturates once 64 bits of
+dividend are active; the `Idle lanes` table below gives those partial-active
+measurements.
 
 ### Idle lanes
 
