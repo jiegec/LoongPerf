@@ -25,8 +25,8 @@ nav:
       - Load latency: analysis/load-latency.md
       - Throughput of the variable-latency units: analysis/variable-latency-throughput.md
       - Zeroing idioms: analysis/zeroing-idioms.md
-      - Summary: analysis/summary.md
       - LA664 versus LA464: analysis/la664-vs-la464.md
+      - Summary: analysis/summary.md
 
 plugins:
   - search
