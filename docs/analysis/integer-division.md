@@ -75,6 +75,48 @@ when the divisor is 1. This is why `0 / 2` is 5 and `0 / 1` is 6.
 
 ### Scalar hardware sketch
 
+```mermaid
+flowchart LR
+  subgraph INPUT[Operand registers and special detect]
+    R["R: remainder / dividend<br/>64/32-bit magnitude shift register<br/>load abs(a)"]
+    D["D: divisor register<br/>abs(b), 64/32 bits"]
+    S["sign(a), sign(b)<br/>q == 0, abs(b) == 1<br/>remainder-zero detect"]
+  end
+
+  subgraph DP[Radix-4 recurrence datapath]
+    ALU["radix-4 subtract / select<br/>R - k*D, k in {0,1,2,3}<br/>2 quotient bits / cycle"]
+    RN["R_next align / shift<br/>feedback remainder"]
+    Q["Q: quotient register<br/>shift in digit bits 1..0"]
+    OMUX["div / mod output MUX<br/>select Q or remainder<br/>result sign fix-up"]
+  end
+
+  subgraph CTL[Iteration control / FSM]
+    FSM["load floor(q_bits / 2) iterations<br/>q_bits = bit_length(q) - 2*floor(ctz(q)/2)<br/>q == 0 bypass: 5 cycles (6 if abs(b) == 1)<br/>LA464 mod: stop when remainder == 0"]
+  end
+
+  R -->|partial dividend| ALU
+  D -->|multiples 0, D, 2D, 3D| ALU
+  ALU -->|remainder| RN
+  RN -->|feedback| R
+  ALU -->|digit bits 1..0| Q
+  Q --> OMUX
+  RN -->|remainder| OMUX
+  OMUX --> OUT["result"]
+
+  S -.-> FSM
+  FSM -.->|register enables| R
+  FSM -.->|digit select| ALU
+  FSM -.->|output select| OMUX
+
+  classDef reg fill:#ffffff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  classDef comb fill:#f2f6ff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  classDef ctrl fill:#f2f8f0,stroke:#52754a,stroke-width:1.5px,color:#172133;
+  class R,D,Q,RN reg;
+  class ALU,OMUX comb;
+  class S,FSM ctrl;
+```
+
+
 The behavior is consistent with a magnitude divider that retires two quotient
 bits per cycle (radix-4 digit selection), with a few cycles of setup and final
 rounding/remainder handling around the recurrence:
@@ -181,6 +223,46 @@ latency = 5 + (64 / width) * (6 + floor(span / 4))     # + step for mod
 ```
 
 ### Vector hardware sketch
+
+```mermaid
+flowchart TB
+  V["VJ / VK vector registers<br/>128-bit LSX or 256-bit LASX"] --> SPLIT["64-bit chunk split"]
+  SPLIT --> C0["chunk 0 engine"]
+  SPLIT --> C1["chunk 1 engine"]
+  SPLIT --> C2["chunk 2 engine<br/>LASX only"]
+  SPLIT --> C3["chunk 3 engine<br/>LASX only"]
+  C0 --> MERGE["output merge<br/>latency = max(L_chunk)"]
+  C1 --> MERGE
+  C2 --> MERGE
+  C3 --> MERGE
+  MERGE --> OUT["vector result"]
+
+  subgraph CHUNK[Inside one 64-bit chunk - replicated in every chunk]
+    direction LR
+    CR["64-bit chunk register<br/>lane slices"] --> LMX["lane-slot MUX<br/>step = 64 / width<br/>8 / 4 / 2 / 1 slots"]
+    LMX --> R["R: remainder / dividend<br/>lane width"]
+    LMX --> D["D: divisor<br/>lane width"]
+    R --> ALU["radix-16 subtract / select<br/>R - k*D, k in 0..15<br/>4 quotient bits / cycle"]
+    D --> ALU
+    ALU -->|remainder| RN["R_next align / shift"]
+    RN -->|feedback| R
+    ALU -->|digit bits 3..0| Q["Q: quotient shift"]
+    Q --> OM["chunk output MUX<br/>div / mod + sign"]
+    RN -->|remainder| OM
+    FSM["lane-slot FSM / counter<br/>slot 0 .. step-1 serial<br/>active lane: + 3 + floor(span_i / 4)<br/>span_i = bit_length(q_i) - ctz(q_i)<br/>idle lane: skipped<br/>mod: + one digit when chunk active"] -.-> LMX
+    FSM -.-> ALU
+    FSM -.-> OM
+  end
+
+
+  classDef reg fill:#ffffff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  classDef comb fill:#f2f6ff,stroke:#2f405c,stroke-width:1.5px,color:#172133;
+  classDef ctrl fill:#f2f8f0,stroke:#52754a,stroke-width:1.5px,color:#172133;
+  class CR,R,D,Q,RN,C0,C1,C2,C3 reg;
+  class LMX,ALU,OM,SPLIT,MERGE comb;
+  class FSM ctrl;
+```
+
 
 The timings are consistent with each 64-bit chunk having one width-configurable
 lane-serial divider engine: a radix-16 (four-bit digit) divider that processes
